@@ -1027,9 +1027,9 @@ function liveSB(m,lv){
   if(lv.state!=='live')st={phase:'FT'};
   else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now(),lv.period,lv.half,lv.et);
   else st=lv.period==='ハーフタイム'?{phase:'HT'}:lv.period==='試合終了'?{phase:'FT'}:{phase:'txt',text:lv.period||'LIVE'};
-  if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
+  if(st.phase==='pre')st={phase:'pre',hidden:true}; // キックオフ前（「前半を開始」の前）は、スコアバグを出さない
   const o=Object.assign(sbTeams(m),{score:lv.score,reds,pk:lv.pk},st);
-  if(HTL)o.hidden=JUFA_TL.control(HTL,lv).hidden; // 配信の操作（テロップを消す・出し直す・スコアバグを隠す）
+  if(HTL)o.hidden=JUFA_TL.control(HTL,lv).hidden||st.phase==='pre'; // 配信の操作（テロップを消す・出し直す・スコアバグを隠す）
   // 試合進行テロップ・ハーフタイム／試合終了のグラフィック（優先：緊急停止 ＞ 進行 ＞ ボード ＞ イベントテロップ ＞ スコアバグ）
   if(window.JUFA_BD){
     if(!HBD||HBD.mid!==m.matchId){const f=document.querySelector('#mvid .vframe .jbx');if(f)f.remove();HBD=JUFA_BD.player(()=>document.querySelector('#mvid .vframe'),{onBreak:()=>{if(HTL)HTL.clear();}});HBD.mid=m.matchId;}
@@ -1092,9 +1092,9 @@ function archDraw(A,now){
   if(HTL&&A.prevT!=null&&now>A.prevT&&now-A.prevT<3)A.ev.forEach(e=>{if(e.t>A.prevT&&e.t<=now){const x=Object.assign({},e);if(x.type==='goal'){const b={home:0,away:0};A.ev.forEach(y=>{if(y.type==='goal'&&y.t<e.t)b[y.side]++;});x.before=b;}HTL.push(x);}});
   else if(HTL&&A.prevT!=null&&Math.abs(now-A.prevT)>=3)HTL.clear();
   A.prevT=now;
-  if(now>=k[0]-2){
+  if(now>=k[0]){ // キックオフ前は、スコアバグを出さない
     const sc={home:0,away:0},reds={home:[],away:[]};A.ev.forEach(e=>{if(e.t<=now){if(e.type==='goal')sc[e.side]++;if(e.red)reds[e.side].push(e.red);}});
-    let st=JUFA_SB.fromVideo(now,k,A.len);if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
+    let st=JUFA_SB.fromVideo(now,k,A.len);
     const pk=st.phase==='FT'&&m.score&&m.score.pk?m.score.pk:null;
     let o=Object.assign(sbTeams(m),{score:sc,reds,pk},st);if(HTL)o=HTL.apply(o);
     // 試合進行テロップ・ハーフタイム／試合終了のグラフィック（再生している時間に合わせて）
