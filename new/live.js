@@ -10,7 +10,7 @@
     if(document.visibilityState==='hidden'){next();return;}
     var cb='__jufaLive'+Date.now(),s=document.createElement('script'),done=false;
     window[cb]=function(d){done=true;try{delete window[cb];}catch(e){window[cb]=undefined;}s.remove();
-      if(d&&d.ok){L.data=d;L.active=!!d.active;L.map={};(d.matches||[]).forEach(function(m){L.map[m.matchId]=m;});L.subs.forEach(function(f){try{f(L);}catch(e){}});}
+      if(d&&d.ok){var keep=ESID&&L.map[ESID],ms=L.data&&L.data.ms;L.data=d;if(!d.ms&&ms)d.ms=ms;L.active=!!d.active;L.map={};(d.matches||[]).forEach(function(m){L.map[m.matchId]=m;});if(keep)L.map[ESID]=keep; /* 流し込みで受けている試合は、そちらを使う（古い中身で上書きしない） */L.subs.forEach(function(f){try{f(L);}catch(e){}});}
       next();};
     s.onerror=function(){s.remove();next();};
     setTimeout(function(){if(!done){s.remove();next();}},20000);
@@ -21,6 +21,19 @@
   /* 速報の見出し：入力中は「速報 後半」、提出済みは「試合終了（確定前）」 */
   L.label=function(m){return m.state==='live'?'速報'+(m.period?' '+m.period:''):'試合終了（確定前）';};
   L.on=function(f){L.subs.push(f);if(L.data)try{f(L);}catch(e){}};
+  /* 1つの試合を、変わったらすぐ受け取る（Server-Sent Events。試合の映像があるときに使う）。つながらないときは、今までどおり読み直す */
+  var ES=null,ESID='';
+  L.watch=function(id){
+    if(!id||ESID===id||!window.EventSource)return;
+    if(ES)ES.close();ESID=id;
+    ES=new EventSource(API.replace(/\/api\/live\?v=1$/,'/api/live/stream')+'?match='+encodeURIComponent(id));
+    ES.onmessage=function(ev){try{var d=JSON.parse(ev.data);if(!d||!d.ok)return;
+      if(d.ms){L.data=L.data||{};L.data.ms=d.ms;}
+      if(d.match)L.map[d.match.matchId]=d.match;else delete L.map[id];
+      if(d.match&&d.match.state==='live')L.active=true;
+      L.subs.forEach(function(f){try{f(L);}catch(e){}});}catch(e){}};
+  };
+  L.unwatch=function(){if(ES)ES.close();ES=null;ESID='';};
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&L.active)load();});
   window.JUFA_LIVE=L;
   load();

@@ -167,5 +167,8 @@
     if(b.stop)P.clear();
     return {hidden:!!(b.bugOff||b.stop)};
   };
+  // 表示時間（ミリ秒。ダッシュボード「発信 → 試合の映像」で変えたもの。速報の ms）。URL の ?ms= があればそちらが先
+  var URLMS=false;try{URLMS=!!new URLSearchParams(location.search).get('ms');}catch(e){}
+  TL.setMs=function(ms){if(!ms||URLMS)return;Object.keys(ms).forEach(function(k){if(TL.ms[k]!=null&&+ms[k]>=0)TL.ms[k]=+ms[k];});};
   window.JUFA_TL=TL;
 })();

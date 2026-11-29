@@ -1011,6 +1011,8 @@ function htlFor(m){if(!HTL)return;if(HTL_MID!==m.matchId){HTL.clear();HMARK=null
 function overlay(m,lv){
   if(!lv||lv.state==='final'){VLIVE=null;return '<div class="vov"></div>';}
   htlFor(m);
+  if(window.JUFA_LIVE&&JUFA_LIVE.watch)JUFA_LIVE.watch(m.matchId); // 映像がある試合は、変わったらすぐ受け取る
+  if(JUFA_LIVE.data&&JUFA_LIVE.data.ms)JUFA_TL.setMs(JUFA_LIVE.data.ms);
   if(HTL){const r=JUFA_TL.fromLive(HMARK,lv);HMARK=r.mark;if(r.events.length)setTimeout(()=>r.events.forEach(HTL.push),0);}
   VLIVE={m,lv,last:''};
   return '<div class="vov">'+JUFA_SB.html(liveSB(m,lv))+'</div>';
