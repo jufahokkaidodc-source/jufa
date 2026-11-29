@@ -1099,6 +1099,8 @@ function videoBox(m,lv,d){
   const onAir=lv&&lv.state==='live';
   const title=onAir?'<span class="lvtag">LIVE</span>ライブ配信':done||(lv&&lv.state!=='live')?'試合の映像':'ライブ配信'+(m.kickoff?'<small style="color:var(--muted);font-weight:400">'+esc(m.kickoff)+'</small><small style="color:var(--muted);font-weight:400">キックオフ</small>':'');
   // YouTube の全画面ボタンは消し（重ねた文字が見えなくなるため）、こちらの「全画面」を使う
+  // 試合が終わっていない映像の試合は、試合が始まる前から、変わったらすぐ受け取る（速報の読み直しを待たない）
+  if(!m.score&&window.JUFA_LIVE&&JUFA_LIVE.watch)JUFA_LIVE.watch(m.matchId);
   const K=archK(m);
   // youtube-nocookie.com は、学校・会社のネットや広告ブロックで止められることがあるので、ふつうの youtube.com の埋め込みにする
   let emb=src.kind==='youtube'?src.embed.replace('https://www.youtube-nocookie.com/','https://www.youtube.com/')+(src.embed.includes('?')?'&':'?')+'fs=0':src.embed;
