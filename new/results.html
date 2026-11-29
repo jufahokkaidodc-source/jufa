@@ -132,6 +132,7 @@ button{cursor:pointer}
 @keyframes vin{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.vlow{animation:none}.vlow.bye{transition:none}}
 .vfs{position:absolute;right:2%;top:4%;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;font-size:12px;padding:5px 9px;cursor:pointer}
+ul.tl li[data-vt]{cursor:pointer}ul.tl li[data-vt]:hover{background:rgba(255,255,255,.05)}ul.tl li[data-vt] .min{color:#ff6b72;text-decoration:underline dotted;text-underline-offset:3px}
 .vbadge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--red,#E60012);border-radius:4px;padding:1px 6px;margin-right:6px}
 .lvtag{display:inline-block;background:var(--red,#E60012);color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;margin-top:6px}
 .mrow .sc.pend{font-size:14px;font-weight:700;border:1px solid var(--line);color:var(--muted)}
@@ -955,7 +956,8 @@ function rMatch(){
     (d.subs||[]).map(x=>({s:x.sort,side:x.side,min:x.minute,html:'<span style="color:#4caf50">▲ '+esc(x.in)+'</span><br><span style="color:var(--muted)">▼ '+esc(x.out)+'</span>'}))
   ).sort((a,b)=>a.s-b.s);
   if(lvGoals.length||lvSubs.length||lvCards.length){const k=v=>{const t=String(v.min||'');if(t==='HT')return 45.5;const m=t.match(/^(\d+)(?:\+(\d+))?/);return m?Number(m[1])+(m[2]?Number(m[2])/100:0):999};evs.sort((a,b)=>k(a)-k(b));}
-  const tl=evs.length?'<div class="sh"><h2>試合経過</h2></div><div class="card"><ul class="tl">'+evs.map(e=>'<li><span class="h">'+(e.side==='home'?e.html:'')+'</span><span class="min">'+esc(e.min)+(e.min&&e.min!=='HT'?"'":'')+'</span><span>'+(e.side==='away'?e.html:'')+'</span></li>').join('')+'</ul></div>':'';
+  const AK=archK(m),seek=e=>{const t=AK?evT({minute:e.min,sort:e.s},AK):null;return t!=null?' data-vt="'+Math.round(t)+'" title="映像のこの場面へ"':'';};
+  const tl=evs.length?'<div class="sh"><h2>試合経過</h2>'+(AK?'<small style="color:var(--muted)">▶ 時間を押すと、映像のその場面へ</small>':'')+'</div><div class="card"><ul class="tl">'+evs.map(e=>'<li'+seek(e)+'><span class="h">'+(e.side==='home'?e.html:'')+'</span><span class="min">'+esc(e.min)+(e.min&&e.min!=='HT'?"'":'')+'</span><span>'+(e.side==='away'?e.html:'')+'</span></li>').join('')+'</ul></div>':'';
   const STL=[['shots','シュート'],['gk','ゴールキック'],['ck','コーナーキック'],['dfk','直接FK'],['ifk','間接FK'],['off','オフサイド'],['pk','PK']];
   const stx=d.stats?(()=>{
     const h=d.stats.home||{},a=d.stats.away||{},v=(o,k,i)=>o[k]&&o[k][i]!=null?o[k][i]:null;
@@ -983,7 +985,7 @@ function rMatch(){
   const ph=phs.length?'<div class="sh"><h2>写真</h2></div><div class="mphotos">'+phs.map(p=>'<figure><a href="'+esc(dimg(p.url,1600))+'" target="_blank" rel="noopener"><img src="'+esc(dimg(p.url,800))+'" alt="'+esc(p.caption||'試合の写真')+'" loading="lazy" decoding="async" onerror="this.closest(\'figure\').remove()"></a>'+(p.caption||p.credit?'<figcaption>'+esc(p.caption||'')+(p.credit?'<span>撮影：'+esc(p.credit)+'</span>':'')+'</figcaption>':'')+'</figure>').join('')+'</div>':'';
   // 公式記録を用紙の形で見る（record.html）。確定した公式記録がある試合だけ
   const rec=d.source==='official'&&d.lineups?'<a class="recbtn" href="./record.html?comp='+encodeURIComponent(S.comp)+'&match='+encodeURIComponent(m.matchId)+'"><b>📄 公式記録を見る</b><small>用紙の形・印刷やPDF保存もできます</small></a>':'';
-  const vbox=videoBox(m,lv);
+  const vbox=videoBox(m,lv,d);
   // 試合が始まったら（速報・結果あり）、対戦成績・両チームのデータは「対戦成績・データ」タブへ
   const started=!!(m.score||lv),both=m.home&&m.away;
   if(MTAB.id!==m.matchId)MTAB={id:m.matchId,t:'game'};
@@ -1016,17 +1018,75 @@ function overlay(m,lv){
   const per=lv.state==='live'?(lv.period||'LIVE'):'試合終了';
   return '<div class="vov"><div class="vbug" aria-live="polite"><span class="t">'+sh('home')+'</span><b>'+lv.score.home+'-'+lv.score.away+'</b><span class="t">'+sh('away')+'</span><span class="p">'+esc(per)+'</span></div>'+low+'</div>';
 }
-function videoBox(m,lv){
+/* ---------- アーカイブ（試合のあとの動画）：再生している時間に合わせて、得点・交代・警告を重ねる ----------
+ *  事務局・当番校が「前半のキックオフは動画の何分何秒」を入れた試合だけ（後半は公式記録の入力の時刻から自動） */
+const PBASE=[0,45,90,105],PNAME=['前半','後半','延長前半','延長後半'];
+function archK(m){const v=window.JUFA_VIDEO&&JUFA_VIDEO.of(m.matchId);if(!v||!m.score||!v.sync)return null;const src=v.archive||v.live;return src&&src.kind==='youtube'&&v.sync.k&&v.sync.k[0]!=null?v.sync.k:null;}
+function evT(e,k){
+  if(String(e.minute)==='HT')return k[1]!=null?k[1]-20:null;
+  const p=Math.max(0,Math.min(3,Math.floor((Number(e.sort)||0)/1000))),base=k[p];if(base==null)return null;
+  const mm=String(e.minute||'').match(/^(\d+)(?:\+(\d+))?/);if(!mm)return null;
+  const inm=Math.max(0,Number(mm[1])+(mm[2]?Number(mm[2]):0)-PBASE[p]);
+  return base+Math.max(0,(inm-0.5)*60);
+}
+let ARCH=null;
+function archSetup(m,d,k){
+  const sh=sd=>esc((sd==='home'?m.home:m.away).short),ev=[];
+  (d.goals||[]).forEach(g=>{const t=evT(g,k);if(t!=null)ev.push({t,goal:g.side,html:'<b>GOAL</b><span>⚽ '+(g.minute?esc(g.minute)+"' ":'')+esc(g.scorer)+(g.type==='PK'?' (PK)':'')+'</span><small>'+sh(g.side)+'</small>'});});
+  (d.cards||[]).forEach(c=>{const t=evT(c,k);if(t!=null)ev.push({t,html:'<i class="ico '+(c.kind==='C'?'c':'s')+'"></i><span>'+(c.minute?esc(c.minute)+"' ":'')+esc(c.name)+'</span><small>'+sh(c.side)+'</small>'});});
+  (d.subs||[]).forEach(x=>{const t=evT(x,k);if(t!=null)ev.push({t,html:'<span class="in">▲ '+esc(x.in)+'</span><span class="out">▼ '+esc(x.out)+'</span><small>'+sh(x.side)+(x.minute?' '+esc(x.minute)+(x.minute==='HT'?'':"'"):'')+'</small>'});});
+  ev.sort((a,b)=>a.t-b.t);
+  return {m,k,ev,sh,last:''};
+}
+function archDraw(A,now){
+  const k=A.k,m=A.m;let html='';
+  if(now>=k[0]-2){
+    let i=0;for(let j=0;j<4;j++)if(k[j]!=null&&now>=k[j])i=j;
+    let per=PNAME[i];
+    if(i===0&&k[1]!=null&&now>k[0]+47*60)per='ハーフタイム';
+    const sc={home:0,away:0};A.ev.forEach(e=>{if(e.goal&&e.t<=now)sc[e.goal]++;});
+    const cur=A.ev.filter(e=>e.t<=now&&now-e.t<10).pop();
+    html='<div class="vbug"><span class="t">'+A.sh('home')+'</span><b>'+sc.home+'-'+sc.away+'</b><span class="t">'+A.sh('away')+'</span><span class="p">'+esc(per)+'</span></div>'+
+      (cur?'<div class="vlow'+(cur.goal?' goal':'')+'" data-t="1">'+cur.html+'</div>':'');
+  }
+  if(html!==A.last){A.last=html;const ov=document.querySelector('#mvid .vov');if(ov)ov.innerHTML=html;}
+}
+function ytApi(){
+  if(window.YT&&YT.Player)return Promise.resolve();
+  return new Promise(r=>{const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(prev)prev();r();};
+    if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}});
+}
+function archWire(box){
+  const f=box.querySelector('iframe');if(!f||!ARCH||ARCH.el===f)return;
+  ARCH.el=f;ARCH.player=null;clearInterval(ARCH.timer);
+  const A=ARCH;
+  ytApi().then(()=>{A.player=new YT.Player(f);}).catch(()=>{});
+  A.timer=setInterval(()=>{
+    if(!document.body.contains(f)){clearInterval(A.timer);return;}
+    const p=A.player;if(!p||typeof p.getCurrentTime!=='function')return;
+    archDraw(A,p.getCurrentTime()||0);
+  },500);
+}
+function archSeek(t){
+  if(!ARCH||!ARCH.player||typeof ARCH.player.seekTo!=='function')return;
+  ARCH.player.seekTo(Math.max(0,t-8),true);if(ARCH.player.playVideo)ARCH.player.playVideo();
+  const v=document.getElementById('mvid');if(v)v.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('click',e=>{const li=e.target.closest&&e.target.closest('[data-vt]');if(li&&ARCH&&ARCH.player)archSeek(Number(li.dataset.vt));});
+function videoBox(m,lv,d){
   const v=window.JUFA_VIDEO&&JUFA_VIDEO.of(m.matchId);if(!v)return '';
   const done=!!m.score,src=(done&&v.archive)||v.live||v.archive;if(!src)return '';
   const onAir=lv&&lv.state==='live';
   const title=onAir?'<span class="lvtag">LIVE</span>ライブ配信':done||(lv&&lv.state!=='live')?'試合の映像':'ライブ配信'+(m.kickoff?'<small style="color:var(--muted);font-weight:400">'+esc(m.kickoff)+'</small><small style="color:var(--muted);font-weight:400">キックオフ</small>':'');
   // YouTube の全画面ボタンは消し（重ねた文字が見えなくなるため）、こちらの「全画面」を使う
-  const emb=src.kind==='youtube'?src.embed+(src.embed.includes('?')?'&':'?')+'fs=0':src.embed;
+  const K=archK(m);
+  let emb=src.kind==='youtube'?src.embed+(src.embed.includes('?')?'&':'?')+'fs=0':src.embed;
+  if(K){emb+='&enablejsapi=1&origin='+encodeURIComponent(location.origin);const old=ARCH&&ARCH.m.matchId===m.matchId?ARCH:null;ARCH=Object.assign(archSetup(m,d||{},K),old?{el:old.el,player:old.player,timer:old.timer}:{});}
+  else if(ARCH&&ARCH.m.matchId!==m.matchId){clearInterval(ARCH.timer);ARCH=null;}
   const body=src.embed?'<div class="vframe"><iframe src="'+esc(emb)+'" title="試合の映像" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>'+overlay(m,lv)+'<button type="button" class="vfs" aria-label="全画面で見る">⛶ 全画面</button></div>'
     :'<a class="vbtn" href="'+esc(src.url)+'" target="_blank" rel="noopener">▶ '+(src.kind==='hudl'?'hudl で見る':'映像を見る')+'</a>';
   return '<section id="mvid" class="mvid" data-key="'+esc(m.matchId+'|'+src.url)+'"><div class="vtop"><h2>'+title+'</h2></div>'+body+
-    '<p class="vnote"><span>'+(src.kind==='hudl'?'映像は hudl で配信しています。':'映像は YouTube で配信しています。')+'</span>'+(lv&&src.embed?'<span>映像の上の点数・得点・交代・警告は、公式記録の入力から自動で出ています（映像と少しずれることがあります）。</span>':'')+'</p></section>';
+    '<p class="vnote"><span>'+(src.kind==='hudl'?'映像は hudl で配信しています。':'映像は YouTube で配信しています。')+'</span>'+(K?'<span>映像の上の点数・得点・交代・警告は、公式記録から再生の時間に合わせて出しています。</span>':'')+(lv&&src.embed?'<span>映像の上の点数・得点・交代・警告は、公式記録の入力から自動で出ています（映像と少しずれることがあります）。</span>':'')+'</p></section>';
 }
 /* 描き直し：同じ映像が出ているときは、映像（iframe）はそのまま、まわりと重ねた文字だけ入れかえる */
 function setMain(html){
@@ -1050,6 +1110,7 @@ function setMain(html){
 /* 新しい出来事の帯は10秒で消す。全画面（iPhone のように全画面にできない機種は、画面いっぱいに広げる） */
 function vWire(){
   const box=document.querySelector('#mvid .vframe');if(!box)return;
+  if(ARCH)archWire(box);
   const low=box.querySelector('.vlow:not([data-t])');if(low){low.dataset.t='1';setTimeout(()=>low.classList.add('bye'),9000);setTimeout(()=>low.remove(),10000);}
   const b=box.querySelector('.vfs');if(!b||b.dataset.w)return;b.dataset.w='1';
   b.onclick=()=>{
