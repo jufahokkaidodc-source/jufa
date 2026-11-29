@@ -25,7 +25,7 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#071b2e;--navy2:#0e2c48;--lime:#c5f26d;--ink:#141e28;--muted:#6b7a89;
@@ -119,11 +119,7 @@ button{cursor:pointer}
 .vframe{container-type:inline-size}
 .vframe:fullscreen,.vframe.vfull{border-radius:0;border:0;aspect-ratio:auto;width:100%;height:100%}
 .vframe.vfull{position:fixed;inset:0;z-index:9999;height:100dvh}
-.vov{position:absolute;inset:0;pointer-events:none;font-size:clamp(11px,2.3cqw,26px)}
-.vbug{position:absolute;top:4%;left:3%;display:flex;align-items:stretch;background:rgba(0,0,0,.78);color:#fff;border-radius:.35em;overflow:hidden;font-weight:800;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.vbug .t{padding:.45em .6em;max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vbug b{background:#fff;color:#111;padding:.45em .55em;font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.vbug .p{background:var(--red,#E60012);padding:.45em .55em;font-size:.85em;display:flex;align-items:center}
+.vov{position:absolute;inset:0;pointer-events:none;font-size:clamp(11px,2.3cqw,26px);--u:clamp(0.42px,calc(100cqw / 1920 * 1.35),1px)}
 .vlow{position:absolute;left:3%;bottom:7%;max-width:88%;display:flex;align-items:center;gap:.6em;flex-wrap:wrap;background:rgba(0,0,0,.82);color:#fff;border-left:.3em solid var(--red,#E60012);border-radius:.3em;padding:.5em .8em;font-weight:700;animation:vin .45s ease-out}
 .vlow b{background:var(--red,#E60012);padding:.15em .5em;border-radius:.2em;letter-spacing:.08em}
 .vlow small{color:#cfcfcf;font-weight:400}.vlow .in{color:#7ee08a}.vlow .out{color:#cfcfcf}.vlow .ico{margin:0}
@@ -447,6 +443,7 @@ a.h2r:hover .sc b{color:var(--red)}
 <script>JUFABG.init();</script>
 <script src="./live.js"></script>
 <script src="./video.js"></script>
+<script src="./scorebug.js"></script>
 <script>
 /* 順位の上がり下がり（前の試合日のあとの順位と比べる。rankPrev はホームページの書き出しが入れる） */
 function rkMove(prev,r){const id=r&&r.team&&r.team.id,p=prev&&id?Number(prev[id]):0,n=Number(r&&r.rank);if(!p||!n||p===n)return '';const up=p>n;return '<i class="rkm '+(up?'up':'dn')+'" title="前の試合日から'+Math.abs(p-n)+'つ'+(up?'上がった':'下がった')+'">'+(up?'▲':'▼')+Math.abs(p-n)+'</i>';}
@@ -1007,7 +1004,7 @@ let MTAB={id:'',t:'game'};
 const VSEEN={};
 /* 映像の上に重ねる文字（スコアと時間帯・新しい得点/交代/警告）。会場ですることは増えない（公式記録の入力だけ） */
 function overlay(m,lv){
-  if(!lv||lv.state==='final')return '<div class="vov"></div>';
+  if(!lv||lv.state==='final'){VLIVE=null;return '<div class="vov"></div>';}
   const n={g:(lv.goals||[]).length,s:(lv.subs||[]).length,c:(lv.cards||[]).length},p=VSEEN[m.matchId];VSEEN[m.matchId]=n;
   const sh=sd=>esc((sd==='home'?m.home:m.away).short);
   let low='';
@@ -1016,9 +1013,27 @@ function overlay(m,lv){
     else if(n.c>p.c){const c=lv.cards[n.c-1];low='<div class="vlow"><i class="ico '+(c.kind==='C'?'c':'s')+'"></i><span>'+(c.minute?esc(c.minute)+"' ":'')+esc(c.name)+'</span><small>'+sh(c.side)+'</small></div>';}
     else if(n.s>p.s){const x=lv.subs[n.s-1];low='<div class="vlow"><span class="in">▲ '+esc(x.in)+'</span><span class="out">▼ '+esc(x.out)+'</span><small>'+sh(x.side)+(x.minute?' '+esc(x.minute)+"'":'')+'</small></div>';}
   }
-  const per=lv.state==='live'?(lv.period||'LIVE'):'試合終了';
-  return '<div class="vov"><div class="vbug" aria-live="polite"><span class="t">'+sh('home')+'</span><b>'+lv.score.home+'-'+lv.score.away+'</b><span class="t">'+sh('away')+'</span><span class="p">'+esc(per)+'</span></div>'+low+'</div>';
+  VLIVE={m,lv};
+  return '<div class="vov">'+JUFA_SB.html(liveSB(m,lv))+low+'</div>';
 }
+/* スコアバグ（scorebug.js）に渡す形 */
+const sbTeams=m=>({home:{short:m.home.short,color:teamColor(m.home)},away:{short:m.away.short,color:teamColor(m.away)}});
+function liveSB(m,lv){
+  const reds={home:0,away:0};(lv.cards||[]).forEach(c=>{if(c.kind==='S'&&reds[c.side]!=null)reds[c.side]++;});
+  let st;
+  if(lv.state!=='live')st={phase:'FT'};
+  else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now(),lv.period);
+  else st=lv.period==='ハーフタイム'?{phase:'HT'}:lv.period==='試合終了'?{phase:'FT'}:{phase:'txt',text:lv.period||'LIVE'};
+  if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
+  return Object.assign(sbTeams(m),{score:lv.score,reds,pk:lv.pk},st);
+}
+/* 時計は1秒ごとに進める（点数などは速報を読み直したとき） */
+let VLIVE=null;
+setInterval(()=>{
+  if(!VLIVE||!VLIVE.lv.clock)return;
+  const el=document.querySelector('#mvid .vov .jsb');if(!el)return;
+  const t=document.createElement('div');t.innerHTML=JUFA_SB.html(liveSB(VLIVE.m,VLIVE.lv));el.replaceWith(t.firstChild);
+},1000);
 /* ---------- アーカイブ（試合のあとの動画）：再生している時間に合わせて、得点・交代・警告を重ねる ----------
  *  事務局・当番校が「前半のキックオフは動画の何分何秒」を入れた試合だけ（後半は公式記録の入力の時刻から自動） */
 const PBASE=[0,45,90,105],PNAME=['前半','後半','延長前半','延長後半'];
@@ -1035,20 +1050,20 @@ let ARCH=null;
 function archSetup(m,d,k){
   const sh=sd=>esc((sd==='home'?m.home:m.away).short),ev=[];
   (d.goals||[]).forEach(g=>{const t=evT(g,k);if(t!=null)ev.push({t,goal:g.side,html:'<b>GOAL</b><span>⚽ '+(g.minute?esc(g.minute)+"' ":'')+esc(g.scorer)+(g.type==='PK'?' (PK)':'')+'</span><small>'+sh(g.side)+'</small>'});});
-  (d.cards||[]).forEach(c=>{const t=evT(c,k);if(t!=null)ev.push({t,html:'<i class="ico '+(c.kind==='C'?'c':'s')+'"></i><span>'+(c.minute?esc(c.minute)+"' ":'')+esc(c.name)+'</span><small>'+sh(c.side)+'</small>'});});
+  (d.cards||[]).forEach(c=>{const t=evT(c,k);if(t!=null)ev.push({t,red:c.kind==='S'?c.side:null,html:'<i class="ico '+(c.kind==='C'?'c':'s')+'"></i><span>'+(c.minute?esc(c.minute)+"' ":'')+esc(c.name)+'</span><small>'+sh(c.side)+'</small>'});});
   (d.subs||[]).forEach(x=>{const t=evT(x,k);if(t!=null)ev.push({t,html:'<span class="in">▲ '+esc(x.in)+'</span><span class="out">▼ '+esc(x.out)+'</span><small>'+sh(x.side)+(x.minute?' '+esc(x.minute)+(x.minute==='HT'?'':"'"):'')+'</small>'});});
   ev.sort((a,b)=>a.t-b.t);
-  return {m,k,ev,sh,last:''};
+  const v=JUFA_VIDEO.of(m.matchId);
+  return {m,k,len:(v&&v.sync&&v.sync.len)||null,ev,sh,last:''};
 }
 function archDraw(A,now){
   const k=A.k,m=A.m;let html='';
   if(now>=k[0]-2){
-    let i=0;for(let j=0;j<4;j++)if(k[j]!=null&&now>=k[j])i=j;
-    let per=PNAME[i];
-    if(i===0&&k[1]!=null&&now>k[0]+47*60)per='ハーフタイム';
-    const sc={home:0,away:0};A.ev.forEach(e=>{if(e.goal&&e.t<=now)sc[e.goal]++;});
+    const sc={home:0,away:0},reds={home:0,away:0};A.ev.forEach(e=>{if(e.t<=now){if(e.goal)sc[e.goal]++;if(e.red)reds[e.red]++;}});
     const cur=A.ev.filter(e=>e.t<=now&&now-e.t<10).pop();
-    html='<div class="vbug"><span class="t">'+A.sh('home')+'</span><b>'+sc.home+'-'+sc.away+'</b><span class="t">'+A.sh('away')+'</span><span class="p">'+esc(per)+'</span></div>'+
+    let st=JUFA_SB.fromVideo(now,k,A.len);if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
+    const pk=st.phase==='FT'&&m.score&&m.score.pk?m.score.pk:null;
+    html=JUFA_SB.html(Object.assign(sbTeams(m),{score:sc,reds,pk},st))+
       (cur?'<div class="vlow'+(cur.goal?' goal':'')+'" data-t="1">'+cur.html+'</div>':'');
   }
   if(html!==A.last){A.last=html;const ov=document.querySelector('#mvid .vov');if(ov)ov.innerHTML=html;}
