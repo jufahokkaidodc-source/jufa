@@ -1028,7 +1028,8 @@ function evT(e,k){
   const p=Math.max(0,Math.min(3,Math.floor((Number(e.sort)||0)/1000))),base=k[p];if(base==null)return null;
   const mm=String(e.minute||'').match(/^(\d+)(?:\+(\d+))?/);if(!mm)return null;
   const inm=Math.max(0,Number(mm[1])+(mm[2]?Number(mm[2]):0)-PBASE[p]);
-  return base+Math.max(0,(inm-0.5)*60);
+  // 「73分」は 72:00〜72:59 のどこか。先に出すとネタばれになるので、その分の終わり（73:00）に出す
+  return base+inm*60;
 }
 let ARCH=null;
 function archSetup(m,d,k){
@@ -1070,7 +1071,7 @@ function archWire(box){
 }
 function archSeek(t){
   if(!ARCH||!ARCH.player||typeof ARCH.player.seekTo!=='function')return;
-  ARCH.player.seekTo(Math.max(0,t-8),true);if(ARCH.player.playVideo)ARCH.player.playVideo();
+  ARCH.player.seekTo(Math.max(0,t-65),true);if(ARCH.player.playVideo)ARCH.player.playVideo();
   const v=document.getElementById('mvid');if(v)v.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.addEventListener('click',e=>{const li=e.target.closest&&e.target.closest('[data-vt]');if(li&&ARCH&&ARCH.player)archSeek(Number(li.dataset.vt));});
