@@ -119,7 +119,8 @@ button{cursor:pointer}
 .vframe{container-type:inline-size}
 .vframe:fullscreen,.vframe.vfull{border-radius:0;border:0;aspect-ratio:auto;width:100%;height:100%}
 .vframe.vfull{position:fixed;inset:0;z-index:9999;height:100dvh}
-.vframe{--u:clamp(0.42px,calc(100cqw / 1920 * 1.35),1px)}
+/* 1u ＝ 映像の幅 ÷ 1920。画面の大きさが変わっても、映像に対する大きさは同じ（配信用のページ・フルHDの配信と同じ割合） */
+.vframe{--u:calc(100cqw / 1920)}
 .vov,.vtl{position:absolute;inset:0;pointer-events:none;font-size:clamp(11px,2.3cqw,26px)}
 .vlow{position:absolute;left:3%;bottom:7%;max-width:88%;display:flex;align-items:center;gap:.6em;flex-wrap:wrap;background:rgba(0,0,0,.82);color:#fff;border-left:.3em solid var(--red,#E60012);border-radius:.3em;padding:.5em .8em;font-weight:700;animation:vin .45s ease-out}
 .vlow b{background:var(--red,#E60012);padding:.15em .5em;border-radius:.2em;letter-spacing:.08em}
