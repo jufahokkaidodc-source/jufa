@@ -255,7 +255,12 @@
       lastLv=lv;lastCtx=ctx;
       var cfg=BD.cfg(ctx.cfg),now=Date.now(),bc=(lv&&lv.bc)||{},bo=bc.board||{};
       if(bc.stop){clearPg();clearBoard();return {board:false,hideBug:true};}       // 緊急停止
-      var ph=BD.phase(lv);
+      var ph=BD.phase(lv),tnow=ctx.now||now;
+      // 最初に見たのが、前半・後半を開始した直後（90秒以内）なら、KICK OFF・SECOND HALF を出す（キックオフのあとに開いた人にも）
+      if(phase===null&&ph==='live'&&lv&&lv.clock){
+        var c0=lv.clock,just=function(p){return c0[p]&&Number(c0[p].s)>1e12&&!c0[p].e&&tnow-Number(c0[p].s)<90000;};
+        if(just('後半'))P.showProgress('sh',lv,ctx);else if(just('前半')&&!c0['後半'])P.showProgress('ko',lv,ctx);
+      }
       if(phase!==null&&ph!==phase){
         // フェーズが変わった：進行テロップ。ハーフタイム・試合終了に入ったら、待っているイベントテロップを捨てる（記録は消さない）
         var t=ph==='live'?(phase==='HT'?'sh':'ko'):ph==='HT'?'ht':ph==='FT'?'ft':null;

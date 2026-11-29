@@ -10,7 +10,8 @@
    例 https://www.jufahokkaido.com/new/overlay.html?comp=2027-L1&match=2027-L1-101
    ・ソースの大きさは 幅1920・高さ1080。スコアバグのほかは透明
    ・点数・退場者・テロップ（ゴール・警告・退場・交代）は公式記録の入力から（5秒ごとに読み直す）。時計は「前半を開始」などを押した時刻から自動で進む
-   ・&delay=20 を付けると、時計と点数を20秒遅らせる（配信の映像が遅れて届く分を合わせる）
+   ・OBS を現地のパソコンで使うとき（カメラの映像に重ねて配信）は、遅らせなくてよい（グラフィックも映像と一緒に遅れて届く）
+   ・&delay=20 を付けると、時計と点数を20秒遅らせる。&delay=auto なら「📺 配信」で測った配信の遅れ（配信を受けて重ねるとき）
    ・&bg=1 を付けると、確かめ用に緑の背景を出す
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +31,7 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
 <script src="./board.js"></script>
 <script>
 (function(){
-  var Q=new URLSearchParams(location.search),COMP=Q.get('comp')||'',MID=Q.get('match')||'',DELAY=Math.max(0,Number(Q.get('delay'))||0)*1000;
+  var Q=new URLSearchParams(location.search),COMP=Q.get('comp')||'',MID=Q.get('match')||'',DELAY0=Math.max(0,Number(Q.get('delay'))||0)*1000,AUTO=Q.get('delay')==='auto';
   if(Q.get('bg'))document.body.classList.add('bg');
   var API='https://app.jufahokkaido.com/api/live?v=1';
   var M=null,T={home:{},away:{}},HIST=[],mark=null,lastLv=null;
@@ -51,25 +52,27 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
   function load(){
     var cb='__sb'+Date.now(),s=document.createElement('script');
     window[cb]=function(d){try{delete window[cb];}catch(e){}s.remove();
-      if(d&&d.ok){if(d.ms)JUFA_TL.setMs(d.ms);if(d.board)CFG=d.board;var m=(d.matches||[]).find(function(x){return x.matchId===MID;})||null;if(esOk&&HIST.length)return;HIST.push({at:Date.now(),m:m});HIST=HIST.filter(function(h){return Date.now()-h.at<DELAY+60000;});}};
+      if(d&&d.ok){if(d.ms)JUFA_TL.setMs(d.ms);if(d.board)CFG=d.board;var m=(d.matches||[]).find(function(x){return x.matchId===MID;})||null;if(esOk&&HIST.length)return;HIST.push({at:Date.now(),m:m});HIST=HIST.filter(function(h){return Date.now()-h.at<DLY()+300000;});}};
     s.onerror=function(){s.remove();};
     s.src=API+'&callback='+cb;document.head.appendChild(s);
   }
-  function cur(){var at=Date.now()-DELAY,o=null;HIST.forEach(function(h){if(h.at<=at)o=h;});return o?o.m:null;}
+  // 遅らせる秒：&delay=20 ならその秒。&delay=auto なら「📺 配信」で測った配信の遅れ（OBS を現地で使うときは付けない）
+  function DLY(){if(!AUTO)return DELAY0;var l=HIST.length?HIST[HIST.length-1].m:null;return ((l&&l.bc&&Number(l.bc.lag))||0)*1000;}
+  function cur(){var at=Date.now()-DLY(),o=null;HIST.forEach(function(h){if(h.at<=at)o=h;});return o?o.m:null;}
   function draw(){
     if(!M)return;
     var lv=cur(),st,score=M.score||{home:0,away:0},reds={home:[],away:[]},pk=M.score&&M.score.pk||null,hidden=false;
     if(lv){
       score=lv.score;pk=lv.pk;reds=JUFA_TL.reds(lv.cards);
       if(lv.state!=='live')st={phase:'FT'};
-      else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now()-DELAY,lv.period,lv.half,lv.et);
+      else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now()-DLY(),lv.period,lv.half,lv.et);
       else st={phase:'txt',text:lv.period||'LIVE'};
       if(st.phase==='pre')hidden=true; // キックオフ前（「前半を開始」の前）は、スコアバグを出さない
       // 新しい出来事 → テロップ。配信の操作（消す・出し直す・隠す）
       if(lv!==lastLv){lastLv=lv;var r=JUFA_TL.fromLive(mark,lv);mark=r.mark;r.events.forEach(tl.push);}
       hidden=JUFA_TL.control(tl,lv).hidden||hidden;
       // 優先：緊急停止 ＞ 進行テロップ ＞ ハーフタイム・試合終了 ＞ イベントテロップ ＞ スコアバグ
-      var b=bd.tick(lv,{comp:COMPNAME,home:T.home,away:T.away,cfg:CFG});if(b.hideBug)hidden=true;stage.classList.toggle('bd-on',b.board);
+      var b=bd.tick(lv,{comp:COMPNAME,home:T.home,away:T.away,cfg:CFG,now:Date.now()-DLY()});if(b.hideBug)hidden=true;stage.classList.toggle('bd-on',b.board);
     }else{st=M.score?{phase:'FT'}:{phase:'pre'};if(!M.score)hidden=true;}
     JUFA_SB.put(stage,tl.apply({home:T.home,away:T.away,score:score,reds:reds,pk:pk,phase:st.phase,clock:st.clock,add:st.add,text:st.text,ko:st.ko,hidden:hidden}));
   }
@@ -79,7 +82,7 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
     es=new EventSource(API.replace(/\/api\/live\?v=1$/,'/api/live/stream')+'?match='+encodeURIComponent(MID));
     es.onopen=function(){esOk=true;};es.onerror=function(){esOk=false;};
     es.onmessage=function(ev){try{var d=JSON.parse(ev.data);if(!d||!d.ok)return;esOk=true;if(d.ms)JUFA_TL.setMs(d.ms);if(d.board)CFG=d.board;
-      HIST.push({at:Date.now(),m:d.match||null});HIST=HIST.filter(function(h){return Date.now()-h.at<DELAY+60000;});}catch(e){}};
+      HIST.push({at:Date.now(),m:d.match||null});HIST=HIST.filter(function(h){return Date.now()-h.at<DLY()+300000;});}catch(e){}};
   }
   var lastPoll=0;
   load();setInterval(function(){if(!esOk||Date.now()-lastPoll>30000){lastPoll=Date.now();load();}},5000);setInterval(draw,250);
