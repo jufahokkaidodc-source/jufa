@@ -9,7 +9,7 @@
   配信用のスコアバグ（TYPE 01）：配信ソフト（OBS など）の「ブラウザ」ソースに、このページのURLを入れる
    例 https://www.jufahokkaido.com/new/overlay.html?comp=2027-L1&match=2027-L1-101
    ・ソースの大きさは 幅1920・高さ1080。スコアバグのほかは透明
-   ・点数・退場者は公式記録の入力から（10秒ごとに読み直す）。時計は「前半を開始」などを押した時刻から自動で進む
+   ・点数・退場者・テロップ（ゴール・警告・退場・交代）は公式記録の入力から（5秒ごとに読み直す）。時計は「前半を開始」などを押した時刻から自動で進む
    ・&delay=20 を付けると、時計と点数を20秒遅らせる（配信の映像が遅れて届く分を合わせる）
    ・&bg=1 を付けると、確かめ用に緑の背景を出す
 -->
@@ -20,35 +20,29 @@
 html,body{margin:0;background:transparent;overflow:hidden}
 #stage{position:relative;width:100vw;height:56.25vw;container-type:inline-size;--u:calc(100cqw / 1920)}
 body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
-.low{position:absolute;left:calc(var(--u)*48);bottom:calc(var(--u)*72);display:flex;align-items:center;gap:calc(var(--u)*16);background:#151719;color:#fff;font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:calc(var(--u)*30);
-  padding:calc(var(--u)*12) calc(var(--u)*24) calc(var(--u)*12) calc(var(--u)*12);border-radius:calc(var(--u)*6);animation:in .45s ease-out}
-.low b{background:#E42335;padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:calc(var(--u)*4);letter-spacing:.08em;font-family:"Barlow Semi Condensed",sans-serif}
-.low small{color:#cfcfcf;font-size:calc(var(--u)*24)}
-.low.bye{opacity:0;transition:.6s}
-@keyframes in{from{opacity:0;transform:translateX(calc(var(--u)*-30))}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div id="stage"></div>
 <script src="./scorebug.js"></script>
+<script src="./telop.js"></script>
 <script>
 (function(){
   var Q=new URLSearchParams(location.search),COMP=Q.get('comp')||'',MID=Q.get('match')||'',DELAY=Math.max(0,Number(Q.get('delay'))||0)*1000;
   if(Q.get('bg'))document.body.classList.add('bg');
   var API='https://app.jufahokkaido.com/api/live?v=1';
-  var M=null,T={home:{},away:{}},LV=null,HIST=[],seen=null,lowTimer=null;
-  var stage=document.getElementById('stage');
-  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var M=null,T={home:{},away:{}},HIST=[],mark=null,lastLv=null;
+  var stage=document.getElementById('stage'),tl=JUFA_TL.player(stage,{teams:T});
   function getJSON(f){return fetch('../results/data/'+f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
   // チーム（略称・色）
   Promise.all([getJSON(encodeURIComponent(COMP)+'.json'),getJSON(encodeURIComponent(COMP)+'-roster.json').catch(function(){return null;})]).then(function(r){
     M=(r[0].matches||[]).find(function(x){return x.matchId===MID;});
     if(!M)return;
     var col={};((r[1]&&r[1].teams)||[]).forEach(function(t){if(t.profile&&t.profile.color)col[t.team.id]=t.profile.color;});
-    T={home:{short:M.home.short,color:col[M.home.id]},away:{short:M.away.short,color:col[M.away.id]}};
+    T.home={short:M.home.short,color:col[M.home.id]};T.away={short:M.away.short,color:col[M.away.id]};tl.teams=T;
     draw();
   });
-  // 速報（公式記録の入力中の内容）を10秒ごとに。delay のときは、その分前に読んだ中身を使う
+  // 速報（公式記録の入力中の内容）を5秒ごとに。delay のときは、その分前に読んだ中身を使う
   function load(){
     var cb='__sb'+Date.now(),s=document.createElement('script');
     window[cb]=function(d){try{delete window[cb];}catch(e){}s.remove();
@@ -59,25 +53,20 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
   function cur(){var at=Date.now()-DELAY,o=null;HIST.forEach(function(h){if(h.at<=at)o=h;});return o?o.m:null;}
   function draw(){
     if(!M)return;
-    var lv=cur(),st,score=M.score||{home:0,away:0},reds={home:0,away:0},pk=M.score&&M.score.pk||null;
+    var lv=cur(),st,score=M.score||{home:0,away:0},reds={home:[],away:[]},pk=M.score&&M.score.pk||null,hidden=false;
     if(lv){
-      score=lv.score;pk=lv.pk;(lv.cards||[]).forEach(function(c){if(c.kind==='S'&&reds[c.side]!=null)reds[c.side]++;});
+      score=lv.score;pk=lv.pk;reds=JUFA_TL.reds(lv.cards);
       if(lv.state!=='live')st={phase:'FT'};
-      else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now()-DELAY,lv.period);
+      else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now()-DELAY,lv.period,lv.half,lv.et);
       else st={phase:'txt',text:lv.period||'LIVE'};
-      // 新しい得点：下に10秒だけ
-      var n=(lv.goals||[]).length;
-      if(seen!=null&&n>seen){var g=lv.goals[n-1],tm=g.side==='home'?T.home:T.away;
-        var old=stage.querySelector('.low');if(old)old.remove();clearTimeout(lowTimer);
-        var el=document.createElement('div');el.className='low';el.innerHTML='<b>GOAL</b><span>'+(g.minute?esc(g.minute)+"' ":'')+esc(g.name)+(g.pk?' (PK)':'')+'</span><small>'+esc(tm.short)+'</small>';stage.appendChild(el);
-        lowTimer=setTimeout(function(){el.classList.add('bye');setTimeout(function(){el.remove();},700);},10000);}
-      seen=n;
+      if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
+      // 新しい出来事 → テロップ。配信の操作（消す・出し直す・隠す）
+      if(lv!==lastLv){lastLv=lv;var r=JUFA_TL.fromLive(mark,lv);mark=r.mark;r.events.forEach(tl.push);}
+      hidden=JUFA_TL.control(tl,lv).hidden;
     }else st=M.score?{phase:'FT'}:{phase:'pre',ko:M.kickoff||''};
-    var html=JUFA_SB.html({home:T.home,away:T.away,score:score,reds:reds,pk:pk,phase:st.phase,clock:st.clock,add:st.add,text:st.text,ko:st.ko});
-    var old=stage.querySelector('.jsb');
-    if(old){if(old.outerHTML!==html){var t=document.createElement('div');t.innerHTML=html;old.replaceWith(t.firstChild);}}else stage.insertAdjacentHTML('afterbegin',html);
+    JUFA_SB.put(stage,tl.apply({home:T.home,away:T.away,score:score,reds:reds,pk:pk,phase:st.phase,clock:st.clock,add:st.add,text:st.text,ko:st.ko,hidden:hidden}));
   }
-  load();setInterval(load,10000);setInterval(draw,500);
+  load();setInterval(load,5000);setInterval(draw,250);
 })();
 </script>
 </body>
