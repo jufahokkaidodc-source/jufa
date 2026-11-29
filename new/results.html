@@ -1018,22 +1018,21 @@ function overlay(m,lv){
 /* スコアバグ（scorebug.js）に渡す形 */
 const sbTeams=m=>({home:{short:m.home.short,color:teamColor(m.home)},away:{short:m.away.short,color:teamColor(m.away)}});
 function liveSB(m,lv){
-  const reds=JUFA_TL?JUFA_TL.reds(lv.cards):{home:0,away:0};
+  const reds=JUFA_TL?JUFA_TL.reds(lv.cards):{home:[],away:[]};
   let st;
   if(lv.state!=='live')st={phase:'FT'};
-  else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now(),lv.period);
+  else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now(),lv.period,lv.half,lv.et);
   else st=lv.period==='ハーフタイム'?{phase:'HT'}:lv.period==='試合終了'?{phase:'FT'}:{phase:'txt',text:lv.period||'LIVE'};
   if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
   const o=Object.assign(sbTeams(m),{score:lv.score,reds,pk:lv.pk},st);
+  if(HTL)o.hidden=JUFA_TL.control(HTL,lv).hidden; // 配信の操作（テロップを消す・出し直す・スコアバグを隠す）
   return HTL?HTL.apply(o):o;
 }
 /* 時計は1秒ごとに進める（点数などは速報を読み直したとき） */
 let VLIVE=null;
 setInterval(()=>{
   if(!VLIVE)return;
-  const el=document.querySelector('#mvid .vov .jsb');if(!el)return;
-  const h=JUFA_SB.html(liveSB(VLIVE.m,VLIVE.lv));if(h===VLIVE.last)return;VLIVE.last=h;
-  const t=document.createElement('div');t.innerHTML=h;el.replaceWith(t.firstChild);
+  JUFA_SB.put(document.querySelector('#mvid .vov'),liveSB(VLIVE.m,VLIVE.lv));
 },250);
 /* ---------- アーカイブ（試合のあとの動画）：再生している時間に合わせて、得点・交代・警告を重ねる ----------
  *  事務局・当番校が「前半のキックオフは動画の何分何秒」を入れた試合だけ（後半は公式記録の入力の時刻から自動） */
@@ -1065,9 +1064,10 @@ function archDraw(A,now){
     let st=JUFA_SB.fromVideo(now,k,A.len);if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
     const pk=st.phase==='FT'&&m.score&&m.score.pk?m.score.pk:null;
     let o=Object.assign(sbTeams(m),{score:sc,reds,pk},st);if(HTL)o=HTL.apply(o);
-    html=JUFA_SB.html(o);
+    html=o;
   }
-  if(html!==A.last){A.last=html;const ov=document.querySelector('#mvid .vov');if(ov)ov.innerHTML=html;}
+  const ov=document.querySelector('#mvid .vov');if(!ov)return;
+  if(html)JUFA_SB.put(ov,html);else if(ov.firstChild){ov.innerHTML='';ov._sb='';}
 }
 function ytApi(){
   if(window.YT&&YT.Player)return Promise.resolve();
@@ -1102,7 +1102,7 @@ function videoBox(m,lv,d){
   let emb=src.kind==='youtube'?src.embed.replace('https://www.youtube-nocookie.com/','https://www.youtube.com/')+(src.embed.includes('?')?'&':'?')+'fs=0':src.embed;
   if(K){emb+='&enablejsapi=1&origin='+encodeURIComponent(location.origin);const old=ARCH&&ARCH.m.matchId===m.matchId?ARCH:null;ARCH=Object.assign(archSetup(m,d||{},K),old?{el:old.el,player:old.player,timer:old.timer}:{});}
   else if(ARCH&&ARCH.m.matchId!==m.matchId){clearInterval(ARCH.timer);ARCH=null;}
-  const body=src.embed?'<div class="vframe"><iframe src="'+esc(emb)+'" title="試合の映像" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>'+overlay(m,lv)+'<div class="vtl"></div>'+'<button type="button" class="vfs" aria-label="全画面で見る">⛶ 全画面</button></div>'
+  const body=src.embed?'<div class="vframe" data-tl-host><iframe src="'+esc(emb)+'" title="試合の映像" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>'+overlay(m,lv)+'<div class="vtl"></div>'+'<button type="button" class="vfs" aria-label="全画面で見る">⛶ 全画面</button></div>'
     :'<a class="vbtn" href="'+esc(src.url)+'" target="_blank" rel="noopener">▶ '+(src.kind==='hudl'?'hudl で見る':'映像を見る')+'</a>';
   return '<section id="mvid" class="mvid" data-key="'+esc(m.matchId+'|'+src.url)+'"><div class="vtop"><h2>'+title+'</h2></div>'+body+
     '<p class="vnote"><span>'+(src.kind==='hudl'?'映像は hudl で配信しています。':'映像は YouTube で配信しています。')+'</span>'+(src.embed&&src.kind==='youtube'?'<a class="vyt" href="'+esc(src.url)+'" target="_blank" rel="noopener">映像が出ないときは YouTube で開く ›</a>':'')+(K?'<span>映像の上の点数・得点・交代・警告は、公式記録から再生の時間に合わせて出しています。</span>':'')+(lv&&src.embed?'<span>映像の上の点数・得点・交代・警告は、公式記録の入力から自動で出ています（映像と少しずれることがあります）。</span>':'')+'</p></section>';

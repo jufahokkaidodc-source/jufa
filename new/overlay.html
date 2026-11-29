@@ -31,7 +31,7 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
   var Q=new URLSearchParams(location.search),COMP=Q.get('comp')||'',MID=Q.get('match')||'',DELAY=Math.max(0,Number(Q.get('delay'))||0)*1000;
   if(Q.get('bg'))document.body.classList.add('bg');
   var API='https://app.jufahokkaido.com/api/live?v=1';
-  var M=null,T={home:{},away:{}},HIST=[],mark=null,lastLv=null,lastHtml='';
+  var M=null,T={home:{},away:{}},HIST=[],mark=null,lastLv=null;
   var stage=document.getElementById('stage'),tl=JUFA_TL.player(stage,{teams:T});
   function getJSON(f){return fetch('../results/data/'+f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
   // チーム（略称・色）
@@ -53,20 +53,18 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
   function cur(){var at=Date.now()-DELAY,o=null;HIST.forEach(function(h){if(h.at<=at)o=h;});return o?o.m:null;}
   function draw(){
     if(!M)return;
-    var lv=cur(),st,score=M.score||{home:0,away:0},reds={home:[],away:[]},pk=M.score&&M.score.pk||null;
+    var lv=cur(),st,score=M.score||{home:0,away:0},reds={home:[],away:[]},pk=M.score&&M.score.pk||null,hidden=false;
     if(lv){
       score=lv.score;pk=lv.pk;reds=JUFA_TL.reds(lv.cards);
       if(lv.state!=='live')st={phase:'FT'};
-      else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now()-DELAY,lv.period);
+      else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now()-DELAY,lv.period,lv.half,lv.et);
       else st={phase:'txt',text:lv.period||'LIVE'};
       if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
-      // 新しい出来事 → テロップ
+      // 新しい出来事 → テロップ。配信の操作（消す・出し直す・隠す）
       if(lv!==lastLv){lastLv=lv;var r=JUFA_TL.fromLive(mark,lv);mark=r.mark;r.events.forEach(tl.push);}
+      hidden=JUFA_TL.control(tl,lv).hidden;
     }else st=M.score?{phase:'FT'}:{phase:'pre',ko:M.kickoff||''};
-    var s=tl.apply({home:T.home,away:T.away,score:score,reds:reds,pk:pk,phase:st.phase,clock:st.clock,add:st.add,text:st.text,ko:st.ko});
-    var html=JUFA_SB.html(s);if(html===lastHtml)return;lastHtml=html;
-    var old=stage.querySelector('.jsb');
-    if(old){var t=document.createElement('div');t.innerHTML=html;old.replaceWith(t.firstChild);}else stage.insertAdjacentHTML('afterbegin',html);
+    JUFA_SB.put(stage,tl.apply({home:T.home,away:T.away,score:score,reds:reds,pk:pk,phase:st.phase,clock:st.clock,add:st.add,text:st.text,ko:st.ko,hidden:hidden}));
   }
   load();setInterval(load,5000);setInterval(draw,250);
 })();
