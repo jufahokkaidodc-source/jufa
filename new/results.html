@@ -121,6 +121,7 @@ button{cursor:pointer}
 .vframe.vfull{position:fixed;inset:0;z-index:9999;height:100dvh}
 /* 1u ＝ 映像の幅 ÷ 1920。画面の大きさが変わっても、映像に対する大きさは同じ（配信用のページ・フルHDの配信と同じ割合） */
 .vframe{--u:calc(100cqw / 1920)}
+.vframe.bd-on .jtl{visibility:hidden}
 .vov,.vtl{position:absolute;inset:0;pointer-events:none;font-size:clamp(11px,2.3cqw,26px)}
 .vlow{position:absolute;left:3%;bottom:7%;max-width:88%;display:flex;align-items:center;gap:.6em;flex-wrap:wrap;background:rgba(0,0,0,.82);color:#fff;border-left:.3em solid var(--red,#E60012);border-radius:.3em;padding:.5em .8em;font-weight:700;animation:vin .45s ease-out}
 .vlow b{background:var(--red,#E60012);padding:.15em .5em;border-radius:.2em;letter-spacing:.08em}
@@ -447,6 +448,7 @@ a.h2r:hover .sc b{color:var(--red)}
 <script src="./video.js"></script>
 <script src="./scorebug.js"></script>
 <script src="./telop.js"></script>
+<script src="./board.js"></script>
 <script>
 /* 順位の上がり下がり（前の試合日のあとの順位と比べる。rankPrev はホームページの書き出しが入れる） */
 function rkMove(prev,r){const id=r&&r.team&&r.team.id,p=prev&&id?Number(prev[id]):0,n=Number(r&&r.rank);if(!p||!n||p===n)return '';const up=p>n;return '<i class="rkm '+(up?'up':'dn')+'" title="前の試合日から'+Math.abs(p-n)+'つ'+(up?'上がった':'下がった')+'">'+(up?'▲':'▼')+Math.abs(p-n)+'</i>';}
@@ -1028,10 +1030,17 @@ function liveSB(m,lv){
   if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
   const o=Object.assign(sbTeams(m),{score:lv.score,reds,pk:lv.pk},st);
   if(HTL)o.hidden=JUFA_TL.control(HTL,lv).hidden; // 配信の操作（テロップを消す・出し直す・スコアバグを隠す）
+  // 試合進行テロップ・ハーフタイム／試合終了のグラフィック（優先：緊急停止 ＞ 進行 ＞ ボード ＞ イベントテロップ ＞ スコアバグ）
+  if(window.JUFA_BD){
+    if(!HBD||HBD.mid!==m.matchId){const f=document.querySelector('#mvid .vframe .jbx');if(f)f.remove();HBD=JUFA_BD.player(()=>document.querySelector('#mvid .vframe'),{onBreak:()=>{if(HTL)HTL.clear();}});HBD.mid=m.matchId;}
+    const T=sbTeams(m);T.home.name=m.home.name||m.home.short;T.away.name=m.away.name||m.away.short;
+    const b=HBD.tick(lv,{comp:DATA.competition&&DATA.competition.name,home:T.home,away:T.away,cfg:JUFA_LIVE.data&&JUFA_LIVE.data.board});
+    if(b.hideBug)o.hidden=true;const vf=document.querySelector('#mvid .vframe');if(vf)vf.classList.toggle('bd-on',b.board);
+  }
   return HTL?HTL.apply(o):o;
 }
 /* 時計は1秒ごとに進める（点数などは速報を読み直したとき） */
-let VLIVE=null;
+let VLIVE=null,HBD=null;
 setInterval(()=>{
   if(!VLIVE)return;
   JUFA_SB.put(document.querySelector('#mvid .vov'),liveSB(VLIVE.m,VLIVE.lv));

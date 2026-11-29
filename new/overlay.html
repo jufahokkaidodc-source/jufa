@@ -20,33 +20,38 @@
 html,body{margin:0;background:transparent;overflow:hidden}
 #stage{position:relative;width:100vw;height:56.25vw;container-type:inline-size;--u:calc(100cqw / 1920)}
 body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
+#stage.bd-on .jtl{visibility:hidden}
 </style>
 </head>
 <body>
 <div id="stage"></div>
 <script src="./scorebug.js"></script>
 <script src="./telop.js"></script>
+<script src="./board.js"></script>
 <script>
 (function(){
   var Q=new URLSearchParams(location.search),COMP=Q.get('comp')||'',MID=Q.get('match')||'',DELAY=Math.max(0,Number(Q.get('delay'))||0)*1000;
   if(Q.get('bg'))document.body.classList.add('bg');
   var API='https://app.jufahokkaido.com/api/live?v=1';
   var M=null,T={home:{},away:{}},HIST=[],mark=null,lastLv=null;
-  var stage=document.getElementById('stage'),tl=JUFA_TL.player(stage,{teams:T});
+  var stage=document.getElementById('stage'),tl=JUFA_TL.player(stage,{teams:T}),COMPNAME='',CFG=null;
+  // 試合進行テロップ・ハーフタイム／試合終了のグラフィック。ハーフタイム・試合終了に入ったら、待っているイベントテロップは捨てる
+  var bd=JUFA_BD.player(stage,{onBreak:function(){tl.clear();}});
   function getJSON(f){return fetch('../results/data/'+f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
   // チーム（略称・色）
   Promise.all([getJSON(encodeURIComponent(COMP)+'.json'),getJSON(encodeURIComponent(COMP)+'-roster.json').catch(function(){return null;})]).then(function(r){
     M=(r[0].matches||[]).find(function(x){return x.matchId===MID;});
     if(!M)return;
     var col={};((r[1]&&r[1].teams)||[]).forEach(function(t){if(t.profile&&t.profile.color)col[t.team.id]=t.profile.color;});
-    T.home={short:M.home.short,color:col[M.home.id]};T.away={short:M.away.short,color:col[M.away.id]};tl.teams=T;
+    T.home={short:M.home.short,name:M.home.name||M.home.short,color:col[M.home.id]};T.away={short:M.away.short,name:M.away.name||M.away.short,color:col[M.away.id]};tl.teams=T;
+    COMPNAME=(r[0].competition&&r[0].competition.name)||'';
     draw();
   });
   // 速報（公式記録の入力中の内容）を5秒ごとに。delay のときは、その分前に読んだ中身を使う
   function load(){
     var cb='__sb'+Date.now(),s=document.createElement('script');
     window[cb]=function(d){try{delete window[cb];}catch(e){}s.remove();
-      if(d&&d.ok){if(d.ms)JUFA_TL.setMs(d.ms);var m=(d.matches||[]).find(function(x){return x.matchId===MID;})||null;if(esOk&&HIST.length)return;HIST.push({at:Date.now(),m:m});HIST=HIST.filter(function(h){return Date.now()-h.at<DELAY+60000;});}};
+      if(d&&d.ok){if(d.ms)JUFA_TL.setMs(d.ms);if(d.board)CFG=d.board;var m=(d.matches||[]).find(function(x){return x.matchId===MID;})||null;if(esOk&&HIST.length)return;HIST.push({at:Date.now(),m:m});HIST=HIST.filter(function(h){return Date.now()-h.at<DELAY+60000;});}};
     s.onerror=function(){s.remove();};
     s.src=API+'&callback='+cb;document.head.appendChild(s);
   }
@@ -63,6 +68,8 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
       // 新しい出来事 → テロップ。配信の操作（消す・出し直す・隠す）
       if(lv!==lastLv){lastLv=lv;var r=JUFA_TL.fromLive(mark,lv);mark=r.mark;r.events.forEach(tl.push);}
       hidden=JUFA_TL.control(tl,lv).hidden;
+      // 優先：緊急停止 ＞ 進行テロップ ＞ ハーフタイム・試合終了 ＞ イベントテロップ ＞ スコアバグ
+      var b=bd.tick(lv,{comp:COMPNAME,home:T.home,away:T.away,cfg:CFG});if(b.hideBug)hidden=true;stage.classList.toggle('bd-on',b.board);
     }else st=M.score?{phase:'FT'}:{phase:'pre',ko:M.kickoff||''};
     JUFA_SB.put(stage,tl.apply({home:T.home,away:T.away,score:score,reds:reds,pk:pk,phase:st.phase,clock:st.clock,add:st.add,text:st.text,ko:st.ko,hidden:hidden}));
   }
@@ -71,7 +78,7 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
   if(window.EventSource){
     es=new EventSource(API.replace(/\/api\/live\?v=1$/,'/api/live/stream')+'?match='+encodeURIComponent(MID));
     es.onopen=function(){esOk=true;};es.onerror=function(){esOk=false;};
-    es.onmessage=function(ev){try{var d=JSON.parse(ev.data);if(!d||!d.ok)return;esOk=true;if(d.ms)JUFA_TL.setMs(d.ms);
+    es.onmessage=function(ev){try{var d=JSON.parse(ev.data);if(!d||!d.ok)return;esOk=true;if(d.ms)JUFA_TL.setMs(d.ms);if(d.board)CFG=d.board;
       HIST.push({at:Date.now(),m:d.match||null});HIST=HIST.filter(function(h){return Date.now()-h.at<DELAY+60000;});}catch(e){}};
   }
   var lastPoll=0;
