@@ -64,13 +64,13 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
       if(lv.state!=='live')st={phase:'FT'};
       else if(lv.clock)st=JUFA_SB.fromClock(lv.clock,Date.now()-DELAY,lv.period,lv.half,lv.et);
       else st={phase:'txt',text:lv.period||'LIVE'};
-      if(st.phase==='pre')st={phase:'1H',clock:'00:00'};
+      if(st.phase==='pre')hidden=true; // キックオフ前（「前半を開始」の前）は、スコアバグを出さない
       // 新しい出来事 → テロップ。配信の操作（消す・出し直す・隠す）
       if(lv!==lastLv){lastLv=lv;var r=JUFA_TL.fromLive(mark,lv);mark=r.mark;r.events.forEach(tl.push);}
-      hidden=JUFA_TL.control(tl,lv).hidden;
+      hidden=JUFA_TL.control(tl,lv).hidden||hidden;
       // 優先：緊急停止 ＞ 進行テロップ ＞ ハーフタイム・試合終了 ＞ イベントテロップ ＞ スコアバグ
       var b=bd.tick(lv,{comp:COMPNAME,home:T.home,away:T.away,cfg:CFG});if(b.hideBug)hidden=true;stage.classList.toggle('bd-on',b.board);
-    }else st=M.score?{phase:'FT'}:{phase:'pre',ko:M.kickoff||''};
+    }else{st=M.score?{phase:'FT'}:{phase:'pre'};if(!M.score)hidden=true;}
     JUFA_SB.put(stage,tl.apply({home:T.home,away:T.away,score:score,reds:reds,pk:pk,phase:st.phase,clock:st.clock,add:st.add,text:st.text,ko:st.ko,hidden:hidden}));
   }
   // 変わったらすぐ受け取る（Server-Sent Events）。つながっているあいだは、読み直しは30秒ごと（つながらないときは5秒ごと）
