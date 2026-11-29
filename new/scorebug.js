@@ -20,12 +20,16 @@
     '.jsb .r2>div{flex:none}'+
     '.jsb .cell{background:#151719;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);border-radius:0 0 calc(var(--u)*5) calc(var(--u)*5)}'+
     '.jsb .rc{display:inline-block;width:calc(var(--u)*13);height:calc(var(--u)*18);background:#E42335;border-radius:calc(var(--u)*2)}'+
+    '.jsb .rc.yr{background:linear-gradient(135deg,#F5C400 0 50%,#E42335 50% 100%)}'+
+    '.jsb .nm.gl{font-family:"Barlow Semi Condensed","Barlow Condensed",sans-serif;font-size:calc(var(--u)*36);letter-spacing:.06em;animation:jsbGl .5s ease-out}'+
+    '@keyframes jsbGl{from{transform:scale(1.25);opacity:.4}to{transform:none;opacity:1}}'+
     '.jsb .add{color:#fff;font-family:"Barlow Semi Condensed","Barlow Condensed",sans-serif;font-size:calc(var(--u)*24)}'+
     '.jsb .pk{font-family:"Barlow Semi Condensed","Barlow Condensed",sans-serif;font-size:calc(var(--u)*22)}'+
     '.jsb .pk small{font-family:"Noto Sans JP",sans-serif;font-size:calc(var(--u)*15);margin-right:calc(var(--u)*6);color:#cfcfcf}';
   var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var col=function(c){return /^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#888'};
+  var ink=function(c){c=col(c).slice(1);if(c.length===3)c=c.replace(/(.)/g,'$1$1');var r=parseInt(c.slice(0,2),16),g=parseInt(c.slice(2,4),16),b=parseInt(c.slice(4,6),16);return (r*299+g*587+b*114)/1000>160?'#151719':'#fff';};
   var mmss=function(sec){sec=Math.max(0,Math.floor(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
   var addTx=function(sec){sec=Math.max(0,Math.floor(sec));return '+'+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
   var SB={};
@@ -69,19 +73,24 @@
     else if(ph==='txt')ck='<div class="ck tx">'+esc(s.text||'')+'</div>';
     else ck='<div class="ck">'+esc(s.clock||'00:00')+'</div>';
     var h=s.home||{},a=s.away||{},sc=s.score||{home:0,away:0},rd=s.reds||{home:0,away:0};
-    var r1='<div class="r1"><div class="bar" style="background:'+col(h.color)+'"></div><div class="nm">'+esc(h.short)+'</div>'+
+    // 退場者：数（赤）か、['R','YR'] の並び（YR＝2枚目の警告による退場）
+    var rl=function(v){if(Array.isArray(v))return v;var o=[];for(var i=0;i<(v|0);i++)o.push('R');return o;};
+    var RH=rl(rd.home),RA=rl(rd.away);
+    // ゴール直後（2秒）：得点したチームの名前の所がチームカラーになり GOAL!
+    var nm=function(t,side){return s.flash===side?'<div class="nm gl" style="background:'+col(t.color)+';color:'+ink(t.color)+'">GOAL!</div>':'<div class="nm">'+esc(t.short)+'</div>';};
+    var r1='<div class="r1"><div class="bar" style="background:'+col(h.color)+'"></div>'+nm(h,'home')+
       '<div class="sc"><span>'+(sc.home|0)+'</span><i>-</i><span>'+(sc.away|0)+'</span></div>'+
-      '<div class="nm">'+esc(a.short)+'</div><div class="bar" style="background:'+col(a.color)+'"></div>'+ck+'</div>';
+      nm(a,'away')+'<div class="bar" style="background:'+col(a.color)+'"></div>'+ck+'</div>';
     // 下に足す段：退場者（チーム名の下）・PK戦（点数の下）・アディショナルタイム（時計の下）
-    var reds=function(n){var o='';for(var i=0;i<Math.min(n|0,5);i++)o+='<span class="rc"></span>';return o;};
-    var any=(rd.home|0)||(rd.away|0)||s.add||(s.pk&&(ph==='PK'||ph==='FT'));
+    var reds=function(L){return L.slice(0,5).map(function(k){return '<span class="rc'+(k==='YR'?' yr':'')+'"></span>';}).join('');};
+    var any=RH.length||RA.length||s.add||(s.pk&&(ph==='PK'||ph==='FT'));
     var r2='';
     if(any){
       var u='calc(var(--u)*';
       r2='<div class="r2"><div style="width:'+u+'8)"></div>'+
-        '<div class="'+((rd.home|0)?'cell':'')+'" style="width:'+u+'170)">'+reds(rd.home)+'</div>'+
+        '<div class="'+(RH.length?'cell':'')+'" style="width:'+u+'170)">'+reds(RH)+'</div>'+
         '<div class="'+(s.pk&&(ph==='PK'||ph==='FT')?'cell pk':'')+'" style="width:'+u+'132)">'+(s.pk&&(ph==='PK'||ph==='FT')?'<small>PK</small>'+(s.pk.home|0)+' - '+(s.pk.away|0):'')+'</div>'+
-        '<div class="'+((rd.away|0)?'cell':'')+'" style="width:'+u+'170)">'+reds(rd.away)+'</div>'+
+        '<div class="'+(RA.length?'cell':'')+'" style="width:'+u+'170)">'+reds(RA)+'</div>'+
         '<div style="width:'+u+'8)"></div>'+
         '<div class="'+(s.add?'cell add':'')+'" style="width:'+u+'112)">'+esc(s.add||'')+'</div></div>';
     }
