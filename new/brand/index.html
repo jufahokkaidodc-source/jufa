@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JUFA HOKKAIDO ブランドガイドライン</title>
+<meta name="description" content="北海道学生サッカー連盟のビジュアルアイデンティティ（色・グラフィック・文字・使い方）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./brand.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:56px}
+body{margin:0;background:#fff;color:#000;font-family:var(--jb-font-ja);font-size:15px;line-height:1.8}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* ヘッダー（黒） */
+.top{position:sticky;top:0;z-index:10;background:#000;color:#fff;border-bottom:1px solid #222}
+.top .wrap{display:flex;align-items:center;gap:16px;height:52px}
+.top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.top .logo img,footer img,.plate{background:#fff;border-radius:999px;padding:4px 10px}
+.top .logo img{height:34px;width:auto}
+.top .logo b{font-family:var(--jb-font-display);font-weight:800;letter-spacing:.06em;font-size:17px}
+.top nav{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;font-family:var(--jb-font-display);font-weight:700;font-size:13px;letter-spacing:.1em;white-space:nowrap;min-width:0}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{text-decoration:none;opacity:.8;padding:14px 0}
+.top nav a:hover,.top nav a:focus-visible{opacity:1;box-shadow:inset 0 -3px 0 var(--jb-red)}
+/* メインビジュアル */
+.hero{position:relative;background:#000;color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg svg{width:100%;height:100%;display:block}
+.hero .wrap{position:relative;padding-top:clamp(120px,22vw,260px);padding-bottom:clamp(40px,7vw,80px)}
+.hero .k{font-family:var(--jb-font-display);font-weight:700;letter-spacing:.3em;color:var(--jb-red);font-size:14px}
+.hero h1{margin:4px 0 0;font-family:var(--jb-font-display);font-weight:800;font-size:clamp(52px,11vw,136px);line-height:.86;letter-spacing:-.01em}
+.hero p{margin:12px 0 0;font-weight:900;font-size:clamp(16px,2.4vw,22px)}
+.hero small{display:block;margin-top:14px;color:var(--jb-silver);font-family:var(--jb-font-en);letter-spacing:.12em;font-size:12px}
+/* 章 */
+section.ch{padding:clamp(48px,8vw,96px) 0;border-bottom:1px solid var(--jb-line)}
+section.ch.dark{background:#000;color:#fff;border-color:#222}
+.no{font-family:var(--jb-font-num);font-weight:700;color:var(--jb-red);font-size:14px;letter-spacing:.2em}
+h2{margin:0;font-family:var(--jb-font-display);font-weight:800;font-size:clamp(36px,6vw,64px);line-height:.95;text-transform:uppercase}
+h2+.ja{margin:6px 0 24px;font-weight:900;font-size:18px}
+h3{font-family:var(--jb-font-display);font-weight:800;font-size:22px;letter-spacing:.04em;margin:32px 0 8px;text-transform:uppercase}
+h3 small{font-family:var(--jb-font-ja);font-weight:700;font-size:13px;letter-spacing:0;margin-left:8px;color:var(--jb-sub)}
+.dark h3 small{color:var(--jb-silver)}
+p.lead{font-size:16px;max-width:760px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.fig{margin:0}
+.fig .pv{background:#eee;line-height:0}
+.fig .pv svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:13px;line-height:1.6;margin-top:8px}
+.fig figcaption b{font-family:var(--jb-font-display);font-weight:800;font-size:16px;letter-spacing:.04em;display:block}
+.rules{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-width:820px}
+.rules li{padding-left:22px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:4px;background:var(--jb-red);transform:skewX(-30deg)}
+.rules.ng li::before{background:#000}
+.dark .rules.ng li::before{background:#fff}
+.tag{display:inline-block;font-family:var(--jb-font-display);font-weight:700;font-size:12px;letter-spacing:.14em;padding:0 8px;border:1px solid currentColor;margin-right:6px}
+/* 色 */
+.sw{border:1px solid var(--jb-line);background:#fff;color:#000}
+.sw .c{height:120px;display:flex;align-items:flex-end;padding:10px;font-family:var(--jb-font-display);font-weight:800;font-size:20px;letter-spacing:.04em}
+.sw .d{padding:10px;font-size:13px;line-height:1.7}
+.sw button{font:inherit;font-family:var(--jb-font-num);font-weight:700;font-size:15px;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;color:inherit}
+.ratio{display:flex;height:28px;margin:12px 0 4px}
+.ratio i{display:block;height:100%}
+/* 大学カラー */
+.teams{width:100%;border-collapse:collapse;font-size:14px}
+.teams th{font-family:var(--jb-font-display);font-weight:700;letter-spacing:.12em;font-size:12px;text-align:left;padding:8px;border-bottom:2px solid #000;white-space:nowrap}
+.teams td{padding:8px;border-bottom:1px solid var(--jb-line);vertical-align:middle}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--jb-font-num);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip i{width:22px;height:22px;border:1px solid rgba(0,0,0,.15);display:inline-block}
+.src{font-size:12px;color:var(--jb-sub);white-space:nowrap}
+.tscroll{overflow-x:auto}
+.grads{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.grads div{height:96px;padding:10px;display:flex;align-items:flex-end;font-weight:900;font-size:14px}
+/* 文字 */
+.type{border-top:1px solid var(--jb-line);padding:16px 0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:baseline}
+@media (max-width:640px){.type{grid-template-columns:1fr;gap:4px}}
+.type .m{font-size:13px;color:var(--jb-sub);line-height:1.6}
+.type .m b{display:block;color:#000;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 24px;font-size:28px}
+/* Web の見本 */
+.web{background:var(--jb-snow);padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.web>*{min-width:0}
+.mini-head{display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:3px solid #000;padding:8px 12px;font-family:var(--jb-font-display);font-weight:700;letter-spacing:.1em;font-size:13px;gap:10px;flex-wrap:wrap}
+.mini-head img{height:26px}
+.mini-head span{display:flex;gap:12px;flex-wrap:wrap}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.news a{display:block;text-decoration:none;background:#fff}
+.news .im{aspect-ratio:16/9;line-height:0}
+.news .im svg{width:100%;height:100%}
+.news .tx{padding:10px 12px}
+.news .tx small{font-family:var(--jb-font-display);font-weight:700;letter-spacing:.14em;color:var(--jb-red)}
+.news .tx b{display:block;font-size:14px;line-height:1.5}
+/* 配信 */
+.bc{position:relative;aspect-ratio:16/9;background:linear-gradient(#5d7d4f,#3f6b35);container-type:inline-size;--u:calc(100cqw / 1920);overflow:hidden}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;background:#000;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.red{background:var(--jb-red)}
+.dark .btn{background:#fff;color:#000}
+.assets{width:100%;border-collapse:collapse;font-size:14px}
+.assets td,.assets th{padding:8px;border-bottom:1px solid #333;text-align:left}
+.assets th{font-family:var(--jb-font-display);letter-spacing:.12em;font-size:12px}
+.assets button{font:inherit;font-size:13px;background:#fff;color:#000;border:0;padding:6px 10px;margin:2px;cursor:pointer;min-height:36px}
+footer{background:#000;color:#fff;padding:32px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{height:40px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#fff;padding:8px 14px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../img/jufa-hokkaido.png" alt="北海道学生サッカー連盟"><b>BRAND</b></a>
+    <nav aria-label="章">
+      <a href="#concept">01 CONCEPT</a><a href="#logo">02 LOGO</a><a href="#color">03 COLOR</a><a href="#graphic">04 GRAPHIC</a><a href="#club">05 CLUB</a><a href="#gradient">06 GRADIENT</a><a href="#type">07 TYPE</a><a href="#texture">08 TEXTURE</a><a href="#web">09 WEB</a><a href="#sns">10 SNS</a><a href="#live">11 LIVE</a><a href="#assets">12 ASSETS</a><a href="./lab.html">13 LAB</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="bg" id="heroBg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="k">JUFA HOKKAIDO · VISUAL IDENTITY 2.0</div>
+    <h1>RISE FROM<br>NORTH.</h1>
+    <p>北から、未来を切り拓く。</p>
+    <small>SPORTS EDITORIAL — BRAND GUIDELINES</small>
+  </div>
+</div>
+
+<main>
+<section class="ch" id="concept"><div class="wrap">
+  <div class="no">01</div><h2>Brand Concept</h2><p class="ja">ブランドコンセプト</p>
+  <p class="lead"><b>JUFA HOKKAIDO — RISE FROM NORTH.</b> 北の大地で戦う学生たちが、ここから未来を切り拓く。北海道学生サッカー連盟のすべての発信を、ひとつの「スポーツメディア」として、同じ考え方でそろえます。</p>
+  <div class="grid g3" style="margin-top:24px">
+    <figure class="fig"><figcaption><b>POWER / SPEED</b>力強さとスピード。斜め60°の線を基準に、前へ進む動きを表します。</figcaption></figure>
+    <figure class="fig"><figcaption><b>EDITORIAL</b>洗練されたスポーツメディアの見せ方。大きな英字の見出しと、整った日本語。</figcaption></figure>
+    <figure class="fig"><figcaption><b>CLUB IDENTITY</b>大学ごとの個性。同じ形を、それぞれの大学の色で表します。</figcaption></figure>
+    <figure class="fig"><figcaption><b>TRUST</b>公式サイトとしての信頼。装飾が情報のじゃまをしない。数字はそろえて読みやすく。</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="ch dark" id="logo"><div class="wrap">
+  <div class="no">02</div><h2>Logo System</h2><p class="ja">ロゴシステム</p>
+  <p class="lead">連盟のロゴは変えません。グラフィックは、ロゴの J・U の曲線、A の斜辺、右下の斜線から作った形で、ロゴそのものではありません（グラフィックの中にロゴを入れるときは、別に置きます）。</p>
+  <div class="grid g3" style="margin-top:16px">
+    <figure class="fig"><div style="background:#000;border:1px solid #333;padding:40px;display:flex;justify-content:center"><img class="plate" src="../img/jufa-hokkaido.png" alt="連盟ロゴ（黒地）" style="height:112px;padding:10px 26px"></div><figcaption>黒地。ロゴの色は変えず、白い丸い台にのせる（ヘッダー・メインビジュアル・配信）</figcaption></figure>
+    <figure class="fig"><div style="background:#fff;padding:40px;display:flex;justify-content:center"><img src="../img/jufa-hokkaido.png" alt="連盟ロゴ（白地）" style="height:96px"></div><figcaption>白地。資料・順位表・お知らせ</figcaption></figure>
+    <figure class="fig"><div style="background:var(--jb-red);padding:40px;display:flex;justify-content:center"><img class="plate" src="../img/jufa-hokkaido.png" alt="連盟ロゴ（赤地）" style="height:112px;padding:10px 26px"></div><figcaption>赤地。特別な告知だけ（白い台にのせる）</figcaption></figure>
+  </div>
+  <h3>Clear Space <small>まわりの余白</small></h3>
+  <ul class="rules"><li>ロゴのまわりには、ロゴの高さの 1/4 以上の余白をとる</li><li>いちばん小さい大きさは、画面で高さ 24px、印刷で 8mm</li></ul>
+  <h3>Don't <small>してはいけないこと</small></h3>
+  <ul class="rules ng"><li>色を変える・影や光をつける・形を変える・斜めにする</li><li>グラフィックの斜線とロゴを重ねる</li><li>写真の上で読みにくいところに置く（暗い板を敷く）</li></ul>
+</div></section>
+
+<section class="ch" id="color"><div class="wrap">
+  <div class="no">03</div><h2>Color System</h2><p class="ja">カラーシステム</p>
+  <p class="lead">黒・白・赤の3色が連盟の基本です。補助カラーは、線・地・文字の濃さを分けるときに使います。色の値は <code>brand/brand.css</code> の <code>--jb-…</code> と <code>brand/brand.js</code> の <code>JUFA_BRAND.colors</code> の1か所だけで決めます。</p>
+  <h3>Primary <small>基本カラー</small></h3>
+  <div class="grid g3" id="base"></div>
+  <h3>Support <small>補助カラー</small></h3>
+  <div class="grid g4" id="support"></div>
+  <h3>Balance <small>使う量のめやす</small></h3>
+  <div class="ratio" aria-hidden="true"><i style="width:55%;background:#000"></i><i style="width:30%;background:#fff;border:1px solid var(--jb-line)"></i><i style="width:10%;background:var(--jb-red)"></i><i style="width:5%;background:var(--jb-silver)"></i></div>
+  <p style="font-size:13px">黒 55・白 30・赤 10・補助 5。赤は「いちばん大事な1か所」だけ（見出しのしるし・LIVE・現在地）。大学の色は、大学の場所だけで使います。</p>
+</div></section>
+
+<section class="ch dark" id="graphic"><div class="wrap">
+  <div class="no">04</div><h2>Graphic Elements</h2><p class="ja">グラフィックエレメント</p>
+  <p class="lead">4つの形を、用途で使い分けます。斜めの線はすべて約60°。四隅に寄せて置き、文字とエンブレムの場所を空けます。大きさが変わっても引き伸ばさず、縮尺と置き方を変えます。</p>
+  <div class="grid g2" id="shapes" style="margin-top:16px"></div>
+  <h3>Rules <small>共通の決まり</small></h3>
+  <ul class="rules"><li>斜線は約60°（tan60°≒1.73。1横に進むと1.73上がる）</li><li>拡大・縮小・左右の反転・端の切り取りはしてよい。縦横の比を変えて伸ばさない</li><li>文字の場所（左下・縦長は上の真ん中）には、装飾を重ねない</li><li>1つの画面で使う形は1種類だけ</li></ul>
+</div></section>
+
+<section class="ch" id="club"><div class="wrap">
+  <div class="no">05</div><h2>Club Colors</h2><p class="ja">大学別カラー</p>
+  <p class="lead">大学の色は、ホームページの<b>チーム紹介</b>（チームマスター）の「チームカラー」「サブカラー」を使います。チーム紹介に色がないとき・白が主の色のときは、暫定の色を使います。濃色（Shade）は、暫定の表にあればその色、なければメインの色から計算します。大学名やチームIDを、デザインの中に書きこみません。</p>
+  <div class="tscroll"><table class="teams" id="teams"><thead><tr><th>大学</th><th>MAIN</th><th>SUB</th><th>SHADE</th><th>文字</th><th>色のもと</th></tr></thead><tbody><tr><td colspan="6">読み込み中…</td></tr></tbody></table></div>
+</div></section>
+
+<section class="ch" id="gradient"><div class="wrap">
+  <div class="no">06</div><h2>Gradient</h2><p class="ja">グラデーション</p>
+  <p class="lead">CLUB の背景は「メイン → 濃色」の120°のグラデーションです。VERSUS は、左右に2つの大学のグラデーションを置き、真ん中を60°の白い線で分けます（どちらも同じ広さ）。</p>
+  <div class="grads" id="grads"></div>
+  <h3>Versus <small>対戦</small></h3>
+  <div class="grid g2" id="vs"></div>
+</div></section>
+
+<section class="ch" id="type"><div class="wrap">
+  <div class="no">07</div><h2>Typography</h2><p class="ja">タイポグラフィ</p>
+  <div class="type"><div class="m"><b>英字の大きな見出し</b>Barlow Condensed ExtraBold 800</div><div style="font-family:var(--jb-font-display);font-weight:800;font-size:clamp(40px,7vw,80px);line-height:.95">RISE FROM NORTH.</div></div>
+  <div class="type"><div class="m"><b>英字の本文</b>Barlow Regular 400 / SemiBold 600</div><div style="font-family:var(--jb-font-en);font-size:17px">Hokkaido University Football League — Matchday 12 Review</div></div>
+  <div class="type"><div class="m"><b>日本語の見出し</b>Noto Sans JP Black 900</div><div style="font-weight:900;font-size:clamp(24px,4vw,36px);line-height:1.3">北から、未来を切り拓く。</div></div>
+  <div class="type"><div class="m"><b>日本語の本文</b>Noto Sans JP Regular 400</div><div>学生が読んで分かる、やさしい日本語で書きます。1行は40字くらいまで。</div></div>
+  <div class="type"><div class="m"><b>スコア・順位・時間</b>Barlow Condensed Bold 700・等幅の数字（tabular-nums）</div><div class="nums jb-num"><span>1 - 0</span><span>45:00+2</span><span>12 pts</span><span>11 - 10</span><span>90:00</span><span>+108</span></div></div>
+  <ul class="rules"><li>フォントはどれも SIL Open Font License（無料で商用もOK）。Google Fonts から配信（ホームページの読み込みは Google Fonts のみ）</li><li>数字は <code>font-variant-numeric: tabular-nums</code>（<code>.jb-num</code>）で、桁の幅をそろえる</li><li>斜体は、英字の見出し（GOAL!! など）だけ。日本語は斜めにしない</li></ul>
+</div></section>
+
+<section class="ch dark" id="texture"><div class="wrap">
+  <div class="no">08</div><h2>Texture</h2><p class="ja">テクスチャ</p>
+  <p class="lead">同じ形に、3段階の質感を重ねます。画像を大学ごとに作らず、SVG のフィルターと色の設定だけで作ります。</p>
+  <div class="grid g3" id="tex"></div>
+  <p style="font-size:13px;margin-top:16px">これまでの黒・赤・白のグランジの背景（<code>img/bg/</code>・<code>brand-bg.js</code>）は、旧素材としてそのまま残します。</p>
+</div></section>
+
+<section class="ch" id="web"><div class="wrap">
+  <div class="no">09</div><h2>Web Design</h2><p class="ja">Webデザイン</p>
+  <p class="lead">ふだんの画面は FLAT。黒か白のヘッダーにロゴ、メニューは今のまま。試合カードは左右に大学の色、真ん中にスコア・時間・状況。順位表は白地で、大学の色は左の線だけ。</p>
+  <div class="web">
+    <div class="mini-head"><img src="../img/jufa-hokkaido.png" alt=""><span>HOME NEWS RESULTS TEAMS ABOUT</span></div>
+    <div class="jb-heading" style="margin:8px 0 0"><span class="k">Matchday 12</span><span class="t">Results</span><span class="j">試合結果</span></div>
+    <div id="cards" style="display:grid;gap:8px"></div>
+    <table class="jb-table" id="std"><thead><tr><th>#</th><th>TEAM</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>PTS</th></tr></thead><tbody></tbody></table>
+    <div class="jb-heading" style="margin:16px 0 0"><span class="k">News</span><span class="t">Latest</span><span class="j">お知らせ（種類で形を変える）</span></div>
+    <div class="news" id="news"></div>
+  </div>
+</div></section>
+
+<section class="ch dark" id="sns"><div class="wrap">
+  <div class="no">10</div><h2>SNS Design</h2><p class="ja">SNSデザイン</p>
+  <p class="lead">SNS の画像も同じ部品で作ります。大きさごとに、装飾を四隅に寄せて置き直し、文字の場所を空けます。</p>
+  <div class="grid g4" id="snsg" style="align-items:start"></div>
+</div></section>
+
+<section class="ch" id="live"><div class="wrap">
+  <div class="no">11</div><h2>Live Broadcast</h2><p class="ja">ライブ配信デザイン</p>
+  <p class="lead">配信のスコアバグ（TYPE 01）は、時計｜ホーム｜スコア｜アウェイ。大学の色は名前の横の線だけで、ゴールのときだけ、得点したチームの色の帯でエンブレムと GOAL!! を出します（約3秒）。</p>
+  <div class="bc" id="bc"></div>
+  <p style="margin-top:12px"><a class="btn red" href="../goal-preview.html">ゴール演出のプレビュー</a></p>
+</div></section>
+
+<section class="ch dark" id="assets"><div class="wrap">
+  <div class="no">12</div><h2>Asset Library</h2><p class="ja">アセットライブラリ</p>
+  <p class="lead">連盟の色の基本素材です（1920×1080）。大学ごと・ほかの大きさは Graphic Lab で作ります。</p>
+  <div class="tscroll"><table class="assets" id="assetT"><thead><tr><th>GRAPHIC</th><th>BLACK</th><th>WHITE</th><th>CLUB</th><th>PARTS（透明）</th></tr></thead><tbody></tbody></table></div>
+  <h3>Graphic Lab <small>13 グラフィックを作る</small></h3>
+  <p>大学・形・背景・質感・装飾の強さ・色・大きさを選んで、SVG・PNG で書き出せます。</p>
+  <p><a class="btn" href="./lab.html">Graphic Lab を開く</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><img src="../img/jufa-hokkaido.png" alt="北海道学生サッカー連盟"><span>JUFA HOKKAIDO Visual Identity 2.0 — 色・形・名前は正式承認前の案をふくみます。</span></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../scorebug.js"></script>
+<script src="./brand.js"></script>
+<script>
+(function(){
+  var B=JUFA_BRAND,$=function(id){return document.getElementById(id);},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var fit=function(svg){return svg.replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');};
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on');},1500);}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-hex]');if(!b)return;var v=b.dataset.hex;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast(v+' をコピーしました');},function(){toast(v);});});
+  var rgbOf=function(h){h=h.slice(1);return [0,2,4].map(function(i){return parseInt(h.slice(i,i+2),16);}).join(', ');};
+  // メインビジュアル（画面の幅で置き方を変える）
+  function hero(){var w=$('heroBg').clientWidth||1200,h=$('heroBg').clientHeight||600;$('heroBg').innerHTML=B.svg({variant:'signature',theme:'black',texture:'gradient',team:B.JUFA,width:Math.round(w),height:Math.round(h),intensity:w<700?30:55});}
+  hero();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(hero,150);});
+  // 03 色
+  var sw=function(name,hex,role){var ink=B.ink(hex);return '<div class="sw"><div class="c" style="background:'+hex+';color:'+ink+(hex==='#FFFFFF'?';border-bottom:1px solid var(--jb-line)':'')+'">'+name+'</div><div class="d"><button type="button" data-hex="'+hex+'">'+hex+'</button><br>RGB '+rgbOf(hex)+'<br>'+role+'</div></div>';};
+  $('base').innerHTML=sw('JUFA BLACK','#000000','ヘッダー・メインビジュアル・文字')+sw('JUFA WHITE','#FFFFFF','地・黒地の上の文字')+sw('NORTH RED','#D80019','いちばん大事な1か所・LIVE');
+  $('support').innerHTML=sw('CARBON','#171717','黒の中の面・カード')+sw('GRAPHITE','#333333','線・補足の文字（黒地）')+sw('SILVER','#BFC3C8','補足の文字・区切り')+sw('SNOW','#F4F5F7','白の中の面・表の地');
+  // 04 形
+  $('shapes').innerHTML=B.VARIANTS.map(function(v){var s=B.SHAPES[v];return '<figure class="fig"><div class="pv">'+B.svg({variant:v,theme:'black',texture:'gradient',team:B.JUFA,width:1920,height:1080})+'</div><figcaption><b>'+s.label+'</b>'+esc(s.use)+'</figcaption></figure>';}).join('');
+  // 08 質感
+  $('tex').innerHTML=[['flat','FLAT','ふだんの画面・表・ボタン'],['gradient','GRADIENT','メインビジュアル・大学紹介'],['grunge','GRUNGE','大会告知など特別なときだけ']].map(function(x){return '<figure class="fig"><div class="pv">'+B.svg({variant:'edge',theme:'black',texture:x[0],team:B.JUFA,width:1920,height:1080})+'</div><figcaption><b>'+x[1]+'</b>'+x[2]+'</figcaption></figure>';}).join('');
+  // 12 素材
+  $('assetT').querySelector('tbody').innerHTML=B.VARIANTS.map(function(v){return '<tr><td>'+B.SHAPES[v].label+'</td>'+['black','white','club'].map(function(th){return '<td><button type="button" data-a="'+v+'|'+th+'|svg">SVG</button><button type="button" data-a="'+v+'|'+th+'|png">PNG</button></td>';}).join('')+'<td><button type="button" data-a="'+v+'|black|parts">SVG</button></td></tr>';}).join('');
+  $('assetT').onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a.split('|'),o={variant:a[0],theme:a[1],texture:a[1]==='club'?'gradient':'flat',team:B.JUFA,width:1920,height:1080};
+    if(a[2]==='png')B.png(o).then(function(bl){B.download(bl,'JUFA_'+a[0]+'_'+a[1]+'.png');});
+    else B.download(new Blob([B.svg(Object.assign(o,{parts:a[2]==='parts'}))],{type:'image/svg+xml'}),'JUFA_'+a[0]+'_'+a[1]+(a[2]==='parts'?'_parts':'')+'.svg');};
+  // 11 配信（見本：架空の点数）
+  function bc(T){var h=T[0]||B.JUFA,a=T[1]||B.JUFA;if(window.JUFA_SB)JUFA_SB.put($('bc'),{home:{short:h.short,color:h.primary},away:{short:a.short,color:a.primary},score:{home:2,away:1},phase:'2H',clock:'67:12',add:''});}
+  bc([]);
+  // 大学のデータを読んでから
+  B.dataBase='../../results/data/';
+  B.teams().then(function(T){
+    if(!T.length){$('teams').querySelector('tbody').innerHTML='<tr><td colspan="6">チーム紹介を読みこめませんでした</td></tr>';return;}
+    var chip=function(c){return '<button type="button" class="chip" data-hex="'+c+'" style="background:none;border:0;cursor:pointer;font:inherit;padding:0"><i style="background:'+c+'"></i>'+c+'</button>';};
+    $('teams').querySelector('tbody').innerHTML=T.map(function(t){var ink=B.ink(t.primary),cr=B.contrast(t.primary,ink).toFixed(1);
+      return '<tr><td style="font-weight:700;white-space:nowrap">'+esc(t.name)+'</td><td>'+chip(t.primary)+'</td><td>'+chip(t.secondary)+'</td><td>'+chip(t.shade)+'</td><td><span class="chip"><i style="background:'+t.primary+';color:'+ink+';display:inline-flex;align-items:center;justify-content:center;font-size:12px">A</i>'+(ink==='#FFFFFF'?'白':'黒')+' '+cr+':1</span></td><td class="src">'+(t.fromMaster?'チーム紹介':'暫定・計算')+'</td></tr>';}).join('');
+    $('grads').innerHTML=T.map(function(t){return '<div style="background:linear-gradient(120deg,'+t.primary+','+t.shade+');color:'+B.ink(t.primary)+'">'+esc(t.short)+'</div>';}).join('');
+    $('vs').innerHTML=[[0,1],[2,3]].map(function(p){var a=T[p[0]],b=T[p[1]]||B.JUFA;return '<figure class="fig"><div class="pv">'+B.svg({variant:'edge',theme:'versus',texture:'gradient',team:a,opponent:b,width:1920,height:1080,text:'sample'})+'</div><figcaption><b>'+esc(a.short)+' vs '+esc(b.short)+'</b>どちらの大学も同じ広さ・同じ扱い</figcaption></figure>';}).join('');
+    // 09 Web
+    var card=function(h,a,st,mid){return '<div class="jb-match" style="--dummy:0"><div class="side h" style="--c:'+h.primary+';--cs:'+h.shade+';--ci:'+B.ink(h.primary)+'"><span class="nm">'+esc(h.name)+'</span></div><div class="mid">'+st+mid+'</div><div class="side a" style="--c:'+a.primary+';--cs:'+a.shade+';--ci:'+B.ink(a.primary)+'"><span class="nm">'+esc(a.name)+'</span></div></div>';};
+    $('cards').innerHTML=card(T[0],T[1],'<span class="st">FULL TIME</span>','<span class="sc">2<i>-</i>1</span>')+card(T[2],T[3],'<span class="st live">LIVE 67\'</span>','<span class="sc">0<i>-</i>0</span>')+card(T[4],T[5],'<span class="st">SAT 5.15</span>','<span class="ko">13:00</span>');
+    $('std').querySelector('tbody').innerHTML=T.slice(0,6).map(function(t,i){var w=10-i,d=i%3,l=i,gd=18-i*6;return '<tr class="'+(i===0?'first':'')+'"><td class="rk">'+(i+1)+'</td><td class="tm" style="--c:'+t.primary+'">'+esc(t.name)+'</td><td>'+(w+d+l)+'</td><td>'+w+'</td><td>'+d+'</td><td>'+l+'</td><td>'+(gd>0?'+':'')+gd+'</td><td class="pt">'+(w*3+d)+'</td></tr>';}).join('');
+    var nw=[['signature','black','OFFICIAL','2027年度 リーグ戦の日程を発表しました'],['flow','club','CLUB','チーム紹介：'+(T[2]?T[2].name:'')],['stripe','white','RESULT','第12節の結果と順位表']];
+    $('news').innerHTML=nw.map(function(n,i){return '<a href="#web"><div class="im">'+fit(B.svg({variant:n[0],theme:n[1],texture:n[1]==='club'?'gradient':'flat',team:n[1]==='club'?T[2]:B.JUFA,width:960,height:540,intensity:65}))+'</div><div class="tx"><small>'+n[2]+'</small><b>'+esc(n[3])+'</b></div></a>';}).join('');
+    // 10 SNS
+    var sz=[[1080,1350,'1080×1350','signature','black',T[0]],[1080,1080,'1080×1080','stripe','club',T[1]],[1080,1920,'1080×1920','flow','club',T[3]],[1920,1080,'1920×1080','edge','versus',T[0]]];
+    $('snsg').innerHTML=sz.map(function(s){return '<figure class="fig"><div class="pv">'+B.svg({variant:s[3],theme:s[4],texture:'gradient',team:s[5],opponent:T[1],width:s[0],height:s[1],text:'sample'})+'</div><figcaption><b>'+s[2]+'</b>'+s[3].toUpperCase()+' / '+s[4].toUpperCase()+'</figcaption></figure>';}).join('');
+    bc(T);
+  });
+})();
+</script>
+</body>
+</html>

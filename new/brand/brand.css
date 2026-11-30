@@ -1,0 +1,79 @@
+/* JUFA HOKKAIDO Visual Identity System v2.0：デザイントークンと共通の部品
+ *  ・色・文字・余白はここだけで決める（ページでは var(--jb-…) を使う）
+ *  ・大学ごとの色は、部品の style に --club / --club-2 / --club-shade（brand.js の JUFA_BRAND.team が返す値）を入れる
+ *  ・フォント：Barlow Condensed（英字見出し・数字）・Barlow（英字本文）・Noto Sans JP（日本語）。どれも SIL Open Font License（Google Fonts から配信）
+ */
+:root{
+  /* 基本カラー */
+  --jb-black:#000000;--jb-white:#FFFFFF;--jb-red:#D80019;--jb-red-shade:#58000B;
+  /* 補助カラー */
+  --jb-carbon:#171717;--jb-graphite:#333333;--jb-silver:#BFC3C8;--jb-snow:#F4F5F7;
+  /* 役割（ページの地・文字・線） */
+  --jb-bg:var(--jb-white);--jb-ink:var(--jb-black);--jb-sub:#5A5D63;--jb-line:#E1E3E6;--jb-accent:var(--jb-red);
+  /* 文字 */
+  --jb-font-display:'Barlow Condensed','Arial Narrow',sans-serif;   /* 英字の大きな見出し：ExtraBold 800 */
+  --jb-font-en:'Barlow',system-ui,sans-serif;                       /* 英字の本文 */
+  --jb-font-ja:'Noto Sans JP',system-ui,sans-serif;                 /* 日本語：見出し Black 900・本文 400 */
+  --jb-font-num:'Barlow Condensed','Arial Narrow',sans-serif;       /* スコア・順位・時間：Bold 700 + 等幅の数字 */
+  /* 余白（8の倍数） */
+  --jb-s1:4px;--jb-s2:8px;--jb-s3:16px;--jb-s4:24px;--jb-s5:32px;--jb-s6:48px;--jb-s7:64px;--jb-s8:96px;
+  /* 形：角は基本まっすぐ。斜めは60° */
+  --jb-radius:0;--jb-angle:60deg;--jb-slant:-30deg; /* 60°の線を作る skewX の値 */
+  /* 動き */
+  --jb-ease:cubic-bezier(.2,.8,.2,1);--jb-fast:180ms;--jb-mid:350ms;
+}
+/* 黒地の場所（ヘッダーやメインビジュアル） */
+.jb-dark{--jb-bg:var(--jb-black);--jb-ink:var(--jb-white);--jb-sub:rgba(255,255,255,.7);--jb-line:rgba(255,255,255,.16);background:var(--jb-bg);color:var(--jb-ink)}
+.jb-light{--jb-bg:var(--jb-white);--jb-ink:var(--jb-black);--jb-sub:#5A5D63;--jb-line:#E1E3E6;background:var(--jb-bg);color:var(--jb-ink)}
+
+/* ── 見出し（BrandHeading） ── */
+.jb-heading{margin:0 0 var(--jb-s4)}
+.jb-heading .k{display:block;font-family:var(--jb-font-display);font-weight:700;font-size:13px;letter-spacing:.24em;color:var(--jb-accent);text-transform:uppercase}
+.jb-heading .t{display:block;font-family:var(--jb-font-display);font-weight:800;font-size:clamp(36px,6vw,72px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+.jb-heading .j{display:block;margin-top:6px;font-family:var(--jb-font-ja);font-weight:900;font-size:clamp(15px,2vw,19px)}
+.jb-heading .t::after{content:"";display:inline-block;width:.32em;height:.12em;margin-left:.12em;background:var(--jb-accent);transform:skewX(var(--jb-slant))}
+
+/* ── 背景（BrandBackground）：brand.js の SVG を、箱いっぱいに敷く。文字はその上に ── */
+.jb-bgbox{position:relative;overflow:hidden;isolation:isolate}
+.jb-bgbox>.jb-bg{position:absolute;inset:0;z-index:-1}
+.jb-bgbox>.jb-bg svg{width:100%;height:100%;display:block}
+
+/* ── 大学のグラデーション（ClubGradient） ── */
+.jb-club{background:linear-gradient(120deg,var(--club,var(--jb-red)) 0%,var(--club-shade,var(--jb-red-shade)) 100%);color:var(--club-ink,#fff)}
+
+/* ── 数字（ScoreDisplay）：桁がずれないように等幅 ── */
+.jb-num{font-family:var(--jb-font-num);font-weight:700;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em}
+.jb-score{display:inline-flex;align-items:center;gap:.25em;font-family:var(--jb-font-num);font-weight:700;font-variant-numeric:tabular-nums;font-size:44px;line-height:1}
+.jb-score i{font-style:normal;font-size:.55em;color:var(--jb-sub)}
+
+/* ── 試合カード（MatchCard / MatchBackground）：左右に大学の色、真ん中にスコア・時間・状況 ── */
+.jb-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;background:var(--jb-carbon);color:#fff;min-height:96px;font-family:var(--jb-font-ja)}
+.jb-match .side{position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px;overflow:hidden;min-width:0}
+.jb-match .side::before{content:"";position:absolute;top:0;bottom:0;width:58%;background:linear-gradient(90deg,var(--c) 0%,var(--cs) 100%);z-index:0}
+.jb-match .side.h::before{left:-10%;transform:skewX(var(--jb-slant));transform-origin:bottom left}
+.jb-match .side.a{justify-content:flex-end;text-align:right}
+.jb-match .side.a::before{right:-10%;transform:skewX(var(--jb-slant));transform-origin:top right;background:linear-gradient(270deg,var(--c) 0%,var(--cs) 100%)}
+.jb-match .side>*{position:relative;z-index:1}
+.jb-match .em{width:44px;height:44px;flex:none;object-fit:contain}
+.jb-match .nm{font-weight:900;font-size:16px;line-height:1.25;color:var(--ci,#fff);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jb-match .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px;min-width:116px}
+.jb-match .st{font-family:var(--jb-font-display);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--jb-silver)}
+.jb-match .st.live{color:#fff;background:var(--jb-red);padding:1px 8px}
+.jb-match .sc{font-family:var(--jb-font-num);font-weight:700;font-size:40px;line-height:1.05;font-variant-numeric:tabular-nums}
+.jb-match .sc i{font-style:normal;color:var(--jb-silver);font-size:.6em;margin:0 .2em}
+.jb-match .ko{font-family:var(--jb-font-num);font-weight:700;font-size:30px;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.jb-match .em{width:32px;height:32px}.jb-match .nm{font-size:14px}.jb-match .mid{min-width:92px;padding:6px 8px}.jb-match .sc{font-size:32px}.jb-match .side{padding:10px}}
+
+/* ── 順位表：白地。大学の色は左の細い線だけ ── */
+.jb-table{width:100%;border-collapse:collapse;font-family:var(--jb-font-ja);font-size:14px;background:#fff;color:#000}
+.jb-table th{font-family:var(--jb-font-display);font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--jb-sub);text-align:right;padding:8px;border-bottom:2px solid #000}
+.jb-table th:nth-child(2){text-align:left}
+.jb-table td{padding:10px 8px;border-bottom:1px solid var(--jb-line);text-align:right;font-family:var(--jb-font-num);font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+.jb-table td.tm{text-align:left;font-family:var(--jb-font-ja);font-weight:700;font-size:14px;border-left:4px solid var(--c,#000);white-space:nowrap}
+.jb-table td.rk{width:2.5em;text-align:center;font-size:20px}
+.jb-table tr.first td.rk{color:var(--jb-red)}
+.jb-table td.pt{font-size:20px}
+
+@media (prefers-reduced-motion:reduce){.jb-anim,.jb-anim *{animation:none!important;transition:none!important}}
+/* 順位表：スマホ（520px以下）は「順位・大学・得失点・勝点」だけ（3〜6列目の 試合・勝・分・敗 をかくす） */
+@media (max-width:520px){.jb-table th:nth-child(n+3):nth-child(-n+6),.jb-table td:nth-child(n+3):nth-child(-n+6){display:none}.jb-table td.tm{white-space:normal}}

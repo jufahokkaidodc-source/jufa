@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Graphic Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./brand.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--jb-black);color:#fff;font-family:var(--jb-font-ja)}
+a{color:inherit}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 16px 16px;border-bottom:1px solid var(--jb-graphite);max-width:1500px;margin:0 auto}
+header .jb-heading{margin:0}
+header .jb-heading .t{font-size:clamp(32px,5vw,56px)}
+header nav a{font-family:var(--jb-font-display);font-weight:700;letter-spacing:.12em;font-size:14px;text-decoration:none;border-bottom:2px solid var(--jb-red)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;padding:16px;max-width:1500px;margin:0 auto}
+@media (max-width:960px){main{grid-template-columns:1fr}}
+#view{background:repeating-conic-gradient(#202124 0 25%,#16171a 0 50%) 0 0/20px 20px;display:flex;align-items:center;justify-content:center;min-height:300px;padding:12px}
+#view svg{max-width:100%;max-height:72vh;width:auto;height:auto;display:block}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--jb-silver);margin-top:8px;font-family:var(--jb-font-en)}
+.ctl{background:var(--jb-carbon);padding:14px;border:1px solid var(--jb-graphite)}
+.ctl fieldset{border:0;padding:0;margin:0 0 14px}
+.ctl legend{font-family:var(--jb-font-display);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--jb-silver);margin-bottom:6px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button,.btn{font:inherit;font-size:13px;min-height:40px;padding:6px 10px;background:#000;color:#fff;border:1px solid #444;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--jb-red);border-color:var(--jb-red)}
+.btn{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.btn.ghost{background:#000;color:#fff;border-color:#555}
+select,input[type=number]{font:inherit;font-size:14px;width:100%;min-height:40px;padding:6px;background:#000;color:#fff;border:1px solid #444}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cols label{display:grid;gap:4px;font-size:11px;color:var(--jb-silver)}
+.cols input[type=color]{width:100%;height:36px;border:1px solid #444;background:#000;padding:2px}
+.cols button{font:inherit;font-size:11px;background:none;color:#fff;border:1px solid #444;padding:4px;cursor:pointer;font-family:var(--jb-font-en)}
+input[type=range]{width:100%}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row label{font-size:13px}
+.size{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.note{font-size:12px;color:var(--jb-silver);line-height:1.6}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#000;padding:8px 14px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="jb-heading"><span class="k">JUFA HOKKAIDO · Visual Identity</span><span class="t">Graphic Lab</span><span class="j">大学・形・背景・質感を選んで、画像を書き出す</span></h1>
+  <nav><a href="./">ブランドガイドラインへ</a></nav>
+</header>
+<main>
+  <section aria-label="プレビュー">
+    <div id="view"></div>
+    <div class="meta"><span id="info"></span><span id="ratio"></span></div>
+  </section>
+  <form class="ctl" id="f" onsubmit="return false">
+    <fieldset><legend>TEAM 大学</legend><select id="team" aria-label="大学"></select></fieldset>
+    <fieldset id="opf" hidden><legend>OPPONENT 対戦する大学</legend><select id="opp" aria-label="対戦する大学"></select></fieldset>
+    <fieldset><legend>GRAPHIC グラフィック</legend><div class="seg" id="variant"></div></fieldset>
+    <fieldset><legend>BACKGROUND 背景</legend><div class="seg" id="theme"></div></fieldset>
+    <fieldset><legend>TEXTURE 質感</legend><div class="seg" id="texture"></div></fieldset>
+    <fieldset><legend>INTENSITY 装飾の強さ</legend><input type="range" id="intensity" min="0" max="100" value="50" aria-label="装飾の強さ"></fieldset>
+    <fieldset><legend>POSITION 装飾の側</legend><div class="seg" id="position"></div></fieldset>
+    <fieldset><legend>COLORS 色（押すとコードをコピー）</legend>
+      <div class="cols">
+        <label>メイン<input type="color" id="cp"><button type="button" data-copy="cp"></button></label>
+        <label>サブ<input type="color" id="cs"><button type="button" data-copy="cs"></button></label>
+        <label>濃色<input type="color" id="cd"><button type="button" data-copy="cd"></button></label>
+      </div>
+      <div class="row" style="margin-top:6px"><button type="button" class="btn ghost" id="reset">大学の色にもどす</button></div>
+    </fieldset>
+    <fieldset><legend>SIZE 大きさ</legend><select id="size" aria-label="大きさ">
+      <option value="1920x1080">1920×1080（横・配信・Web）</option><option value="1080x1350">1080×1350（Instagram 縦）</option>
+      <option value="1080x1080">1080×1080（正方形）</option><option value="1080x1920">1080×1920（ストーリー）</option><option value="custom">任意の大きさ</option></select>
+      <div class="size" id="custom" hidden><input type="number" id="cw" value="1200" min="200" max="4000" aria-label="幅"><input type="number" id="ch" value="630" min="200" max="4000" aria-label="高さ"></div>
+    </fieldset>
+    <fieldset><legend>TEXT 見本の文字</legend><label class="row"><input type="checkbox" id="txt" checked> 見本の文字を出す</label></fieldset>
+    <div class="row"><button type="button" class="btn" id="svg">SVG を書き出す</button><button type="button" class="btn" id="png">PNG を書き出す</button><button type="button" class="btn ghost" id="parts">透明パーツ（SVG）</button></div>
+    <p class="note">大きさごとに、装飾を四隅に寄せて置き直します（引き伸ばしません）。大学の色は、ホームページのチーム紹介の色です。色を変えても、ここで見るだけです（チーム紹介は変わりません）。</p>
+  </form>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="./brand.js"></script>
+<script>
+(function(){
+  var B=JUFA_BRAND,$=function(id){return document.getElementById(id);};
+  var S={variant:'signature',theme:'black',texture:'flat',position:'right'},TEAMS=[B.JUFA];
+  var LAB={signature:'G01 SIGNATURE',edge:'G02 EDGE',stripe:'G03 STRIPE',flow:'G04 FLOW',black:'BLACK',white:'WHITE',club:'CLUB',versus:'VERSUS',flat:'FLAT',gradient:'GRADIENT',grunge:'GRUNGE',right:'右',left:'左'};
+  function seg(id,list){var el=$(id);el.innerHTML=list.map(function(v){return '<button type="button" data-v="'+v+'" aria-pressed="'+(S[id]===v)+'">'+LAB[v]+'</button>';}).join('');
+    el.onclick=function(e){var b=e.target.closest('button');if(!b)return;S[id]=b.dataset.v;el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});render();};}
+  seg('variant',B.VARIANTS);seg('theme',B.THEMES);seg('texture',B.TEXTURES);seg('position',['right','left']);
+  function size(){var v=$('size').value;$('custom').hidden=v!=='custom';if(v==='custom')return [Math.max(200,Math.min(4000,+$('cw').value||1200)),Math.max(200,Math.min(4000,+$('ch').value||630))];return v.split('x').map(Number);}
+  function cur(){var t=TEAMS[+$('team').value]||B.JUFA;return {name:t.name,short:t.short,primary:$('cp').value,secondary:$('cs').value,shade:$('cd').value,emblem:t.emblem};}
+  function opts(){var wh=size();return {variant:S.variant,theme:S.theme,texture:S.texture,position:S.position,intensity:+$('intensity').value,team:cur(),opponent:TEAMS[+$('opp').value]||B.JUFA,width:wh[0],height:wh[1],text:$('txt').checked?'sample':null};}
+  function setColors(){var t=TEAMS[+$('team').value]||B.JUFA;$('cp').value=t.primary.toLowerCase();$('cs').value=t.secondary.toLowerCase();$('cd').value=t.shade.toLowerCase();}
+  function render(){
+    $('opf').hidden=S.theme!=='versus';
+    var o=opts();$('view').innerHTML=B.svg(o);
+    ['cp','cs','cd'].forEach(function(id){document.querySelector('[data-copy='+id+']').textContent=$(id).value.toUpperCase();});
+    $('info').textContent=B.SHAPES[o.variant].label+' / '+o.theme.toUpperCase()+' / '+o.texture.toUpperCase()+' / '+o.team.name;
+    $('ratio').textContent=o.width+'×'+o.height;
+  }
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on');},1600);}
+  function fname(ext){var o=opts();return 'JUFA_'+o.variant+'_'+o.theme+'_'+o.texture+'_'+String(o.team.short||'team').replace(/[^\w぀-ヿ一-鿿-]/g,'')+'_'+o.width+'x'+o.height+'.'+ext;}
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var v=$(b.dataset.copy).value.toUpperCase();(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast(v+' をコピーしました');},function(){toast(v);});};});
+  ['cp','cs','cd','intensity','cw','ch','txt','opp'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('size').onchange=render;
+  $('team').onchange=function(){setColors();render();};
+  $('reset').onclick=function(){setColors();render();};
+  $('svg').onclick=function(){B.download(new Blob([B.svg(opts())],{type:'image/svg+xml'}),fname('svg'));};
+  $('parts').onclick=function(){B.download(new Blob([B.svg(Object.assign(opts(),{parts:true,text:null}))],{type:'image/svg+xml'}),fname('svg').replace('.svg','_parts.svg'));};
+  $('png').onclick=function(){B.png(opts()).then(function(b){B.download(b,fname('png'));},function(){toast('PNG を作れませんでした');});};
+  function fill(){var h=TEAMS.map(function(t,i){return '<option value="'+i+'">'+t.name.replace(/</g,'&lt;')+'</option>';}).join('');$('team').innerHTML=h;$('opp').innerHTML=h;$('opp').value=TEAMS.length>1?1:0;}
+  fill();setColors();render();
+  B.dataBase='../../results/data/';
+  B.teams().then(function(list){if(!list.length)return;TEAMS=[B.JUFA].concat(list);var keep=$('team').value;fill();$('team').value=keep;setColors();render();});
+  if(document.fonts)document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>

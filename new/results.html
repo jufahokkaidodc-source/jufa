@@ -1031,7 +1031,8 @@ function lagMs(lv){
 }
 function lvAt(id,lag){const a=LVH[id]||[];if(!a.length)return null;let o=a[0];const at=Date.now()-lag;a.forEach(x=>{if(x.at<=at)o=x;});return o.lv;}
 /* スコアバグ（scorebug.js）に渡す形 */
-const sbTeams=m=>({home:{short:m.home.short,color:teamColor(m.home)},away:{short:m.away.short,color:teamColor(m.away)}});
+const sbEmb=t=>{const p=profOf(t);return emblemUrl(p?.emblem)||embFor(t.univ,t.name,t.short)};
+const sbTeams=m=>({home:{short:m.home.short,color:teamColor(m.home),emblem:sbEmb(m.home)},away:{short:m.away.short,color:teamColor(m.away),emblem:sbEmb(m.away)}});
 function liveSB(m){
   const latest=VLIVE.lv,lag=lagMs(latest),lv=lvAt(m.matchId,lag)||latest,tnow=Date.now()-lag;
   // 新しい出来事 → テロップ（遅らせた中身で）
