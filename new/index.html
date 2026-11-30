@@ -300,7 +300,7 @@ tr.top .pos{border-left-color:var(--blue);color:var(--blue)}
 .roundnav:not(.ready){visibility:hidden}
 .loadmsg{margin:14px 18px;padding:16px;border-radius:12px;background:rgba(255,255,255,.06);color:#d6d6d6;font-size:14px;line-height:1.7}
 .loadmsg b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
-.loadmsg button{margin-top:10px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#E60012;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.loadmsg button{margin-top:10px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#D80019;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .stale{background:#2a2a2a;color:#e0e0e0;font-size:13px;text-align:center;padding:8px 16px}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
 @keyframes sh{to{background-position:-200% 0}}
@@ -397,8 +397,8 @@ html{scroll-padding-top:0}
 .rkm{font-style:normal;font-size:10.5px;font-weight:700;margin-left:4px;font-family:var(--num,inherit);white-space:nowrap}.rkm.up{color:#2fbf5f}.rkm.dn{color:#ff5a5f}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap">
-<link rel="stylesheet" href="./theme.css?v=20261114f">
-<link rel="stylesheet" href="./brand-bg.css?v=20261114f">
+<link rel="stylesheet" href="./theme.css?v=20261130">
+<link rel="stylesheet" href="./brand-bg.css?v=20261130">
 <style>
 /* マッチビジュアル（トップ）：注目の試合を、両チームの色で左右に分けて大きく。写真はまん中でスライドショー（2026-10・Jリーグのトップを参考に） */
 .mv{position:relative;overflow:hidden;color:#fff;background:#111}
@@ -559,7 +559,7 @@ html{scroll-padding-top:0}
 @media(prefers-reduced-motion:reduce){.mv-art .pic{animation:none!important}}
 /* チームの区別（A・B・U-22・サテライトなど）：大学の正式名称の右上に札で（画像の右から12%・上から74.5%のところが札の右下。正式名称は上から78%より下）
    スマホで左右が切れても見えるように、右は11%より内側に */
-.mv-art .tg{position:absolute;right:12%;bottom:25.5%;padding:.25em .75em;border-radius:6px;background:var(--red,#E60012);color:#fff;border:2px solid #fff;
+.mv-art .tg{position:absolute;right:12%;bottom:25.5%;padding:.25em .75em;border-radius:6px;background:var(--red,#D80019);color:#fff;border:2px solid #fff;
   font-family:var(--num),"Noto Sans JP",sans-serif;font-size:clamp(11px,calc(var(--ah)*.032),22px);font-weight:900;line-height:1.2;letter-spacing:.03em;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5);rotate:-3deg}
 .mv.art .mv-bg,.mv.art .mv-nm,.mv.art .mv-tm{display:none!important}
 /* 大学の絵がない対戦カード（.jart）：絵の代わりに共通グラフィック ORBIT（全体）と、左右に大学の略称の筆文字（縦書き・白） */
@@ -579,7 +579,7 @@ html{scroll-padding-top:0}
 .ksb .nm{font-weight:900;font-size:clamp(12px,1.5vw,18px);line-height:1.3;min-width:0;overflow-wrap:anywhere}
 .ksb .n{font-family:var(--num);font-weight:800;font-size:clamp(42px,5.4vw,72px);line-height:1}
 .ksb .sep{position:absolute;left:50%;top:calc(50% + 4px);translate:-50% -50%;font-family:var(--num);font-weight:800;font-size:clamp(20px,2.4vw,32px);opacity:.6}
-.ksb .mid{position:absolute;left:50%;top:-13px;translate:-50% 0;z-index:1;display:inline-flex;align-items:center;gap:6px;background:var(--red,#E60012);color:#fff;font-weight:900;font-size:13px;line-height:1;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.ksb .mid{position:absolute;left:50%;top:-13px;translate:-50% 0;z-index:1;display:inline-flex;align-items:center;gap:6px;background:var(--red,#D80019);color:#fff;font-weight:900;font-size:13px;line-height:1;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .ksb .mid.lv:before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:kLive 1.2s ease-in-out infinite}
 @keyframes kLive{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.ksb{animation:none}.ksb .mid.lv:before{animation:none}}
@@ -595,7 +595,7 @@ html{scroll-padding-top:0}
 .mv.art .mv-in>.mv-btn{align-self:center;margin:12px 0 0;min-height:44px;padding:0 22px;font-size:14px;gap:6px}
 .mv-btn b{font-weight:900}.mv-btn i{width:1px;height:1.1em;background:currentColor;opacity:.35;margin:0 2px}
 .mv-btn:not(.done):not(.live) b,.mv-btn:not(.done):not(.live) i{display:none}
-.mv-btn.live{background:var(--red,#E60012);color:#fff}.mv-btn.live:hover{background:#c4000f}
+.mv-btn.live{background:var(--red,#D80019);color:#fff}.mv-btn.live:hover{background:#c4000f}
 .mv.art .mv-in>.mv-dots{position:static;margin:6px auto 0;min-height:26px}
 @media(max-width:680px){
   .mv.art{--ah:84vw}
@@ -624,7 +624,7 @@ html{scroll-padding-top:0}
 .ps .eb{font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.92}
 .ps .ttl{display:block;font-family:var(--num);font-weight:800;font-style:italic;font-size:clamp(34px,5vw,68px);line-height:.95;letter-spacing:.02em;transform:skewX(-6deg);overflow-wrap:anywhere}
 .ps .ttl.big{font-size:clamp(56px,10vw,136px);letter-spacing:.04em}
-.ps .ja{font-size:14px;font-weight:900;letter-spacing:.06em}.ps .ja b{color:#fff;background:var(--red,#E60012);padding:1px 8px;border-radius:4px;margin-left:4px}
+.ps .ja{font-size:14px;font-weight:900;letter-spacing:.06em}.ps .ja b{color:#fff;background:var(--red,#D80019);padding:1px 8px;border-radius:4px;margin-left:4px}
 .pe{display:grid;place-items:center;flex:none;width:clamp(64px,7vw,100px);aspect-ratio:1}
 .pe img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
 .pe.xl{width:clamp(110px,13vw,190px)}.pe.lg{width:clamp(90px,11vw,150px)}.pe.sm{width:clamp(44px,4.6vw,60px)}
@@ -655,12 +655,12 @@ html{scroll-padding-top:0}
 .ps .pn{font-size:clamp(36px,6vw,84px);font-weight:900;line-height:1.1;overflow-wrap:anywhere}
 .ps .pm{font-family:var(--num);font-weight:800;font-size:clamp(16px,1.8vw,22px);background:#fff;color:#111;padding:2px 12px;border-radius:4px;text-shadow:none}.ps .pm:empty{display:none}
 .ps .pu{font-size:clamp(14px,1.6vw,20px);font-weight:700}
-.ps .aw{font-size:12px;font-weight:900;color:#fff;background:var(--red,#E60012);padding:2px 10px;border-radius:4px;text-shadow:none}
+.ps .aw{font-size:12px;font-weight:900;color:#fff;background:var(--red,#D80019);padding:2px 10px;border-radius:4px;text-shadow:none}
 .ps .rl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;margin-top:4px;font-size:13px}.ps .rp b{font-size:15px;margin-right:6px}
 /* 優秀選手賞（人数が多い）：ポジションごとの列。スマホは2列 */
 .exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px;width:min(1000px,100%);text-align:left}
 .exc{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:10px;background:rgba(10,10,10,.6);min-width:0}
-.ek{align-self:flex-start;font-family:var(--num);font-weight:800;font-size:15px;background:var(--red,#E60012);color:#fff;padding:0 10px;border-radius:4px;text-shadow:none;margin-bottom:2px}
+.ek{align-self:flex-start;font-family:var(--num);font-weight:800;font-size:15px;background:var(--red,#D80019);color:#fff;padding:0 10px;border-radius:4px;text-shadow:none;margin-bottom:2px}
 .ep{display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:1.35}.ep b{font-size:15px;font-weight:900;white-space:nowrap}.ep span{font-size:11.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ポジション別（GK・DF・MF・FW）：PCは4つ横、スマホは2×2 */
 .pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(1000px,100%)}
@@ -673,17 +673,17 @@ html{scroll-padding-top:0}
 .pr .pnote{grid-area:n;font-size:11.5px;opacity:.85}.pr .pt{font-size:clamp(14px,1.6vw,18px);font-weight:700;opacity:.6}.pr .pt.h{grid-area:h;text-align:right}.pr .pt.a{grid-area:a;text-align:left}
 .pol.legs{grid-template-columns:1fr;gap:6px;width:min(900px,100%)} /* 入替戦：左 1st leg・右 2nd leg */
 .ptie{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.pol.legs .ptie{grid-template-columns:repeat(2,minmax(0,1fr)) 5.5em;column-gap:10px}
-.pagc{display:flex;align-items:center;justify-content:center;border-radius:10px;background:#E60012;color:#fff}.pagc b{font-family:var(--num);font-weight:800;font-size:clamp(24px,2.6vw,32px)}
+.pagc{display:flex;align-items:center;justify-content:center;border-radius:10px;background:#D80019;color:#fff}.pagc b{font-family:var(--num);font-weight:800;font-size:clamp(24px,2.6vw,32px)}
 .pagm{display:none}.pagm b{font-family:var(--num);font-weight:800;color:#fff}
 .ptie .pnote{grid-column:1/-1;font-size:11.5px;opacity:.85;text-align:center}
-.plg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 5.5em;column-gap:10px;text-align:center;font-family:var(--num);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#E60012}
+.plg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 5.5em;column-gap:10px;text-align:center;font-family:var(--num);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#D80019}
 .pr.none{display:flex;justify-content:center;opacity:.5}
 .pr .pt.win{opacity:1;font-weight:900} /* 勝ったチームを白く太く（負けたチームはうすく） */
 .pr b{grid-area:s;font-family:var(--num);font-weight:800;font-size:clamp(24px,2.6vw,32px);white-space:nowrap}.pr b small{font-size:.5em;margin-left:6px;opacity:.85}
 .dvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:min(900px,100%)}.dv{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:10px;background:rgba(10,10,10,.6)}.dv b{font-size:15px}
 /* NEXT SEASON */
 .ps-next .ttl{font-size:clamp(26px,3.6vw,48px);font-style:normal;transform:none;font-family:"Noto Sans JP",sans-serif;font-weight:900}
-.ps-next .eb{font-family:var(--num);font-size:clamp(18px,2vw,26px);font-weight:800;font-style:italic;color:#fff;background:var(--red,#E60012);padding:2px 14px;border-radius:4px;text-shadow:none}
+.ps-next .eb{font-family:var(--num);font-size:clamp(18px,2vw,26px);font-weight:800;font-style:italic;color:#fff;background:var(--red,#D80019);padding:2px 14px;border-radius:4px;text-shadow:none}
 .nx{display:flex;flex-direction:column;align-items:center;gap:4px}.nx span{font-size:14px;font-weight:900}.nx b{font-family:var(--num);font-weight:800;font-size:clamp(56px,8vw,110px);line-height:1}.nx b small{font-family:"Noto Sans JP";font-size:.32em;margin-left:.15em}.nx em{font-style:normal;font-size:13px}
 /* 前へ・次へ（PC。スマホは指ではらう・下の点で選ぶ） */
 .mv-nav{display:none;position:absolute;top:50%;translate:0 -50%;z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer}
@@ -749,7 +749,7 @@ html{scroll-padding-top:0}
 .kx .kt .pe{width:clamp(56px,5.6vw,84px)}
 .kx .kt b{font-weight:900;font-size:clamp(14px,1.6vw,20px);line-height:1.35;overflow-wrap:anywhere}
 .kx .kcn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:clamp(150px,18vw,260px);padding:12px clamp(10px,2.4vw,32px);border-top:5px solid #2a2a2a}
-.kx .mid{display:inline-flex;align-items:center;gap:6px;background:var(--red,#E60012);color:#fff;font-weight:900;font-size:13px;line-height:1;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.kx .mid{display:inline-flex;align-items:center;gap:6px;background:var(--red,#D80019);color:#fff;font-weight:900;font-size:13px;line-height:1;padding:6px 12px;border-radius:999px;white-space:nowrap}
 .kx .mid.lv:before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:kLive 1.2s ease-in-out infinite}
 .ksc{font-family:var(--num);font-weight:800;font-size:clamp(52px,6.4vw,92px);line-height:1;white-space:nowrap}
 .ksc i{font-style:normal;opacity:.55;margin:0 .2em;font-size:.6em;vertical-align:.15em}
@@ -806,7 +806,8 @@ html{scroll-padding-top:0}
 .mv.loading .mv-in:after{content:"読み込み中…";align-self:center;justify-self:center;grid-area:1/1/-1/-1;margin:auto;color:#777;font-size:13px;letter-spacing:.1em}
 </style>
 <script src="./site.js?v=20261123a"></script>
-<script src="./brand-bg.js?v=20261114f"></script>
+<script src="./brand/brand.js?v=20261130"></script>
+<script src="./brand-bg.js?v=20261130"></script>
 </head>
 <body>
 <div class="demo" id="demo" hidden>プレビュー用のサンプルデータを表示しています（公開環境では公式データに自動で切り替わります）</div>
@@ -1116,8 +1117,8 @@ function renderTicker(){
     const sh=done?m.score.home:lv?lv.score.home:'',sa=done?m.score.away:lv?lv.score.away:'';
     const st=lv?'<span class="st '+(lv.state==='live'?'live':'done')+'">'+esc(JUFA_LIVE.label(lv))+'</span>':done?'<span class="st done">試合終了</span>':'';
     return '<a class="tcard" href="'+detail(S.id,done||lv?m.matchId:'')+'"><div class="meta"><b class="ko">'+esc(m.kickoff||'--:--')+'</b>'+st+'</div>'+
-      '<div class="trow'+(done&&h<a?' lose':'')+'">'+crest(m.home,'sm')+'<span>'+esc(name(m.home))+'</span><b>'+esc(sh)+'</b></div>'+
-      '<div class="trow'+(done&&a<h?' lose':'')+'">'+crest(m.away,'sm')+'<span>'+esc(name(m.away))+'</span><b>'+esc(sa)+'</b></div>'+
+      '<div class="trow'+(done&&h<a?' lose':'')+'" style="--c:'+teamColor(m.home)+'">'+crest(m.home,'sm')+'<span>'+esc(name(m.home))+'</span><b>'+esc(sh)+'</b></div>'+
+      '<div class="trow'+(done&&a<h?' lose':'')+'" style="--c:'+teamColor(m.away)+'">'+crest(m.away,'sm')+'<span>'+esc(name(m.away))+'</span><b>'+esc(sa)+'</b></div>'+
       '<div class="venue'+(done||lv?' dk':'')+'">'+(done||lv?'試合詳細':'試合情報')+'</div></a>';
   }).join('')+'</div></div>').join('');
   $('ticker').scrollLeft=0;

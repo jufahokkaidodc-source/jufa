@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--line:#E0E0E0;--ink:#222;--sub:#666;--red:#E60012}
+:root{--line:#E0E0E0;--ink:#222;--sub:#666;--red:#D80019}
 *{box-sizing:border-box}
 body{margin:0;background:#111;color:#fff;font-family:"Noto Sans JP",sans-serif}
 header{padding:14px 16px;border-bottom:1px solid #333}
@@ -54,7 +54,7 @@ input[type=range]{width:100%}
     <div id="view"><video id="ref" playsinline muted></video><div id="stage" class="bg"></div></div>
     <div class="panel" style="margin-top:12px">
       <div class="bar"><span>時間（ゴール演出の中）</span><span id="tnow">0 ms</span></div>
-      <div class="ph" aria-hidden="true"><i style="width:11.67%;background:#7a7a7a" title="帯を出す 350ms"></i><i style="width:13.33%;background:#E60012" title="エンブレム・文字 400ms"></i><i style="width:53.33%;background:#444" title="そのまま 1.6秒"></i><i style="width:10%;background:#E60012" title="文字を消す 300ms"></i><i style="width:11.67%;background:#7a7a7a" title="帯をしまう 350ms"></i></div>
+      <div class="ph" aria-hidden="true"><i style="width:11.67%;background:#7a7a7a" title="帯を出す 350ms"></i><i style="width:13.33%;background:#D80019" title="エンブレム・文字 400ms"></i><i style="width:53.33%;background:#444" title="そのまま 1.6秒"></i><i style="width:10%;background:#D80019" title="文字を消す 300ms"></i><i style="width:11.67%;background:#7a7a7a" title="帯をしまう 350ms"></i></div>
       <input type="range" id="scrub" min="0" max="3000" step="10" value="0" aria-label="ゴール演出の時間">
       <div class="bar"><span>0　帯</span><span>350　文字</span><span>750</span><span>2350　消す</span><span>2650　しまう</span><span>3000</span></div>
       <p class="note">つまみを動かすと、その時間で止めて見られます（1コマずつ確かめる用）。もう一度ゴールを押すと、ふつうに動きます。</p>

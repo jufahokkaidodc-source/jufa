@@ -6,7 +6,7 @@
  * 4 中身（HTML）
  * 横長の箱は1枚をそのまま（cover）。縦長の箱（data-shape=tall）は左半分・右半分を端に寄せる
  */
-.jbg{position:relative;isolation:isolate;overflow:hidden;color:#fff;background-color:#0a0a0a;--jbg-a:#E60012;--jbg-k:1;--jbg-pos:50% 50%}
+.jbg{position:relative;isolation:isolate;overflow:hidden;color:#fff;background-color:#0a0a0a;--jbg-a:#D80019;--jbg-k:1;--jbg-pos:50% 50%}
 .jbg[data-jbg=triangle-ascent]{--jbg-i:url(img/bg/triangle-ascent.webp);--jbg-m:url(img/bg/triangle-ascent-a.webp);--jbg-s:url(img/bg/triangle-ascent-d.webp)}
 .jbg[data-jbg=triple-strike]{--jbg-i:url(img/bg/triple-strike.webp);--jbg-m:url(img/bg/triple-strike-a.webp);--jbg-s:url(img/bg/triple-strike-d.webp);--jbg-pos:50% 100%}
 .jbg[data-jbg=orbit]{--jbg-i:url(img/bg/orbit.webp);--jbg-m:url(img/bg/orbit-a.webp);--jbg-s:url(img/bg/orbit-d.webp)}
@@ -66,3 +66,11 @@
 @keyframes jbg-in{from{opacity:0}to{opacity:var(--jbg-k)}}
 @media(prefers-reduced-motion:reduce){.jbg-art{animation:none}}
 @media(forced-colors:active){.jbg-art{display:none}}
+
+/* ブランド v2.0：新しいグラフィック（SVG）。地は黒。中身が左寄せのときは、左を少し暗くして文字を読みやすく */
+.jbg.jbg2{background-color:#000}
+.jbg2>.jbg-art{animation:jbg-in .5s ease-out both}
+.jbg2>.jbg-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jbg2[data-layout=left]>.jbg-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)}
+.jbg2[data-layout=center]>.jbg-art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,0) 65%)}
+@media (prefers-reduced-motion:reduce){.jbg2>.jbg-art{animation:none}}

@@ -11,10 +11,10 @@
   --muted:#9aa0a6;   /* 補足の文字 */
   --navy:#000000;    /* 注目の試合・フッターなど黒い面 */
   --navy2:#161616;
-  --lime:#E60012;    /* 強調（赤） */
+  --lime:#D80019;    /* 強調（赤）NORTH RED。2026-11 事務局決定（ブランド v2.0。それまでは #E60012） */
   --blue:#ff4d57;    /* 黒地の上のリンク・小見出し（読みやすい明るめの赤） */
-  --red:#E60012;
-  --accent:#E60012;
+  --red:#D80019;
+  --accent:#D80019;
 }
 body{background:var(--bg);color:var(--ink)}
 /* 小さい文字は 12px まで（DESIGN.md）。<small> は大きさを決めていないと親の 83% になるので、12px より小さくしない */
@@ -102,9 +102,9 @@ tr.me td{background:#2a1416}
 .hero:before{background:radial-gradient(600px 300px at 80% 0%,#5a0a12,transparent 70%)}
 
 /* 緊急のお知らせ（alert.js） */
-.alertbar{display:block;background:#E60012;color:#fff;text-decoration:none;font-weight:700;font-size:14px;line-height:1.55}
+.alertbar{display:block;background:#D80019;color:#fff;text-decoration:none;font-weight:700;font-size:14px;line-height:1.55}
 .alertbar .alertin{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
-.alertbar b{flex:none;background:#fff;color:#E60012;border-radius:4px;padding:1px 8px;font-size:12px}
+.alertbar b{flex:none;background:#fff;color:#D80019;border-radius:4px;padding:1px 8px;font-size:12px}
 .alertbar span{flex:1;min-width:0;overflow-wrap:anywhere}
 .alertbar i{flex:none;font-style:normal;font-size:20px;line-height:1}
 a.alertbar:hover span{text-decoration:underline}
@@ -147,7 +147,7 @@ html[data-layout="5"] .cols{grid-template-columns:minmax(0,1fr)}
 }
 
 /* 試合中（速報）を目立たせる（2026-11）：赤い印をゆっくり点滅。動きを減らす設定では点滅しない */
-@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(230,0,18,.55)}50%{box-shadow:0 0 0 8px rgba(230,0,18,0)}}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(216,0,25,.55)}50%{box-shadow:0 0 0 8px rgba(216,0,25,0)}}
 .bx.live,.sc.live,.st.live,.lv,.live-badge{animation:livePulse 1.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.bx.live,.sc.live,.st.live,.lv,.live-badge{animation:none}}
 
@@ -155,3 +155,13 @@ html[data-layout="5"] .cols{grid-template-columns:minmax(0,1fr)}
 .prenote{background:#3a2a00;color:#ffd666;font-size:13px;line-height:1.6;padding:10px 16px;border-top:1px solid #5c4600;border-bottom:1px solid #5c4600}
 p.prenote{border:1px solid #5c4600;border-radius:10px;margin:10px 0 0}
 .prenote b{color:#fff}
+
+/* ── ブランド v2.0（2026-11）：前のデザインにもどすときは URL に ?design=classic（brand-bg.js がこの端末で覚える） ── */
+/* フッター：白い版のロゴ */
+html:not([data-design=classic]) .footer strong::before{content:"";display:block;width:110px;height:54px;margin-bottom:12px;background:url(img/jufa-hokkaido-white.png) left center/contain no-repeat}
+/* 試合カード：角の丸みを小さく、大学の色を名前の左に60°の線で（どちらの大学も同じ扱い） */
+html:not([data-design=classic]) .tcard{border-radius:4px}
+html:not([data-design=classic]) .trow{position:relative;padding-left:12px}
+html:not([data-design=classic]) .trow::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;background:var(--c,transparent);transform:skewX(-30deg)}
+/* 数字（スコア・順位・時間）は桁の幅をそろえる */
+html:not([data-design=classic]) .trow b,html:not([data-design=classic]) .tcard .ko{font-variant-numeric:tabular-nums}

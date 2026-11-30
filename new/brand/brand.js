@@ -6,7 +6,7 @@
  *    theme:'black'|'white'|'club'|'versus',
  *    team:{name,primary,secondary,shade} または チームの名前, opponent:（VERSUS の相手。team と同じ形）,
  *    texture:'flat'|'gradient'|'grunge', intensity:0〜100（装飾の大きさ・濃さ。50 が標準）,
- *    width:1920, height:1080, position:'right'|'left'（装飾を置く側）, text:null|{kicker,title,sub}|'sample', parts:false（true で背景なし）
+ *    width:1920, height:1080, position:'right'|'left'（装飾を置く側）, text:null|{kicker,title,sub}|'sample', parts:false（true で背景なし）, only:'br'（左上の形を置かない）
  *  }) → SVG の文字列
  *  JUFA_BRAND.teams() → Promise<[チーム]>（ホームページのチーム紹介の色。なければ下の暫定色。濃色は計算）
  *  JUFA_BRAND.layout(width,height) → { k, ax, safe }（その大きさでの装飾の縮尺と、文字を置ける場所）
@@ -163,7 +163,7 @@
     // 質感：グランジ（端を荒らす＋細かいかすれ）。画像を使わず SVG のフィルターだけで作る
     if(tx==='grunge'){
       defs.push('<filter id="'+id+'r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="'+(14*k).toFixed(1)+'" xChannelSelector="R" yChannelSelector="G" result="d"/>'+
-        '<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.25" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>');
+        '<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.95" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>');
       defs.push('<filter id="'+id+'n"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.48"/></filter>');
     }
     // 背景
@@ -193,7 +193,7 @@
     }
     if(th!=='versus'){
       var sh=SH[v];
-      body.push(group(sh.tl,'tl',C,mirror));
+      if(o.only!=='br')body.push(group(sh.tl,'tl',C,mirror)); // only:'br' … 左上の形を置かない（左上に見出しがある箱）
       body.push(group(sh.br,'br',C,mirror));
     }
     if(tx==='grunge'&&!o.parts)body.push('<rect width="'+W+'" height="'+H+'" filter="url(#'+id+'n)" opacity="'+(th==='white'?.35:.22)+'"'+(th==='white'?' style="mix-blend-mode:multiply"':'')+'/>');
