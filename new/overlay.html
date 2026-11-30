@@ -38,13 +38,16 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
   var stage=document.getElementById('stage'),tl=JUFA_TL.player(stage,{teams:T}),COMPNAME='',CFG=null;
   // 試合進行テロップ・ハーフタイム／試合終了のグラフィック。ハーフタイム・試合終了に入ったら、待っているイベントテロップは捨てる
   var bd=JUFA_BD.player(stage,{onBreak:function(){tl.clear();}});
+  // エンブレム（チーム紹介の「エンブレム」）。Google ドライブのものは連盟のシステムを通して読む
+  function embUrl(e){e=String(e||'').trim();var d=e.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+    if(d)return 'https://app.jufahokkaido.com/img/drive/'+d[1]+'?sz=w200';if(/^https:\/\//i.test(e))return e;if(/^[^\/\\?#]+\.(png|webp|svg)$/i.test(e))return './emblems/'+encodeURIComponent(e);return '';}
   function getJSON(f){return fetch('../results/data/'+f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
   // チーム（略称・色）
   Promise.all([getJSON(encodeURIComponent(COMP)+'.json'),getJSON(encodeURIComponent(COMP)+'-roster.json').catch(function(){return null;})]).then(function(r){
     M=(r[0].matches||[]).find(function(x){return x.matchId===MID;});
     if(!M)return;
-    var col={};((r[1]&&r[1].teams)||[]).forEach(function(t){if(t.profile&&t.profile.color)col[t.team.id]=t.profile.color;});
-    T.home={short:M.home.short,name:M.home.name||M.home.short,color:col[M.home.id]};T.away={short:M.away.short,name:M.away.name||M.away.short,color:col[M.away.id]};tl.teams=T;
+    var col={},emb={};((r[1]&&r[1].teams)||[]).forEach(function(t){if(!t.profile)return;if(t.profile.color)col[t.team.id]=t.profile.color;emb[t.team.id]=embUrl(t.profile.emblem);});
+    T.home={short:M.home.short,name:M.home.name||M.home.short,color:col[M.home.id],emblem:emb[M.home.id]||''};T.away={short:M.away.short,name:M.away.name||M.away.short,color:col[M.away.id],emblem:emb[M.away.id]||''};tl.teams=T;
     COMPNAME=(r[0].competition&&r[0].competition.name)||'';
     draw();
   });

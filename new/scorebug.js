@@ -3,7 +3,10 @@
  *  1u ＝ 映像の幅 ÷ 1920（入れ物の --u）。下の段（アディショナルタイム・退場者・PK戦）は、あるときだけ高さ40で出す
  *  使い方：JUFA_SB.html(状態) → HTML。JUFA_SB.put(入れ物, 状態) は描き直し（同じなら何もしない）と、テロップの位置（--bugh）の更新
  *   状態 = { home:{short,color}, away:{short,color}, score:{home,away}, reds:{home:['R','YR'],away:[]}, pk:{home,away}|null,
- *            phase:'pre'|'1H'|'HT'|'2H'|'ETB'|'ET1'|'ETHT'|'ET2'|'PKB'|'PK'|'FT'|'txt', clock:'23:45', add:'+02:16'|'', ko:'13:00', text:'', flash:'home'|'away'|null, hidden:false }
+ *            phase:'pre'|'1H'|'HT'|'2H'|'ETB'|'ET1'|'ETHT'|'ET2'|'PKB'|'PK'|'FT'|'txt', clock:'23:45', add:'+02:16'|'', ko:'13:00', text:'', flash:'home'|'away'|null, flashAt:始めた時刻(ms), hidden:false }
+ *   home・away に emblem（透過画像のURL）があれば、ゴールの帯にエンブレムを出す
+ *  ゴールの演出（約3秒。SB.GOAL_MS）：時計を残して、ホーム〜アウェイの470を得点したチームの色の帯で覆う → エンブレムと GOAL!! → 帯をしまう
+ *   帯は .jsb とは別の層（.jgb）。時計が進んで .jsb を描き直しても、演出は最初からやり直さない
  */
 (function(){
   var W={ck:130,home:155,sc:130,away:185};
@@ -18,8 +21,24 @@
     '.jsb .tm.h{width:calc(var(--u)*'+W.home+');padding-left:calc(var(--u)*20)}.jsb .tm.a{width:calc(var(--u)*'+W.away+');padding-right:calc(var(--u)*20)}'+
     '.jsb .tm .ln{position:absolute;top:0;bottom:0;width:calc(var(--u)*8)}.jsb .tm.h .ln{left:0}.jsb .tm.a .ln{right:0}'+
     '.jsb .tm span{overflow:hidden;text-overflow:ellipsis}'+
-    '.jsb .tm.gl span{font-family:"Barlow Semi Condensed","Barlow Condensed",sans-serif;font-size:calc(var(--u)*40);letter-spacing:.04em;transform:skewX(-10deg);display:inline-block;animation:jsbGl .35s cubic-bezier(.2,.9,.3,1.2)}'+
-    '@keyframes jsbGl{from{transform:skewX(-10deg) scale(1.4);opacity:0}to{transform:skewX(-10deg);opacity:1}}'+
+    // ゴールの帯（時計の右の470）：展開350ms → エンブレム・文字400ms → 1.6秒 → 消す300ms → しまう350ms（合わせて3秒）
+    '.jgb{position:absolute;left:calc(var(--u)*'+(48+W.ck)+');top:calc(var(--u)*48 - .5px);width:calc(var(--u)*'+(W.home+W.sc+W.away)+' + .5px);height:calc(var(--u)*64 + 1px);overflow:hidden;pointer-events:none;z-index:3;'+
+      'background:var(--gc);color:var(--gk);animation:jgbH 3s linear both}'+
+    '.jgb.a{animation-name:jgbA}'+
+    '.jgb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 calc(var(--u)*22),rgba(255,255,255,.07) calc(var(--u)*22) calc(var(--u)*26));pointer-events:none}'+
+    '.jgb::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(105deg,transparent 0,rgba(255,255,255,.32) 50%,transparent 100%);transform:translateX(-120%) skewX(-20deg);animation:jgbSw 3s linear both}'+
+    '.jgb .in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*22);animation:jgbIn 3s linear both}'+
+    '.jgb.a .in{animation-name:jgbInA}'+
+    '.jgb img{height:calc(var(--u)*50);width:calc(var(--u)*50);object-fit:contain;flex:none;filter:drop-shadow(0 0 calc(var(--u)*1) rgba(0,0,0,.25))}'+
+    '.jgb b{font-family:"Barlow Semi Condensed","Barlow Condensed",sans-serif;font-weight:700;font-size:calc(var(--u)*50);line-height:1;letter-spacing:.03em;transform:skewX(-10deg);display:inline-block;white-space:nowrap}'+
+    // 帯：得点したチームの側から横に出て、同じ側へしまう（11.67%＝350ms・88.33%＝2650ms）
+    '@keyframes jgbH{0%{clip-path:inset(0 100% 0 0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}11.67%,88.33%{clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(.6,0,.8,.2)}100%{clip-path:inset(0 100% 0 0)}}'+
+    '@keyframes jgbA{0%{clip-path:inset(0 0 0 100%);animation-timing-function:cubic-bezier(.2,.8,.2,1)}11.67%,88.33%{clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(.6,0,.8,.2)}100%{clip-path:inset(0 0 0 100%)}}'+
+    // エンブレム・文字：350〜750ms でスライドして出る → 2350〜2650ms で消える
+    '@keyframes jgbIn{0%,11.67%{opacity:0;transform:translateX(calc(var(--u)*-36));animation-timing-function:cubic-bezier(.2,.8,.2,1)}25%,78.33%{opacity:1;transform:none;animation-timing-function:ease-in}88.33%,100%{opacity:0;transform:translateX(calc(var(--u)*24))}}'+
+    '@keyframes jgbInA{0%,11.67%{opacity:0;transform:translateX(calc(var(--u)*36));animation-timing-function:cubic-bezier(.2,.8,.2,1)}25%,78.33%{opacity:1;transform:none;animation-timing-function:ease-in}88.33%,100%{opacity:0;transform:translateX(calc(var(--u)*-24))}}'+
+    // 光：文字が出たあと1回だけ通る（750〜1400ms）
+    '@keyframes jgbSw{0%,25%{transform:translateX(-120%) skewX(-20deg);animation-timing-function:cubic-bezier(.4,0,.2,1)}46.67%,100%{transform:translateX(320%) skewX(-20deg)}}'+
     '.jsb .sc{width:calc(var(--u)*'+W.sc+');background:#fff;color:#151719;gap:calc(var(--u)*12);font-family:"Barlow Semi Condensed","Barlow Condensed",sans-serif;font-size:calc(var(--u)*40);font-variant-numeric:tabular-nums}'+
     '.jsb .sc span{min-width:calc(var(--u)*24);text-align:center}.jsb .sc i{font-style:normal;font-size:calc(var(--u)*28);color:#9a9da1}'+
     '.jsb .r2{display:flex;height:calc(var(--u)*40)}'+
@@ -32,7 +51,7 @@
     '.jsb .r2>div.rd{align-items:flex-start;gap:calc(var(--u)*6)}'+
     '.jsb .r2>div.rd.h{justify-content:flex-start;padding-left:calc(var(--u)*16)}.jsb .r2>div.rd.a{justify-content:flex-end;padding-right:calc(var(--u)*16)}'+
     '.jsb .r2>div.rd .rc{box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.35)}'+
-    '@media (prefers-reduced-motion:reduce){.jsb .tm.gl span{animation:none}}';
+    '@media (prefers-reduced-motion:reduce){.jgb .in{transform:none!important}.jgb::after{display:none}}';
   var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var col=function(c){return /^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#6b6f74'};
@@ -88,10 +107,8 @@
     var h=s.home||{},a=s.away||{},sc=s.score||{home:0,away:0},rd=s.reds||{};
     var rl=function(v){if(Array.isArray(v))return v;var o=[];for(var i=0;i<(v|0);i++)o.push('R');return o;};
     var RH=rl(rd.home),RA=rl(rd.away);
-    // ゴール直後（2秒）：得点したチームの所がチームカラーになり、GOAL!（斜体）
     var tm=function(t,side,w){
       var c=col(t.color);
-      if(s.flash===side)return '<div class="tm '+side[0]+' gl" style="background:'+c+';color:'+ink(c)+'"><span>GOAL!</span></div>';
       return '<div class="tm '+side[0]+'"><i class="ln" style="background:'+c+'"></i><span style="font-size:calc(var(--u)*'+fs(t.short,w)+')">'+esc(t.short)+'</span></div>';
     };
     var r1='<div class="r1">'+ck+tm(h,'home',W.home)+'<div class="sc"><span>'+(sc.home|0)+'</span><i>-</i><span>'+(sc.away|0)+'</span></div>'+tm(a,'away',W.away)+'</div>';
@@ -110,8 +127,29 @@
   SB.put=function(box,s){
     if(!box)return;var html=SB.html(s);
     if(box._sb!==html){box._sb=html;var old=box.querySelector(':scope>.jsb');var t=document.createElement('div');t.innerHTML=html;if(old)old.replaceWith(t.firstChild);else box.insertBefore(t.firstChild,box.firstChild);}
+    SB.band(box,s);
     var el=box.querySelector(':scope>.jsb'),host=box.closest('[data-tl-host]')||box;
     host.style.setProperty('--bugr',el&&el.querySelector('.r2')?'1':'0');
+  };
+  /* ゴールの帯（.jsb とは別の層）。同じゴール（側＋始めた時刻）のあいだは、そのまま動かし続ける
+   *  途中から描くとき（ページを開き直した・遅らせて出す など）は、始めた時刻からの経過ぶん進めた所から */
+  SB.GOAL_MS=3000;
+  SB.band=function(box,s){
+    var on=!s.hidden&&(s.flash==='home'||s.flash==='away'),key=on?s.flash+'|'+(s.flashAt||0):'',old=box.querySelector(':scope>.jgb');
+    if(old&&old._k===key)return old;
+    if(old)old.remove();
+    if(!on)return null;
+    var t=s.flash==='home'?(s.home||{}):(s.away||{}),c=col(t.color),k=ink(c);
+    var el=document.createElement('div');el.className='jgb '+s.flash[0];el._k=key;
+    el.style.setProperty('--gc',c);el.style.setProperty('--gk',k);
+    var em=/^(https?:\/\/|\.?\.?\/|data:image\/)/.test(t.emblem||'')?'<img alt="" src="'+esc(t.emblem)+'" onerror="this.remove()">':'';
+    el.innerHTML='<div class="in">'+em+'<b>GOAL!!</b></div>';
+    var past=s.flashAt?Math.max(0,Date.now()-s.flashAt):0;
+    box.appendChild(el);
+    if(past){past=Math.min(past,SB.GOAL_MS);
+      if(el.getAnimations)el.getAnimations({subtree:true}).forEach(function(a){a.currentTime=past;});
+      else{el.style.animationDelay=el.querySelector('.in').style.animationDelay='-'+past+'ms';}}
+    return el;
   };
   window.JUFA_SB=SB;
 })();

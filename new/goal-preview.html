@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ゴール演出プレビュー</title>
+<!--
+  ゴールアニメーションの見本（配信担当・事務局が速さと見え方を確かめる用）。試合の記録には何も書かない
+  ・チームは架空（色・エンブレムはその場で作った見本）。自分の大学の色を入れて試せる
+  ・「参考の動画」を選ぶと、このパソコンの中だけで映像の上に重ねて見られる（どこにも送らない）
+  ・速さを 0.5倍・0.25倍 にしたり、時間のつまみで1コマずつ止めて見られる
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--line:#E0E0E0;--ink:#222;--sub:#666;--red:#E60012}
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#fff;font-family:"Noto Sans JP",sans-serif}
+header{padding:14px 16px;border-bottom:1px solid #333}
+header h1{margin:0;font-size:18px}
+header p{margin:4px 0 0;font-size:13px;color:#bbb}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px;max-width:1500px;margin:0 auto}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+#view{position:relative;width:100%;aspect-ratio:16/9;background:#2c4a28;overflow:hidden}
+#view video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#view.grid::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px) 0 0/calc(100%/1920*48) 100%}
+#stage{position:absolute;inset:0;container-type:inline-size;--u:calc(100cqw / 1920)}
+#stage.bg{background:linear-gradient(#5d7d4f,#3f6b35)}
+.panel{background:#1b1b1b;border:1px solid #333;padding:12px}
+.panel h2{font-size:14px;margin:14px 0 8px;color:#ddd}
+.panel h2:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border:1px solid #555;background:#2a2a2a;color:#fff;cursor:pointer}
+button:hover{border-color:#aaa}
+button.p{background:var(--red);border-color:var(--red)}
+button.on{outline:2px solid #fff}
+label{font-size:13px;color:#ccc}
+input[type=color]{width:44px;height:32px;border:0;background:none;padding:0}
+input[type=text]{font:inherit;font-size:14px;width:120px;padding:6px;background:#111;color:#fff;border:1px solid #555}
+input[type=range]{width:100%}
+.tm{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center;font-size:13px}
+.note{font-size:12px;color:#aaa;line-height:1.6}
+.bar{display:flex;justify-content:space-between;font-size:12px;color:#aaa;font-variant-numeric:tabular-nums}
+.ph{display:flex;height:10px;margin:4px 0 2px}
+.ph i{display:block;height:100%}
+</style>
+</head>
+<body>
+<header><h1>ゴール演出プレビュー</h1><p>配信のスコアバグ（TYPE 01）のゴール演出を、速さ・見え方を確かめるための見本です。試合の記録には何も書きません。チームは架空です。</p></header>
+<div class="wrap">
+  <div>
+    <div id="view"><video id="ref" playsinline muted></video><div id="stage" class="bg"></div></div>
+    <div class="panel" style="margin-top:12px">
+      <div class="bar"><span>時間（ゴール演出の中）</span><span id="tnow">0 ms</span></div>
+      <div class="ph" aria-hidden="true"><i style="width:11.67%;background:#7a7a7a" title="帯を出す 350ms"></i><i style="width:13.33%;background:#E60012" title="エンブレム・文字 400ms"></i><i style="width:53.33%;background:#444" title="そのまま 1.6秒"></i><i style="width:10%;background:#E60012" title="文字を消す 300ms"></i><i style="width:11.67%;background:#7a7a7a" title="帯をしまう 350ms"></i></div>
+      <input type="range" id="scrub" min="0" max="3000" step="10" value="0" aria-label="ゴール演出の時間">
+      <div class="bar"><span>0　帯</span><span>350　文字</span><span>750</span><span>2350　消す</span><span>2650　しまう</span><span>3000</span></div>
+      <p class="note">つまみを動かすと、その時間で止めて見られます（1コマずつ確かめる用）。もう一度ゴールを押すと、ふつうに動きます。</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>ゴール（得点者あり）</h2>
+    <div class="row"><button class="p" id="gh">ホーム GOAL</button><button class="p" id="ga">アウェイ GOAL</button></div>
+    <h2>得点者があとから分かるとき</h2>
+    <div class="row"><button id="gn">ホーム GOAL（得点者なし）</button><button id="sc">得点者テロップを出す</button></div>
+    <h2>そのほか</h2>
+    <div class="row"><button id="rp">演出だけ（点は変えない）</button><button id="un">ゴール取り消し</button><button id="st">テロップを止める</button></div>
+    <div class="row"><button id="yc">警告を出す（重なり確認）</button><button id="rd">退場を出す</button><button id="ad">+02:16 を出す</button></div>
+    <h2>速さ</h2>
+    <div class="row" id="sp"><button data-s="1" class="on">1倍</button><button data-s="0.5">0.5倍</button><button data-s="0.25">0.25倍</button></div>
+    <h2>チーム（架空・色は変えられる）</h2>
+    <div class="tm">
+      <label for="hn">ホーム</label><div class="row" style="margin:0"><input type="text" id="hn" value="北の森大"><input type="color" id="hc" value="#7839B5"></div>
+      <label for="an">アウェイ</label><div class="row" style="margin:0"><input type="text" id="an" value="白樺大"><input type="color" id="ac" value="#E9BC00"></div>
+    </div>
+    <h2>参考の動画と比べる</h2>
+    <div class="row"><input type="file" id="vf" accept="video/*" aria-label="参考の動画"></div>
+    <div class="row"><button id="vp">動画を再生／止める</button><button id="gr">48pxの線</button><button id="bg">緑の背景</button></div>
+    <p class="note">動画はこのパソコンの中だけで使います（どこにも送りません）。動画の速さも上の「速さ」に合わせます。</p>
+  </div>
+</div>
+<script src="./scorebug.js"></script>
+<script src="./telop.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var stage=$('stage'),SPEED=1,score={home:1,away:0},reds={home:[],away:[]},add='',flash=null,scrubT=null,t0=Date.now(),n=0;
+  // 見本のエンブレム（盾の形に頭文字。架空）
+  function emb(name,c){var ch=(name||'?').slice(0,1);
+    return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110"><path d="M50 4 92 18v38c0 26-18 42-42 50C26 98 8 82 8 56V18z" fill="#fff"/><path d="M50 12 84 24v32c0 21-14 34-34 41C30 90 16 77 16 56V24z" fill="'+c+'"/><text x="50" y="70" text-anchor="middle" font-family="Noto Sans JP,sans-serif" font-weight="700" font-size="40" fill="#fff">'+ch+'</text></svg>');}
+  function teams(){var h={short:$('hn').value,name:$('hn').value,color:$('hc').value},a={short:$('an').value,name:$('an').value,color:$('ac').value};h.emblem=emb(h.short,h.color);a.emblem=emb(a.short,a.color);return {home:h,away:a};}
+  var tl=JUFA_TL.player(stage,{teams:teams()});
+  var NAMES={home:[['10','雪原 一歩'],['9','北風 颯太']],away:[['11','白樺 陸'],['7','流氷 海斗']]};
+  function clock(){var s=Math.floor((Date.now()-t0)/1000)+23*60+12;return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+  // ゴール：帯の演出（3秒）は速さに合わせて、終わったら点を足して得点者テロップ
+  function goal(side,withName,noScore){
+    var T=teams(),before={home:score.home,away:score.away},p=NAMES[side][n++%2];
+    tl.teams=T;scrubT=null;
+    flash={side:side,at:Date.now(),before:before};
+    var wait=JUFA_SB.GOAL_MS/SPEED;
+    setTimeout(function(){
+      if(!flash||flash.before!==before)return;
+      if(!noScore)score[side]++;flash=null;
+      if(withName)tl.push({id:'p'+Date.now(),type:'scorer',side:side,no:p[0],name:p[1],minute:clock().slice(0,2)});
+      else last={side:side,no:p[0],name:p[1]};
+    },wait);
+  }
+  var last=null;
+  function draw(){
+    var T=tl.teams=teams(),s={home:T.home,away:T.away,score:score,reds:reds,phase:'1H',clock:clock(),add:add};
+    if(flash){s.flash=flash.side;s.flashAt=flash.at;s.score=flash.before;}
+    tl.apply(s);
+    JUFA_SB.put(stage,s);
+    var b=stage.querySelector('.jgb');
+    if(b){var as=b.getAnimations({subtree:true});
+      if(scrubT!=null)as.forEach(function(a){a.pause();a.currentTime=scrubT;});
+      else as.forEach(function(a){if(a.playbackRate!==SPEED)a.playbackRate=SPEED;});
+      var ct=as.length?Math.round(as[0].currentTime||0):0;$('tnow').textContent=ct+' ms';if(scrubT==null)$('scrub').value=ct;}
+  }
+  setInterval(draw,50);
+  $('gh').onclick=function(){goal('home',true);};
+  $('ga').onclick=function(){goal('away',true);};
+  $('gn').onclick=function(){goal('home',false);};
+  $('sc').onclick=function(){if(last){tl.push({id:'s'+Date.now(),type:'scorer',side:last.side,no:last.no,name:last.name,minute:clock().slice(0,2)});last=null;}};
+  $('rp').onclick=function(){goal(score.home>=score.away?'home':'away',false,true);last=null;};
+  $('un').onclick=function(){flash=null;if(score.home>0)score.home--;tl.clear();};
+  $('st').onclick=function(){flash=null;tl.clear();};
+  $('yc').onclick=function(){tl.push({id:'y'+Date.now(),type:'yellow',side:'away',no:'5',name:'凍原 大地',minute:clock().slice(0,2)});};
+  $('rd').onclick=function(){reds.away=reds.away.length?[]:['R'];};
+  $('ad').onclick=function(){add=add?'':'+02:16';};
+  $('scrub').oninput=function(){
+    // 止めて見る用：帯がないときは、ホームのゴールを止めた形で出す
+    if(!flash){flash={side:'home',at:Date.now(),before:{home:score.home,away:score.away}};}
+    scrubT=+this.value;draw();
+  };
+  Array.prototype.forEach.call($('sp').children,function(b){b.onclick=function(){SPEED=+b.dataset.s;Array.prototype.forEach.call($('sp').children,function(x){x.classList.toggle('on',x===b);});$('ref').playbackRate=SPEED;};});
+  $('vf').onchange=function(){var f=this.files&&this.files[0];if(!f)return;$('ref').src=URL.createObjectURL(f);$('ref').playbackRate=SPEED;stage.classList.remove('bg');};
+  $('vp').onclick=function(){var v=$('ref');if(!v.src)return;if(v.paused)v.play();else v.pause();};
+  $('gr').onclick=function(){$('view').classList.toggle('grid');};
+  $('bg').onclick=function(){stage.classList.toggle('bg');};
+})();
+</script>
+</body>
+</html>

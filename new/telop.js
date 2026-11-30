@@ -1,6 +1,7 @@
 /* ライブ配信のイベントテロップ（指示書 8〜14）：スコアバグの真下に、横600・上段40（種類と時間）＋下段96（背番号・チーム・名前）
  *  スコアバグはずっと出し、出来事があったときだけ出す。下の段（アディショナルタイム・退場者）があるときは、その下に自動でずらす
- *   ゴール：STEP1 2秒（スコアバグの得点したチームがチームカラーで GOAL!・点数は前のまま）→ STEP2 7秒（点数を更新・得点者）
+ *   ゴール：STEP1 約3秒（スコアバグの時計の右を得点したチームの色の帯で覆い、エンブレムと GOAL!!・点数は前のまま。scorebug.js の .jgb）
+ *          → STEP2 7秒（帯をしまって点数を更新・その下に得点者）
  *   警告・一発退場・2枚目の警告による退場・選手交代：5秒。入り・出は300ms
  *  使い方：
  *   const tl = JUFA_TL.player(入れ物 または 入れ物を返す関数, { teams })
@@ -70,7 +71,7 @@
     return '<div class="jtl second">'+top(C.r,'#fff','SECOND YELLOW CARD','',true)+bot('<span class="card yr"><i class="y" style="background:'+C.y+'"></i><i class="r" style="background:'+C.r+'"></i></span>',e.no,e.name)+'</div>';
   };
   // 表示する時間（ミリ秒）。?ms=goal:2000,scorer:7000,yellow:5000 のように変えられる
-  TL.ms={goal:2000,scorer:7000,yellow:5000,red:5000,second:5000,sub:5000,anim:300};
+  TL.ms={goal:3000,scorer:7000,yellow:5000,red:5000,second:5000,sub:5000,anim:300};
   try{var q=new URLSearchParams(location.search).get('ms');if(q)q.split(',').forEach(function(x){var p=x.split(':');if(TL.ms[p[0]]!=null&&+p[1]>=0)TL.ms[p[0]]=+p[1];});}catch(e){}
   TL.player=function(box,opt){
     var q=[],busy=false,flash=null,cur=null,timer=null,P={teams:(opt&&opt.teams)||{},queue:q,current:null},B=typeof box==='function'?box:function(){return box;};
@@ -89,17 +90,19 @@
       if(busy||!q.length)return;busy=true;var e=q.shift();
       if(e.type==='goal'){
         // STEP 1：スコアバグの得点したチームがチームカラーで GOAL!（点数は前のまま。時計は進む）
-        flash={side:e.side,before:e.before||null,until:Date.now()+TL.ms.goal};P.current=e;
+        // 帯の演出は3秒で作ってあるので、それより短くしない
+        var gms=Math.max(TL.ms.goal,(window.JUFA_SB&&JUFA_SB.GOAL_MS)||3000),at=Date.now();
+        flash={side:e.side,before:e.before||null,at:at,until:at+gms};P.current=e;
         timer=setTimeout(function(){flash=null;
           // STEP 2：点数を更新して得点者（わからないときは出さず、あとで「scorer」で出す）
           if(e.name)show(e,TL.ms.scorer,next);else{P.current=null;next();}
-        },TL.ms.goal);
+        },gms);
       }else show(e,TL.ms[e.type]||5000,next);
     }
     P.push=function(e){q.push(e);run();};
     P.hide=function(){if(flash){flash=null;}hideCur(function(){next();});};          // いま出ているものを消す（待っているものは続けて出す）
     P.clear=function(){q.length=0;flash=null;clearTimeout(timer);if(cur){cur.remove();cur=null;}P.current=null;busy=false;}; // 全部やめる
-    P.apply=function(s){if(flash&&Date.now()<flash.until){s.flash=flash.side;if(flash.before)s.score=flash.before;}return s;};
+    P.apply=function(s){if(flash&&Date.now()<flash.until){s.flash=flash.side;s.flashAt=flash.at;if(flash.before)s.score=flash.before;}return s;};
     return P;
   };
   // 速報から出来事を作る。prev＝前に見た印。最初（prev が null）は印だけ作って出さない（再読み込みで、終わったテロップを出し直さない）
