@@ -21,7 +21,7 @@
  */
 (function(){
 'use strict';
-const JUFA_RED='#E60012';
+const JUFA_RED='#D80019';
 const VARIANTS=['triangle-ascent','triple-strike','orbit','monolith','north-pulse'];
 const RATIO=1672/941; // 元の画像の横÷縦
 
@@ -34,6 +34,25 @@ const RO=typeof ResizeObserver==='function'?new ResizeObserver(es=>es.forEach(e=
 function shape(el){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const s=w/h<RATIO*.92?'tall':'wide';if(el.dataset.shape!==s)el.dataset.shape=s;}
 
 const LAYERS='<div class="jbg-b"></div><div class="jbg-c"><i></i></div><div class="jbg-d"></div>';
+
+/* ── ブランド v2.0（2026-11）：brand/brand.js があれば、新しいグラフィック（G01〜G04）で描く ──
+ *  前のデザイン（グランジの画像）にもどすとき：URL に ?design=classic（この端末で覚える）。?design=v2 で新しいほうへ
+ *  前のデザインの名前 → 新しい形：優勝・開幕＝SIGNATURE（グランジ）／クラブ紹介・見出し＝FLOW／試合・対戦＝EDGE／順位・表彰＝STRIPE／大会トップ・連盟＝SIGNATURE */
+const DESIGN=(function(){let d=null;try{const q=new URLSearchParams(location.search).get('design');if(q==='classic'||q==='v2'){localStorage.setItem('jufaDesign',q);d=q;}else d=localStorage.getItem('jufaDesign');}catch(e){}return d==='classic'?'classic':'v2';})();
+document.documentElement.dataset.design=DESIGN;
+const MAP={'triangle-ascent':['signature','grunge'],'triple-strike':['flow','gradient'],'orbit':['edge','gradient'],'monolith':['stripe','gradient'],'north-pulse':['signature','gradient']};
+const useV2=()=>DESIGN==='v2'&&!!window.JUFA_BRAND;
+function drawV2(el){
+  const B=window.JUFA_BRAND,o=el._jbgO||{},w=Math.round(el.clientWidth),h=Math.round(el.clientHeight);if(!w||!h)return;
+  const key=w+'x'+h+'|'+o.variant+'|'+o.color+'|'+o.color2+'|'+o.intensity;if(el._jbgK===key)return;el._jbgK=key;
+  const m=MAP[o.variant]||MAP['triple-strike'],a=okColor(o.color)?o.color:null;
+  const team=a?{primary:a,secondary:okColor(o.color2)&&lum(o.color2)<.88?o.color2:'#FFFFFF',shade:B.shade(a)}:B.JUFA;
+  const I=o.intensity==='low'?25:o.intensity==='high'?75:(w<700?35:55);
+  const art=el.querySelector(':scope>.jbg-art');
+  // 中身が左寄せの箱（チーム・大会の見出し）は、左上の形を置かない（見出し・エンブレムと重ねない）
+  art.innerHTML=B.svg({variant:m[0],theme:'black',texture:m[1],team:team,width:w,height:h,intensity:I,only:el.dataset.layout==='left'?'br':''});
+}
+const RO2=typeof ResizeObserver==='function'?new ResizeObserver(es=>es.forEach(e=>{clearTimeout(e.target._jbgT);e.target._jbgT=setTimeout(()=>drawV2(e.target),120);})):null;
 
 /* 背景を入れる。el：入れる箱、o：{variant,color,color2,intensity,layout,deco} */
 function apply(el,o){
@@ -52,6 +71,11 @@ function apply(el,o){
   else el.removeAttribute('data-low');
   el.dataset.team=okColor(o.color)?'1':'0';
   let art=el.querySelector(':scope>.jbg-art');
+  if(useV2()){
+    el.classList.add('jbg2');el._jbgO={variant:v,color:o.color,color2:o.color2,intensity:el.dataset.intensity};el._jbgK='';
+    if(!art){art=document.createElement('div');art.className='jbg-art';art.setAttribute('aria-hidden','true');el.insertBefore(art,el.firstChild);}
+    drawV2(el);if(RO2)RO2.observe(el);return;
+  }
   if(!art){art=document.createElement('div');art.className='jbg-art';art.setAttribute('aria-hidden','true');
     art.innerHTML='<div class="jbg-h jbg-l">'+LAYERS+'</div><div class="jbg-h jbg-r">'+LAYERS+'</div>';
     el.insertBefore(art,el.firstChild);}
@@ -63,5 +87,5 @@ function fromProfile(p){return p?{color:okColor(p.color)?p.color:null,color2:okC
 function init(root){(root||document).querySelectorAll('[data-jbg]').forEach(el=>{if(el.querySelector(':scope>.jbg-art'))return;
   apply(el,{variant:el.dataset.jbg,color:el.dataset.color,color2:el.dataset.color2,intensity:el.dataset.intensity,layout:el.dataset.layout,deco:el.dataset.deco!=='off'});});}
 
-window.JUFABG={apply,init,fromProfile,variants:VARIANTS.slice()};
+window.JUFABG={apply,init,fromProfile,variants:VARIANTS.slice(),design:DESIGN};
 })();
