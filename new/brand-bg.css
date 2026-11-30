@@ -74,3 +74,5 @@
 .jbg2[data-layout=left]>.jbg-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)}
 .jbg2[data-layout=center]>.jbg-art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,0) 65%)}
 @media (prefers-reduced-motion:reduce){.jbg2>.jbg-art{animation:none}}
+/* 大学の色のグラデーションの地（チームページ）。左の暗さは弱く */
+.jbg2.jbg2-club[data-layout=left]>.jbg-art::after{background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 60%)}

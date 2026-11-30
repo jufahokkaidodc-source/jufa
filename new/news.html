@@ -82,6 +82,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .list a.th{grid-template-columns:120px 1fr 128px auto}
 .list .thumb{width:128px;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#eef2f6}
 .list .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.list .thumb.art{background:#000}.list .thumb.art svg{width:100%;height:100%;display:block}
+.aart{margin:12px 0 18px;aspect-ratio:1200/260;background:#000;overflow:hidden;line-height:0}.aart svg{width:100%;height:100%;display:block}
 .aphoto{margin:0 0 20px;border-radius:12px;overflow:hidden;background:#eef2f6}
 .aphoto img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#eef2f6}
 .more{display:block;margin:14px auto 0;border:1px solid var(--line);background:#fff;border-radius:30px;padding:10px 26px;font-size:13px;font-weight:700}
@@ -126,6 +128,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <link rel="stylesheet" href="./theme.css?v=20261130">
 <script src="./site.js?v=20261123a"></script>
+<script src="./brand/brand.js?v=20261130"></script>
 </head>
 <body>
 <div class="demo" id="demo" hidden>プレビュー用のサンプルデータを表示しています（公開環境では公式データに自動で切り替わります）</div>
@@ -203,13 +206,18 @@ $('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open'
 $('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}});
 
 let ALL=[],CAT=PARAMS.get('cat')||'ALL',SHOW=20;
+/* ブランド v2.0：写真のないお知らせは、種類ごとのグラフィック（連盟の色）。重要＝EDGE・連盟＝SIGNATURE・大会＝STRIPE
+ *  前のデザイン（?design=classic）のときは出さない */
+const V2=(()=>{try{return localStorage.getItem('jufaDesign')!=='classic'&&new URLSearchParams(location.search).get('design')!=='classic'}catch(e){return true}})()&&!!window.JUFA_BRAND;
+function newsArt(n,w,h){if(!V2)return '';const v=n.important?'edge':n.cat==='連盟'?'signature':'stripe';
+  return JUFA_BRAND.svg({variant:v,theme:'black',texture:'gradient',team:JUFA_BRAND.JUFA,width:w,height:h,intensity:w<500?60:45,only:w>=600?'br':''}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" aria-hidden="true" ');}
 function renderList(){
   const cats=[];for(const n of ALL)if(!cats.some(c=>c[0]===n.cat))cats.push([n.cat,n.catName]);
   cats.sort((a,b)=>(a[0]==='連盟'?-1:b[0]==='連盟'?1:0));
   if(CAT!=='ALL'&&!cats.some(c=>c[0]===CAT))CAT='ALL';
   const list=ALL.filter(n=>CAT==='ALL'||n.cat===CAT);
   $('main').innerHTML='<div class="chips" role="tablist">'+[['ALL','すべて'],...cats].map(([k,l])=>'<button role="tab" data-cat="'+esc(k)+'" aria-selected="'+(k===CAT)+'">'+esc(k==='ALL'||k==='連盟'?l:shortComp(l))+'</button>').join('')+'</div>'+
-    '<div class="card list">'+(list.length?list.slice(0,SHOW).map(n=>{const ph=photoUrl(n.photo,400);return '<a href="?id='+encodeURIComponent(n.id)+'"'+(ph?' class="th"':'')+'><time>'+esc(fmtDate(n.date))+'</time><div class="t">'+(n.important?'<span class="imp">重要</span> ':'')+'<span class="cat">'+esc(n.cat==='連盟'?'連盟':shortComp(n.catName))+'</span><b>'+esc(n.title)+'</b></div>'+(ph?'<span class="thumb"><img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async" onerror="'+noImg+'"></span>':'')+'<span class="go">›</span></a>'}).join(''):'<p class="empty">お知らせはまだありません。</p>')+'</div>'+
+    '<div class="card list">'+(list.length?list.slice(0,SHOW).map(n=>{const ph=photoUrl(n.photo,400);const art=!ph&&V2;return '<a href="?id='+encodeURIComponent(n.id)+'"'+(ph||art?' class="th"':'')+'><time>'+esc(fmtDate(n.date))+'</time><div class="t">'+(n.important?'<span class="imp">重要</span> ':'')+'<span class="cat">'+esc(n.cat==='連盟'?'連盟':shortComp(n.catName))+'</span><b>'+esc(n.title)+'</b></div>'+(ph?'<span class="thumb"><img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async" onerror="'+noImg+'"></span>':art?'<span class="thumb art">'+newsArt(n,384,256)+'</span>':'')+'<span class="go">›</span></a>'}).join(''):'<p class="empty">お知らせはまだありません。</p>')+'</div>'+
     (list.length>SHOW?'<button class="more" id="more">もっと見る（残り'+(list.length-SHOW)+'件）</button>':'');
 }
 function renderArticle(n){
@@ -218,7 +226,7 @@ function renderArticle(n){
   $('h1').textContent='お知らせ';
   const u=safeUrl(n.url);
   $('main').innerHTML='<article class="article"><div class="meta"><time>'+esc(fmtDate(n.date))+'</time>'+(n.important?'<span class="imp">重要</span>':'')+'<a class="cat" href="./news.html?cat='+encodeURIComponent(n.cat)+'">'+esc(n.cat==='連盟'?'連盟':shortComp(n.catName))+'</a></div>'+
-    '<h2>'+esc(n.title)+'</h2>'+(photoUrl(n.photo,1200)?'<figure class="aphoto"><img src="'+esc(photoUrl(n.photo,1200))+'"'+(photoSet(n.photo,[800,1200,1600])?' srcset="'+esc(photoSet(n.photo,[800,1200,1600]))+'" sizes="(max-width:1100px) 100vw, 1036px"':'')+' alt="'+esc(n.title)+'" decoding="async" onerror="'+noImg+'"></figure>':'')+(has(n.body)?'<div class="body">'+richText(n.body)+'</div>':'')+
+    '<h2>'+esc(n.title)+'</h2>'+(!photoUrl(n.photo,1200)&&V2?'<div class="aart">'+newsArt(n,1200,260)+'</div>':'')+(photoUrl(n.photo,1200)?'<figure class="aphoto"><img src="'+esc(photoUrl(n.photo,1200))+'"'+(photoSet(n.photo,[800,1200,1600])?' srcset="'+esc(photoSet(n.photo,[800,1200,1600]))+'" sizes="(max-width:1100px) 100vw, 1036px"':'')+' alt="'+esc(n.title)+'" decoding="async" onerror="'+noImg+'"></figure>':'')+(has(n.body)?'<div class="body">'+richText(n.body)+'</div>':'')+
     (u?'<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">'+(/\.pdf(\?|$)/i.test(u)?'PDFを開く':'詳しく見る')+' ↗</a>':'')+
     '</article><a class="back" href="./news.html">‹ お知らせ一覧へ</a>';
 }

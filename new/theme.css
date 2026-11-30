@@ -165,3 +165,6 @@ html:not([data-design=classic]) .trow{position:relative;padding-left:12px}
 html:not([data-design=classic]) .trow::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;background:var(--c,transparent);transform:skewX(-30deg)}
 /* 数字（スコア・順位・時間）は桁の幅をそろえる */
 html:not([data-design=classic]) .trow b,html:not([data-design=classic]) .tcard .ko{font-variant-numeric:tabular-nums}
+/* 順位表：大学の色を左の細い線で（黒地のまま。2026-11）。数字は桁の幅をそろえる */
+html:not([data-design=classic]) tr.stand>td:first-child{box-shadow:inset 4px 0 0 var(--c,transparent)}
+html:not([data-design=classic]) tr.stand td{font-variant-numeric:tabular-nums}

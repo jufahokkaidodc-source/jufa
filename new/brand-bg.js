@@ -44,13 +44,15 @@ const MAP={'triangle-ascent':['signature','grunge'],'triple-strike':['flow','gra
 const useV2=()=>DESIGN==='v2'&&!!window.JUFA_BRAND;
 function drawV2(el){
   const B=window.JUFA_BRAND,o=el._jbgO||{},w=Math.round(el.clientWidth),h=Math.round(el.clientHeight);if(!w||!h)return;
-  const key=w+'x'+h+'|'+o.variant+'|'+o.color+'|'+o.color2+'|'+o.intensity;if(el._jbgK===key)return;el._jbgK=key;
+  const key=w+'x'+h+'|'+o.variant+'|'+o.color+'|'+o.color2+'|'+o.intensity+'|'+o.theme;if(el._jbgK===key)return;el._jbgK=key;
   const m=MAP[o.variant]||MAP['triple-strike'],a=okColor(o.color)?o.color:null;
   const team=a?{primary:a,secondary:okColor(o.color2)&&lum(o.color2)<.88?o.color2:'#FFFFFF',shade:B.shade(a)}:B.JUFA;
   const I=o.intensity==='low'?25:o.intensity==='high'?75:(w<700?35:55);
+  // theme:'club' … 大学の色のグラデーションの地（文字は白のままなので、白い文字が読める色のときだけ。読めない明るい色は黒地）
+  const th=o.theme==='club'&&a&&B.ink(a)==='#FFFFFF'?'club':'black';el.classList.toggle('jbg2-club',th==='club');
   const art=el.querySelector(':scope>.jbg-art');
   // 中身が左寄せの箱（チーム・大会の見出し）は、左上の形を置かない（見出し・エンブレムと重ねない）
-  art.innerHTML=B.svg({variant:m[0],theme:'black',texture:m[1],team:team,width:w,height:h,intensity:I,only:el.dataset.layout==='left'?'br':''});
+  art.innerHTML=B.svg({variant:m[0],theme:th,texture:m[1],team:team,width:w,height:h,intensity:I,only:el.dataset.layout==='left'?'br':''});
 }
 const RO2=typeof ResizeObserver==='function'?new ResizeObserver(es=>es.forEach(e=>{clearTimeout(e.target._jbgT);e.target._jbgT=setTimeout(()=>drawV2(e.target),120);})):null;
 
@@ -72,7 +74,7 @@ function apply(el,o){
   el.dataset.team=okColor(o.color)?'1':'0';
   let art=el.querySelector(':scope>.jbg-art');
   if(useV2()){
-    el.classList.add('jbg2');el._jbgO={variant:v,color:o.color,color2:o.color2,intensity:el.dataset.intensity};el._jbgK='';
+    el.classList.add('jbg2');el._jbgO={variant:v,color:o.color,color2:o.color2,intensity:el.dataset.intensity,theme:o.theme};el._jbgK='';
     if(!art){art=document.createElement('div');art.className='jbg-art';art.setAttribute('aria-hidden','true');el.insertBefore(art,el.firstChild);}
     drawV2(el);if(RO2)RO2.observe(el);return;
   }

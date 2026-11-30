@@ -1681,7 +1681,7 @@ function renderTable(groups){
       let gd=pick(t,['gd','goalDiff','diff']);
       if(gd==null&&pick(t,['gf','goalsFor'])!=null)gd=(+pick(t,['gf','goalsFor']))-(+pick(t,['ga','goalsAgainst'])||0);
       if(gd!=null&&+gd>0)gd='+'+gd;
-      return '<tr class="'+(i===0?'top':'')+'"><td class="l"><span class="pos">'+esc(t.rank??i+1)+'</span>'+rkMove(S.rankPrev,t)+'</td><td class="l"><span class="tt">'+crest(t.team,'xs')+esc(name(t.team))+'</span></td>'+
+      return '<tr class="stand'+(i===0?' top':'')+'" style="--c:'+teamColor(t.team)+'"><td class="l"><span class="pos">'+esc(t.rank??i+1)+'</span>'+rkMove(S.rankPrev,t)+'</td><td class="l"><span class="tt">'+crest(t.team,'xs')+esc(name(t.team))+'</span></td>'+
         '<td class="pts">'+esc(t.points)+'</td><td class="n">'+esc(t.played)+'</td>'+
         (wdl?'<td class="n">'+esc(pick(t,['won','win','w']))+'</td><td class="n">'+esc(pick(t,['drawn','draw','d']))+'</td><td class="n">'+esc(pick(t,['lost','lose','l']))+'</td>':'')+
         (gdOk?'<td class="n">'+esc(gd??'')+'</td>':'')+'</tr>';
