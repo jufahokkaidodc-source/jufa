@@ -629,7 +629,7 @@ function renderHero(row,ms){
   const t=S.team,p=profileOf(t);
   document.documentElement.style.setProperty('--team',teamColor(t));
   /* クラブのメインビジュアル：共通グラフィック TRIPLE STRIKE。アクセントはチーム紹介の色（大学カラーマスター）。ないときは JUFA の赤 */
-  if(window.JUFABG)JUFABG.apply($('hero'),Object.assign({variant:'triple-strike',layout:'left'},JUFABG.fromProfile(p)));
+  if(window.JUFABG)JUFABG.apply($('hero'),Object.assign({variant:'triple-strike',layout:'left',theme:'club'},JUFABG.fromProfile(p))); // ブランド v2.0：大学の色のグラデーション（白い文字が読めない明るい色のときは黒地）
   // 黒い背景の上の文字：暗いチームカラーは白を混ぜて読みやすくする
   document.documentElement.style.setProperty('--teamText',crestInk(teamColor(t))==='#fff'?'color-mix(in srgb,'+teamColor(t)+' 55%,#fff)':teamColor(t));
   document.title=fullName(t)+' | 北海道学生サッカー連盟';
@@ -704,7 +704,7 @@ function renderMiniTable(){
     '<table><thead><tr><th class="l">順位</th><th class="l">クラブ</th><th>勝点</th><th>試</th><th>得失</th></tr></thead><tbody>'+
     g.table.slice(a,b).map(r=>{
       let gd=pick(r,['goalDiff','gd','diff']);if(gd==null&&pick(r,['goalsFor','gf'])!=null)gd=(+pick(r,['goalsFor','gf']))-(+pick(r,['goalsAgainst','ga'])||0);
-      return '<tr class="'+(isMe(r.team)?'me':'')+'"><td class="l"><span class="pos">'+esc(r.rank)+'</span></td><td class="l"><a class="tt" href="'+esc(teamUrl(S.comp,r.team))+'">'+crest(r.team,'xs')+esc(name(r.team))+'</a></td><td class="pts">'+esc(r.points)+'</td><td class="n">'+esc(r.played)+'</td><td class="n">'+esc(gd!=null&&+gd>0?'+'+gd:gd??'')+'</td></tr>';
+      return '<tr class="stand'+(isMe(r.team)?' me':'')+'" style="--c:'+teamColor(r.team)+'"><td class="l"><span class="pos">'+esc(r.rank)+'</span></td><td class="l"><a class="tt" href="'+esc(teamUrl(S.comp,r.team))+'">'+crest(r.team,'xs')+esc(name(r.team))+'</a></td><td class="pts">'+esc(r.points)+'</td><td class="n">'+esc(r.played)+'</td><td class="n">'+esc(gd!=null&&+gd>0?'+'+gd:gd??'')+'</td></tr>';
     }).join('')+'</tbody></table><a class="tbl-foot" href="'+detail(S.comp)+'&tab=standings">全'+g.table.length+'チームの順位を見る ›</a>';
   return g.table[i];
 }
