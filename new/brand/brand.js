@@ -209,8 +209,10 @@
     var W=g.W,H=g.H,L=g.L,s=L.safe,F=B.FONT;
     if(g.theme==='versus'){
       var a=g.team,b=g.opponent||B.JUFA,fs=Math.min(W,H)*.075,vs=Math.min(W,H)*.16;
-      var name=function(t,x,anchor){return '<text x="'+x+'" y="'+(H*.5+fs*.35)+'" text-anchor="'+anchor+'" font-family="'+esc(F.ja)+'" font-weight="900" font-size="'+fs.toFixed(1)+'" fill="'+B.ink(t.primary)+'">'+esc(t.short||t.name)+'</text>';};
-      return '<g>'+name(a,W*.25,'middle')+name(b,W*.75,'middle')+'<text x="'+(W/2)+'" y="'+(H/2+vs*.34)+'" text-anchor="middle" font-family="'+esc(F.en)+'" font-weight="800" font-style="italic" font-size="'+vs.toFixed(1)+'" fill="#FFFFFF" stroke="rgba(0,0,0,.25)" stroke-width="'+(vs*.02).toFixed(1)+'">'+esc(tx.title&&tx.title!=='RISE FROM NORTH.'?tx.title:'VS')+'</text></g>';
+      // 縦長は上（ホーム）・下（アウェイ）に、横長・正方形は左右に
+      var vert=H>W*1.15;
+      var name=function(t,x,y){return '<text x="'+x+'" y="'+(y+fs*.35)+'" text-anchor="middle" font-family="'+esc(F.ja)+'" font-weight="900" font-size="'+fs.toFixed(1)+'" fill="'+B.ink(t.primary)+'">'+esc(t.short||t.name)+'</text>';};
+      return '<g>'+(vert?name(a,W/2,H*.3)+name(b,W/2,H*.7):name(a,W*.25,H/2)+name(b,W*.75,H/2))+'<text x="'+(W/2)+'" y="'+(H/2+vs*.34)+'" text-anchor="middle" font-family="'+esc(F.en)+'" font-weight="800" font-style="italic" font-size="'+vs.toFixed(1)+'" fill="#FFFFFF" stroke="rgba(0,0,0,.25)" stroke-width="'+(vs*.02).toFixed(1)+'">'+esc(tx.title&&tx.title!=='RISE FROM NORTH.'?tx.title:'VS')+'</text></g>';
     }
     var ink=g.C.ink,red=g.theme==='club'?ink:B.colors.red;
     var tsz=Math.min(s.w/((tx.title||'').length*.42+.3),s.h*.4),ksz=Math.max(tsz*.24,13),ssz=tsz*.3;
