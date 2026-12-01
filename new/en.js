@@ -5,12 +5,20 @@
  *  使い方：results.html で site.js のあとに読み込む。データは jufaEN.data(d)、言葉は自動（画面が変わるたびに直す） */
 (function () {
   'use strict';
+  // 2026-12：英語のページは /new/en/〈同じ名前〉.html（tools/build-en.mjs が日本語のページから作る。window.JUFA_LANG='en'）
+  //  ・日本語のページでは英語にしない（言葉は URL で決める。ブラウザの言葉で勝手に移らない）
+  //  ・前の ?lang=en・?lang=ja のリンクは、その言葉のページへ移す（同じ試合・タブ・選手のまま）
   const KEY = 'jufa_lang';
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'en' || q === 'ja') { try { localStorage.setItem(KEY, q); } catch (_) {} }
-  let lang = q || 'ja';
-  if (!q) { try { lang = localStorage.getItem(KEY) || 'ja'; } catch (_) {} }
-  const EN = lang === 'en';
+  const EN = window.JUFA_LANG === 'en';
+  const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record'];
+  const pageOf = () => (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  const enPath = () => location.pathname.replace(/\/en\/([^/]*)$/, '/$1').replace(/\/([^/]*)$/, '/en/$1').replace(/\/en\/$/, '/en/index.html');
+  const jaPath = () => location.pathname.replace(/\/en\/([^/]*)$/, '/$1');
+  const other = (sp) => { const u = new URL(location.href); u.pathname = EN ? jaPath() : enPath(); if (sp) sp(u.searchParams); u.searchParams.delete('lang'); return u.toString(); };
+  {
+    const q = new URLSearchParams(location.search).get('lang');
+    if ((q === 'en' && !EN && PAGES.includes(pageOf())) || (q === 'ja' && EN)) { try { localStorage.setItem(KEY, q); } catch (_) {} location.replace(other()); }
+  }
   const JP = /[぀-ヿ一-鿿]/;
   const nm = (s) => String(s == null ? '' : s).replace(/[\s　]/g, '');
   const vkey = (s) => String(s == null ? '' : s).normalize('NFKC').replace(/[\s　]/g, '').replace(/\(/g, '（').replace(/\)/g, '）');
@@ -71,6 +79,8 @@
   function data(d) { if (EN && d && typeof d === 'object') { try { walk(d, null); } catch (e) { console.warn('en', e); } } return d; }
 
   // ---------- 画面の言葉 ----------
+  //  ページに書いてある言葉の辞書（new/i18n/en.json → i18n/en.js。tools/build-en.mjs が作る）も合わせて使う
+  const WORDS0 = (window.JUFA_I18N_EN && window.JUFA_I18N_EN.words) || {};
   const WORDS = {
     'ライブ配信': 'Live stream', '試合の映像': 'Match video', '▶ hudl で見る': '▶ Watch on hudl', '▶ 映像を見る': '▶ Watch video', '▶ 配信': '▶ Live', '▶ 映像': '▶ Video', 'キックオフ': 'Kick-off',
     '映像は YouTube で配信しています。': 'Streamed on YouTube. ', '映像は hudl で配信しています。': 'Streamed on hudl. ',
@@ -139,6 +149,7 @@
     'C1 反スポーツ的行為　C2 ラフプレー　C3 異議　C4 繰り返しの違反　C5 遅延行為　C6 距離不足　C7 無許可入　C8 無許可去': 'C1 Unsporting behaviour　C2 Reckless play　C3 Dissent　C4 Persistent offences　C5 Delaying the restart　C6 Failure to respect the distance　C7 Entering without permission　C8 Leaving without permission',
     'S1 著しく不正なプレー　S2 乱暴な行為　S3 つば吐き　S4 得点機会阻止（ハンド）　S5 得点機会阻止（その他）　S6 暴言　S7・CS 警告2回': 'S1 Serious foul play　S2 Violent conduct　S3 Spitting　S4 Denying a goal by handball　S5 Denying an obvious goal-scoring opportunity　S6 Offensive language　S7/CS Second caution',
   });
+  for (const k of Object.keys(WORDS0)) if (WORDS[k] == null) WORDS[k] = WORDS0[k];
   const RULES = [
     // 得点経過（右29↑中65HS → R29↑C65HS）
     [/^[右左中0-9↑→～×SHPKOG\s]+$/, (x) => x.replace(/右/g, 'R').replace(/左/g, 'L').replace(/中/g, 'C')],
@@ -151,6 +162,9 @@
     [/^試合（終わった (\d+) 試合のうち）から集計しています。入力された試合が増えると、自動で増えます。$/, 'matches (of $1 played). Updated automatically as more reports are entered.'],
     [/時間が記録されていない得点（(\d+)点）は数えていません。/g, 'Goals without a recorded time ($1) are not counted.'],
     [/^出場 (\d+)分以上$/, 'Played $1+ min'], [/(\d+)-(\d+)分/g, "$1-$2'"],
+    [/^(\d+)枚目$/, 'Slide $1'], [/^(\d+)枚$/, '$1 photos'], [/^(\d+)会場$/, '$1 venues'], [/^(\d+)社$/, '$1 companies'], [/^(\d{4})年度$/, '$1 season'], [/^(\d{4})年度 リーグ (\d)部$/, '$1 Division $2'],
+    [/^勝 (\d+) \/ 分 (\d+) \/ 敗 (\d+)$/, 'W $1 / D $2 / L $3'], [/^(\d{4})年度 (Division \d|Playoff)$/, '$1 $2'],
+    [/^(\d+)月(\d+)日時点$/, (a, m, d) => `As of ${+d} ${MON[m - 1]}`], [/^(\d+)位$/, 'No. $1'],
     [/^更新：/, 'Updated: '], [/^当番校：?\s*/, 'Host: '], [/^(.+)の試合$/, '$1 matches'],
     [/第\s*(\d+)\s*節/g, 'Matchday $1'], [/(\d+)\s*回戦/g, 'Round $1'], [/準々決勝/g, 'Quarter-final'], [/準決勝/g, 'Semi-final'], [/3位決定戦/g, '3rd place'], [/決勝/g, 'Final'],
     // 大会名（data/en.json に英語名がないとき。文の途中・タブの短い名前も）
@@ -165,6 +179,7 @@
     [/^大会(\d+)位$/, 'No. $1 in competition'], [/予選([A-ZＡ-Ｚ])ブロック/g, 'Group $1'], [/最終更新\s*/g, 'Updated '], [/^更新\s+/, 'Updated '], [/^(\d{4})年$/, '$1'],
     [/（(.)）/g, (a, w) => (WD[w] ? ` (${WD[w]})` : a)], [/(\d+)\s*名/g, '$1 players'], [/試合平均得点/g, ' match avg. goals'],
     [/前半\s*(\d+-\d+)/g, '1st half $1'], [/後半\s*(\d+-\d+)/g, '2nd half $1'], [/延長\s*(\d+-\d+)/g, 'ET $1'],
+    [/(\d{4})年度[\s　]*/g, '$1 '], [/[\s　]*優勝$/, ' Champions'],
     [/・No\./g, ' · No.'], [/（(\d+)試合）/g, ' ($1 matches)'], [/(\d+)\s*試合/g, '$1 matches'], [/(\d+)\s*人/g, '$1'], [/(\d+)\s*分$/g, "$1'"],
   ];
   // 表の見出しだけの言いかた（順位表：試合 → P、得点 → GF）
@@ -206,20 +221,42 @@
   function start() {
     // 切りかえのボタン（ページの上・大会名の上）
     const ph = document.querySelector('.pagehead') || document.querySelector('.bar') || document.querySelector('.header .head') || document.querySelector('main') || document.body;
+    if (!PAGES.includes(pageOf())) return;
     const b = document.createElement('a');
-    b.href = '#'; b.className = 'langbtn nolang'; b.setAttribute('role', 'button');
+    b.href = other(); b.className = 'langbtn nolang'; b.hreflang = EN ? 'ja' : 'en'; b.lang = EN ? 'ja' : 'en';
     b.textContent = EN ? '日本語' : 'English';
     b.setAttribute('aria-label', EN ? '日本語で見る' : 'View in English');
-    b.onclick = async (e) => { e.preventDefault(); try { localStorage.setItem(KEY, EN ? 'ja' : 'en'); } catch (_) {} const u = new URL(location.href); u.searchParams.set('lang', EN ? 'ja' : 'en');
-      if (EN && u.searchParams.get('name')) { await ready; u.searchParams.set('name', nameJa(u.searchParams.get('name'))); } // 選手のページ：日本語の名前にもどす
-      location.href = u.toString(); };
+    // 押したときの URL（見ている試合・タブ・選手のまま。選手のページは名前を日本語にもどす）
+    b.onclick = async (e) => { e.preventDefault(); try { localStorage.setItem(KEY, EN ? 'ja' : 'en'); } catch (_) {}
+      let nmJa = null; if (EN && new URL(location.href).searchParams.get('name')) { await ready; nmJa = nameJa(new URL(location.href).searchParams.get('name')); }
+      location.href = other((sp) => { if (nmJa) sp.set('name', nmJa); }); };
     if (ph.matches && ph.matches('.head')) { b.textContent = EN ? '日本語' : 'EN'; b.style.cssText = 'margin-left:auto;float:none;margin-top:0;margin-bottom:0;white-space:nowrap;flex:none'; ph.insertBefore(b, ph.querySelector('.menubtn') || null); } // ヘッダーの右（メニューの左）
     else ph.insertBefore(b, ph.firstChild);
     if (!EN) return;
     document.documentElement.lang = 'en';
     translate(document.body);
+    enLinks(document);
     new MutationObserver(() => { if (busy) return; busy = true; requestAnimationFrame(() => { translate(document.body); if (document.title && JP.test(document.title)) document.title = (tr(document.title) || document.title); busy = false; }); })
       .observe(document.body, { childList: true, subtree: true, characterData: true });
+    // あとから足したリンクと、あとから href を変えたリンク（大会の切りかえなど）も英語のページへ
+    // ページのタイトル（あとから変わるページ：パートナー・チームなど）
+    const ttl = document.querySelector('title');
+    { const v0 = JP.test(document.title) && tr(document.title); if (v0) document.title = v0; } // もう決まっているタイトルも
+    if (ttl) new MutationObserver(() => { const v = JP.test(document.title) && tr(document.title); if (v && v !== document.title) document.title = v; }).observe(ttl, { childList: true, characterData: true, subtree: true });
+    new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'attributes') { if (m.target.matches && m.target.matches('a[href]')) enLinks(m.target); continue; } for (const n of m.addedNodes) if (n.nodeType === 1) enLinks(n); } })
+      .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+  }
+  // 英語のページの中のリンク：英語のページがあるものは英語のページへ（ページは <base href="../"> で /new/ を基準にしている）
+  function enHref(h) {
+    if (!h || /^([a-z]+:|\/\/|\/|javascript:)/i.test(h) || h.startsWith('en/')) return null;
+    if (h[0] === '#' || h[0] === '?') return 'en/' + pageOf() + '.html' + h;
+    const m = h.replace(/^\.\//, '').match(/^([\w-]+)\.html(.*)$/);
+    return m && PAGES.includes(m[1]) ? 'en/' + m[1] + '.html' + m[2] : (h === './' || h === '' ? 'en/index.html' : null);
+  }
+  function enLinks(root) {
+    const list = root.matches && root.matches('a[href]') ? [root] : [];
+    if (root.querySelectorAll) list.push(...root.querySelectorAll('a[href]'));
+    for (const a of list) { if (a.classList.contains('langbtn') || a.dataset.ja) continue; const h = a.getAttribute('href'), v = enHref(h); if (v && v !== h) a.setAttribute('href', v); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   // 大会の短い英語名（タブ・表の中）：2026 Hokkaido University Football League Division 1 → Division 1
