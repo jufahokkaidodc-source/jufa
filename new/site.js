@@ -1,7 +1,8 @@
 /* ホームページの構成（テンプレート5つ・載せるもの）
  *  ダッシュボードの「発信」→「ホームページの構成」で決める → 全体システムが ../results/data/site.json に書き出す
  *  { layout: 1〜5, hide: ['photos', 'p:history', 't:analysis', …] }
- *    ブロック（トップページ）… clubbar・photos（注目の試合）・ticker・gallery（写真）・news・results・schedule・standings・scorers・clubs・partner
+ *    ブロック（トップページ）… clubbar・photos（注目の試合）・ticker・gallery（写真）・news・results・schedule・standings・scorers・spstories（PARTNER STORIES）・clubs・spcareer（キャリア）・partner
+ *    スポンサーのブロックは、データがないときは出さない（sponsor.js）
  *    ページ（p:）… news・history・about        大会記録のタブ（t:）… grid・tournament・scorers・assists・cards・awards・analysis
  *  ・<head> で読む。前に開いたときの構成（localStorage）をすぐ当てるので、ちらつかない。site.json を読んだら当て直す
  *  ・?layout=1〜5（＆hide=…）で、保存する前の見え方を試せる（ダッシュボードの「プレビュー」）
@@ -9,11 +10,11 @@
  */
 (function () {
   var LAYOUTS = {
-    1: { name: 'スタンダード', order: ['photos', 'ticker', 'news', 'results', 'scorers', 'gallery', 'clubs', 'partner'] },
-    2: { name: '試合中心', order: ['ticker', 'results', 'scorers', 'news', 'photos', 'gallery', 'clubs', 'partner'] },
-    3: { name: 'ニュース中心', order: ['photos', 'news', 'ticker', 'results', 'scorers', 'gallery', 'clubs', 'partner'] },
-    4: { name: 'ビジュアル', order: ['photos', 'gallery', 'clubs', 'ticker', 'news', 'results', 'scorers', 'partner'] },
-    5: { name: 'シンプル', order: ['ticker', 'results', 'news', 'scorers', 'photos', 'gallery', 'clubs', 'partner'] }
+    1: { name: 'スタンダード', order: ['photos', 'sptop', 'ticker', 'news', 'results', 'scorers', 'spstories', 'gallery', 'clubs', 'spcareer', 'partner'] },
+    2: { name: '試合中心', order: ['ticker', 'results', 'scorers', 'spstories', 'news', 'photos', 'sptop', 'gallery', 'clubs', 'spcareer', 'partner'] },
+    3: { name: 'ニュース中心', order: ['photos', 'sptop', 'news', 'ticker', 'results', 'scorers', 'spstories', 'gallery', 'clubs', 'spcareer', 'partner'] },
+    4: { name: 'ビジュアル', order: ['photos', 'sptop', 'gallery', 'clubs', 'spcareer', 'ticker', 'news', 'results', 'scorers', 'spstories', 'partner'] },
+    5: { name: 'シンプル', order: ['ticker', 'results', 'news', 'scorers', 'spstories', 'photos', 'sptop', 'gallery', 'clubs', 'spcareer', 'partner'] }
   };
   var PAGES = { news: 'news.html', history: 'history.html', about: 'about.html' };
   var KEY = 'jufa-site-v1', html = document.documentElement;

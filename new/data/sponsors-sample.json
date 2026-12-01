@@ -1,0 +1,1076 @@
+{
+ "_note": "見本のデータ（架空の企業）。本番では使わない。?sample=1 のときだけ読みます",
+ "sample": true,
+ "updatedAt": "2027-03-12T10:00:00+09:00",
+ "tiers": [
+  {
+   "id": "top",
+   "label": "OFFICIAL TOP PARTNERS",
+   "ja": "オフィシャルトップパートナー",
+   "max": 240,
+   "cols": 3
+  },
+  {
+   "id": "gold",
+   "label": "GOLD PARTNERS",
+   "ja": "ゴールドパートナー",
+   "max": 180,
+   "cols": 4
+  },
+  {
+   "id": "silver",
+   "label": "SILVER PARTNERS",
+   "ja": "シルバーパートナー",
+   "max": 140,
+   "cols": 5
+  },
+  {
+   "id": "support",
+   "label": "SUPPORT PARTNERS",
+   "ja": "サポートパートナー",
+   "max": 110,
+   "cols": 6
+  },
+  {
+   "id": "supplier",
+   "label": "OFFICIAL SUPPLIERS",
+   "ja": "オフィシャルサプライヤー",
+   "max": 140,
+   "cols": 5
+  }
+ ],
+ "sponsors": [
+  {
+   "id": "s01",
+   "slug": "s01",
+   "name": "ほくせい建設（架空）",
+   "nameEn": "Hokusei Kensetsu",
+   "tier": "top",
+   "logo": {
+    "src": "./img/sponsors/sample/s01.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "北海道の未来を、学生と一緒につくる。",
+   "industry": "建設・インフラ",
+   "areas": [
+    "札幌・石狩",
+    "道央"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [
+    "体育会系人材歓迎",
+    "サッカー部出身社員在籍"
+   ],
+   "about": "ほくせい建設（架空）は、北海道で事業を行う架空の企業です（見本の文章）。",
+   "business": "建設・インフラの分野で、道内のお客さまに向けたサービスを行っています（見本）。",
+   "philosophy": "挑戦する人を、地域で支える。（見本）",
+   "location": "札幌市（見本）",
+   "why": "学生がピッチで見せるひたむきさは、私たちの仕事にも通じます。北海道の大学サッカーを、地域の企業として応援します。（見本の文章）",
+   "message": {
+    "text": "学生のみなさんの挑戦を、これからも応援しています。（見本）",
+    "title": "代表取締役（見本）",
+    "name": "見本 太郎"
+   },
+   "support": [
+    "トップパートナー"
+   ]
+  },
+  {
+   "id": "s02",
+   "slug": "s02",
+   "name": "ノースリンク・テクノロジー（架空）",
+   "nameEn": "Northlink Tech",
+   "tier": "top",
+   "logo": {
+    "src": "./img/sponsors/sample/s02.svg",
+    "w": 320,
+    "h": 320
+   },
+   "catch": "北海道の未来を、学生と一緒につくる。",
+   "industry": "IT・通信",
+   "areas": [
+    "札幌・石狩",
+    "全国"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [],
+   "about": "ノースリンク・テクノロジー（架空）は、北海道で事業を行う架空の企業です（見本の文章）。",
+   "business": "IT・通信の分野で、道内のお客さまに向けたサービスを行っています（見本）。",
+   "philosophy": "挑戦する人を、地域で支える。（見本）",
+   "location": "札幌市（見本）",
+   "why": "学生がピッチで見せるひたむきさは、私たちの仕事にも通じます。北海道の大学サッカーを、地域の企業として応援します。（見本の文章）",
+   "message": {
+    "text": "学生のみなさんの挑戦を、これからも応援しています。（見本）",
+    "title": "代表取締役（見本）",
+    "name": "見本 太郎"
+   },
+   "support": [
+    "トップパートナー",
+    "キャリアパートナー"
+   ]
+  },
+  {
+   "id": "s03",
+   "slug": "s03",
+   "name": "とかち大地ミルク（架空）",
+   "nameEn": "Tokachi Daichi Milk",
+   "tier": "top",
+   "logo": {
+    "src": "./img/sponsors/sample/s03.svg",
+    "w": 300,
+    "h": 360
+   },
+   "catch": "北海道の未来を、学生と一緒につくる。",
+   "industry": "食品・農業",
+   "areas": [
+    "十勝"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [
+    "体育会系人材歓迎"
+   ],
+   "about": "とかち大地ミルク（架空）は、北海道で事業を行う架空の企業です（見本の文章）。",
+   "business": "食品・農業の分野で、道内のお客さまに向けたサービスを行っています（見本）。",
+   "philosophy": "挑戦する人を、地域で支える。（見本）",
+   "location": "札幌市（見本）",
+   "why": "学生がピッチで見せるひたむきさは、私たちの仕事にも通じます。北海道の大学サッカーを、地域の企業として応援します。（見本の文章）",
+   "message": {
+    "text": "学生のみなさんの挑戦を、これからも応援しています。（見本）",
+    "title": "代表取締役（見本）",
+    "name": "見本 太郎"
+   },
+   "support": [
+    "トップパートナー"
+   ]
+  },
+  {
+   "id": "s04",
+   "slug": "s04",
+   "name": "しろくま損保（架空）",
+   "nameEn": "Shirokuma Insurance",
+   "tier": "gold",
+   "logo": {
+    "src": "./img/sponsors/sample/s04.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "北海道の未来を、学生と一緒につくる。",
+   "industry": "金融・保険",
+   "areas": [
+    "札幌・石狩",
+    "北海道外"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [
+    "サッカー部出身社員在籍"
+   ],
+   "about": "しろくま損保（架空）は、北海道で事業を行う架空の企業です（見本の文章）。",
+   "business": "金融・保険の分野で、道内のお客さまに向けたサービスを行っています（見本）。",
+   "philosophy": "挑戦する人を、地域で支える。（見本）",
+   "location": "札幌市（見本）",
+   "why": "学生がピッチで見せるひたむきさは、私たちの仕事にも通じます。北海道の大学サッカーを、地域の企業として応援します。（見本の文章）",
+   "message": {
+    "text": "学生のみなさんの挑戦を、これからも応援しています。（見本）",
+    "title": "代表取締役（見本）",
+    "name": "見本 太郎"
+   },
+   "support": [
+    "ゴールドパートナー",
+    "順位表パートナー"
+   ]
+  },
+  {
+   "id": "s05",
+   "slug": "s05",
+   "name": "オホーツク・トラベル（架空）",
+   "nameEn": "Okhotsk Travel",
+   "tier": "gold",
+   "logo": {
+    "src": "./img/sponsors/sample/s05.svg",
+    "w": 320,
+    "h": 320
+   },
+   "catch": "北海道の未来を、学生と一緒につくる。",
+   "industry": "観光・宿泊",
+   "areas": [
+    "道東"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [
+    "体育会系人材歓迎"
+   ],
+   "about": "オホーツク・トラベル（架空）は、北海道で事業を行う架空の企業です（見本の文章）。",
+   "business": "観光・宿泊の分野で、道内のお客さまに向けたサービスを行っています（見本）。",
+   "philosophy": "挑戦する人を、地域で支える。（見本）",
+   "location": "札幌市（見本）",
+   "why": "学生がピッチで見せるひたむきさは、私たちの仕事にも通じます。北海道の大学サッカーを、地域の企業として応援します。（見本の文章）",
+   "message": {
+    "text": "学生のみなさんの挑戦を、これからも応援しています。（見本）",
+    "title": "代表取締役（見本）",
+    "name": "見本 太郎"
+   },
+   "support": [
+    "ゴールドパートナー"
+   ]
+  },
+  {
+   "id": "s06",
+   "slug": "s06",
+   "name": "みなみ商事（架空）",
+   "nameEn": "Minami Shoji",
+   "tier": "gold",
+   "logo": {
+    "src": "./img/sponsors/sample/s06.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "北海道の未来を、学生と一緒につくる。",
+   "industry": "商社",
+   "areas": [
+    "道南"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [],
+   "about": "みなみ商事（架空）は、北海道で事業を行う架空の企業です（見本の文章）。",
+   "business": "商社の分野で、道内のお客さまに向けたサービスを行っています（見本）。",
+   "philosophy": "挑戦する人を、地域で支える。（見本）",
+   "location": "札幌市（見本）",
+   "why": "学生がピッチで見せるひたむきさは、私たちの仕事にも通じます。北海道の大学サッカーを、地域の企業として応援します。（見本の文章）",
+   "message": {
+    "text": "学生のみなさんの挑戦を、これからも応援しています。（見本）",
+    "title": "代表取締役（見本）",
+    "name": "見本 太郎"
+   },
+   "support": [
+    "ゴールドパートナー"
+   ]
+  },
+  {
+   "id": "s07",
+   "slug": "s07",
+   "name": "北のスポーツ用品（架空）",
+   "nameEn": "Kita Sports",
+   "tier": "gold",
+   "logo": {
+    "src": "./img/sponsors/sample/s07.svg",
+    "w": 300,
+    "h": 360
+   },
+   "catch": "北海道の未来を、学生と一緒につくる。",
+   "industry": "スポーツ",
+   "areas": [
+    "札幌・石狩"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [
+    "体育会系人材歓迎",
+    "サッカー部出身社員在籍"
+   ],
+   "about": "北のスポーツ用品（架空）は、北海道で事業を行う架空の企業です（見本の文章）。",
+   "business": "スポーツの分野で、道内のお客さまに向けたサービスを行っています（見本）。",
+   "philosophy": "挑戦する人を、地域で支える。（見本）",
+   "location": "札幌市（見本）",
+   "why": "学生がピッチで見せるひたむきさは、私たちの仕事にも通じます。北海道の大学サッカーを、地域の企業として応援します。（見本の文章）",
+   "message": {
+    "text": "学生のみなさんの挑戦を、これからも応援しています。（見本）",
+    "title": "代表取締役（見本）",
+    "name": "見本 太郎"
+   },
+   "support": [
+    "ゴールドパートナー"
+   ]
+  },
+  {
+   "id": "s08",
+   "slug": "s08",
+   "name": "さっぽろメディカル（架空）",
+   "nameEn": "Sapporo Medical",
+   "tier": "silver",
+   "logo": {
+    "src": "./img/sponsors/sample/s08.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "",
+   "industry": "医療・福祉",
+   "areas": [
+    "札幌・石狩"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": []
+  },
+  {
+   "id": "s09",
+   "slug": "s09",
+   "name": "あさひ電機（架空）",
+   "nameEn": "Asahi Denki",
+   "tier": "silver",
+   "logo": {
+    "src": "./img/sponsors/sample/s09.svg",
+    "w": 320,
+    "h": 320
+   },
+   "catch": "",
+   "industry": "メーカー",
+   "areas": [
+    "道北"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [
+    "体育会系人材歓迎"
+   ]
+  },
+  {
+   "id": "s10",
+   "slug": "s10",
+   "name": "くしろ水産（架空）",
+   "nameEn": "Kushiro Suisan",
+   "tier": "silver",
+   "logo": {
+    "src": "./img/sponsors/sample/s10.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "",
+   "industry": "食品・農業",
+   "areas": [
+    "道東"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [
+    "サッカー部出身社員在籍"
+   ]
+  },
+  {
+   "id": "s11",
+   "slug": "s11",
+   "name": "はこだてベーカリー（架空）",
+   "nameEn": "Hakodate Bakery",
+   "tier": "silver",
+   "logo": {
+    "src": "./img/sponsors/sample/s11.svg",
+    "w": 300,
+    "h": 360
+   },
+   "catch": "",
+   "industry": "小売・サービス",
+   "areas": [
+    "道南"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": [
+    "体育会系人材歓迎"
+   ]
+  },
+  {
+   "id": "s12",
+   "slug": "s12",
+   "name": "ゆきみ銀行（架空）",
+   "nameEn": "Yukimi Bank",
+   "tier": "silver",
+   "logo": {
+    "src": "./img/sponsors/sample/s12.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "",
+   "industry": "金融・保険",
+   "areas": [
+    "全国"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": "https://example.com/recruit"
+   },
+   "tags": []
+  },
+  {
+   "id": "s13",
+   "slug": "s13",
+   "name": "おたる硝子（架空）",
+   "nameEn": "Otaru Glass",
+   "tier": "support",
+   "logo": {
+    "src": "./img/sponsors/sample/s13.svg",
+    "w": 320,
+    "h": 320
+   },
+   "catch": "",
+   "industry": "メーカー",
+   "areas": [
+    "道央"
+   ],
+   "detail": false,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": ""
+   },
+   "tags": [
+    "体育会系人材歓迎",
+    "サッカー部出身社員在籍"
+   ]
+  },
+  {
+   "id": "s14",
+   "slug": "s14",
+   "name": "いしかり運輸（架空）",
+   "nameEn": "Ishikari Logi",
+   "tier": "support",
+   "logo": {
+    "src": "./img/sponsors/sample/s14.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "",
+   "industry": "その他",
+   "areas": [
+    "札幌・石狩"
+   ],
+   "detail": false,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": ""
+   },
+   "tags": []
+  },
+  {
+   "id": "s15",
+   "slug": "s15",
+   "name": "ふらの農園（架空）",
+   "nameEn": "Furano Farm",
+   "tier": "support",
+   "logo": {
+    "src": "./img/sponsors/sample/s15.svg",
+    "w": 300,
+    "h": 360
+   },
+   "catch": "",
+   "industry": "食品・農業",
+   "areas": [
+    "道央"
+   ],
+   "detail": false,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": ""
+   },
+   "tags": [
+    "体育会系人材歓迎"
+   ]
+  },
+  {
+   "id": "s16",
+   "slug": "s16",
+   "name": "きたみ印刷（架空）",
+   "nameEn": "Kitami Print",
+   "tier": "support",
+   "logo": {
+    "src": "./img/sponsors/sample/s16.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "",
+   "industry": "その他",
+   "areas": [
+    "道東"
+   ],
+   "detail": false,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": ""
+   },
+   "tags": [
+    "サッカー部出身社員在籍"
+   ]
+  },
+  {
+   "id": "s17",
+   "slug": "s17",
+   "name": "えべつ不動産（架空）",
+   "nameEn": "Ebetsu Estate",
+   "tier": "support",
+   "logo": {
+    "src": "./img/sponsors/sample/s17.svg",
+    "w": 320,
+    "h": 320
+   },
+   "catch": "",
+   "industry": "その他",
+   "areas": [
+    "札幌・石狩"
+   ],
+   "detail": false,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": ""
+   },
+   "tags": [
+    "体育会系人材歓迎"
+   ]
+  },
+  {
+   "id": "s18",
+   "slug": "s18",
+   "name": "ちとせ空港サービス（架空）",
+   "nameEn": "Chitose Air Service",
+   "tier": "support",
+   "logo": {
+    "src": "./img/sponsors/sample/s18.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "",
+   "industry": "観光・宿泊",
+   "areas": [
+    "道央"
+   ],
+   "detail": false,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": ""
+   },
+   "tags": []
+  },
+  {
+   "id": "s19",
+   "slug": "s19",
+   "name": "ボールの森（架空）",
+   "nameEn": "Ball No Mori",
+   "tier": "supplier",
+   "logo": {
+    "src": "./img/sponsors/sample/s19.svg",
+    "w": 320,
+    "h": 320
+   },
+   "catch": "",
+   "industry": "スポーツ",
+   "areas": [
+    "札幌・石狩"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": ""
+   },
+   "tags": [
+    "体育会系人材歓迎",
+    "サッカー部出身社員在籍"
+   ]
+  },
+  {
+   "id": "s20",
+   "slug": "s20",
+   "name": "雪どけ飲料（架空）",
+   "nameEn": "Yukidoke Drink",
+   "tier": "supplier",
+   "logo": {
+    "src": "./img/sponsors/sample/s20.svg",
+    "w": 600,
+    "h": 160
+   },
+   "catch": "",
+   "industry": "食品・農業",
+   "areas": [
+    "全国"
+   ],
+   "detail": true,
+   "sample": true,
+   "links": {
+    "site": "https://example.com/",
+    "recruit": ""
+   },
+   "tags": []
+  }
+ ],
+ "placements": {
+  "home_top_partners": [
+   {
+    "sponsor": "s01",
+    "order": 0
+   },
+   {
+    "sponsor": "s02",
+    "order": 1
+   },
+   {
+    "sponsor": "s03",
+    "order": 2
+   }
+  ],
+  "footer_top": [
+   {
+    "sponsor": "s01",
+    "order": 0
+   },
+   {
+    "sponsor": "s02",
+    "order": 1
+   },
+   {
+    "sponsor": "s03",
+    "order": 2
+   }
+  ],
+  "footer_gold": [
+   {
+    "sponsor": "s04",
+    "order": 3
+   },
+   {
+    "sponsor": "s05",
+    "order": 4
+   },
+   {
+    "sponsor": "s06",
+    "order": 5
+   },
+   {
+    "sponsor": "s07",
+    "order": 6
+   }
+  ],
+  "footer_silver": [
+   {
+    "sponsor": "s08",
+    "order": 7
+   },
+   {
+    "sponsor": "s09",
+    "order": 8
+   },
+   {
+    "sponsor": "s10",
+    "order": 9
+   },
+   {
+    "sponsor": "s11",
+    "order": 10
+   },
+   {
+    "sponsor": "s12",
+    "order": 11
+   }
+  ],
+  "footer_support": [
+   {
+    "sponsor": "s13",
+    "order": 12
+   },
+   {
+    "sponsor": "s14",
+    "order": 13
+   },
+   {
+    "sponsor": "s15",
+    "order": 14
+   },
+   {
+    "sponsor": "s16",
+    "order": 15
+   },
+   {
+    "sponsor": "s17",
+    "order": 16
+   },
+   {
+    "sponsor": "s18",
+    "order": 17
+   }
+  ],
+  "footer_supplier": [
+   {
+    "sponsor": "s19",
+    "order": 18
+   },
+   {
+    "sponsor": "s20",
+    "order": 19
+   }
+  ],
+  "home_standings": [
+   {
+    "sponsor": "s04",
+    "label": "STANDINGS PARTNER"
+   }
+  ],
+  "standings_detail": [
+   {
+    "sponsor": "s04",
+    "label": "STANDINGS PARTNER"
+   }
+  ],
+  "home_matches": [
+   {
+    "sponsor": "s02",
+    "label": "MATCH PARTNER"
+   }
+  ],
+  "home_ranking": [
+   {
+    "sponsor": "s05",
+    "label": "RANKING PARTNER"
+   }
+  ],
+  "home_gallery": [
+   {
+    "sponsor": "s07",
+    "label": "PHOTO PARTNER"
+   }
+  ],
+  "home_career": [
+   {
+    "sponsor": "s02",
+    "label": "CAREER PARTNER"
+   }
+  ],
+  "match_day_partner": [
+   {
+    "sponsor": "s06",
+    "label": "MATCH DAY PARTNER",
+    "scope": {
+     "season": "2027"
+    },
+    "message": "今日も全力のプレーを応援しています！（見本）"
+   }
+  ]
+ },
+ "stories": [
+  {
+   "slug": "st1",
+   "sponsor": "s01",
+   "category": "PARTNER NEWS",
+   "title": "ほくせい建設（架空）と、オフィシャルトップパートナー契約を結びました（見本）",
+   "date": "2026-11-20",
+   "body": [
+    "見本の記事です。実在しない企業・内容です。"
+   ]
+  },
+  {
+   "slug": "st2",
+   "sponsor": "s02",
+   "category": "CAREER INTERVIEW",
+   "title": "「チームで勝つ」はエンジニアの仕事も同じ。サッカー部出身社員に聞く（見本）",
+   "date": "2026-11-12",
+   "body": [
+    "見本の記事です。"
+   ]
+  },
+  {
+   "slug": "st3",
+   "sponsor": "s03",
+   "category": "PARTNER ACTIVITY",
+   "title": "試合会場で、選手に地元の牛乳を届けました（見本）",
+   "date": "2026-11-05",
+   "body": [
+    "見本の記事です。"
+   ]
+  },
+  {
+   "slug": "st4",
+   "sponsor": "s04",
+   "category": "PARTNER INTERVIEW",
+   "title": "なぜ、学生スポーツを応援するのか（見本）",
+   "date": "2026-10-28",
+   "body": [
+    "見本の記事です。"
+   ]
+  }
+ ],
+ "recruit": [
+  {
+   "sponsor": "s01",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "施工管理",
+    "設計"
+   ],
+   "place": "札幌・石狩",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s01",
+   "type": "インターンシップ",
+   "title": "夏の1dayインターン（見本）",
+   "jobs": [
+    "施工管理"
+   ],
+   "place": "札幌・石狩",
+   "url": "https://example.com/intern"
+  },
+  {
+   "sponsor": "s02",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "エンジニア",
+    "営業"
+   ],
+   "place": "札幌・石狩",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s02",
+   "type": "インターンシップ",
+   "title": "夏の1dayインターン（見本）",
+   "jobs": [
+    "エンジニア"
+   ],
+   "place": "札幌・石狩",
+   "url": "https://example.com/intern"
+  },
+  {
+   "sponsor": "s03",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "生産管理",
+    "営業"
+   ],
+   "place": "十勝",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s03",
+   "type": "インターンシップ",
+   "title": "夏の1dayインターン（見本）",
+   "jobs": [
+    "生産管理"
+   ],
+   "place": "十勝",
+   "url": "https://example.com/intern"
+  },
+  {
+   "sponsor": "s04",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "総合職"
+   ],
+   "place": "札幌・石狩",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s04",
+   "type": "インターンシップ",
+   "title": "夏の1dayインターン（見本）",
+   "jobs": [
+    "総合職"
+   ],
+   "place": "札幌・石狩",
+   "url": "https://example.com/intern"
+  },
+  {
+   "sponsor": "s05",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "企画",
+    "接客"
+   ],
+   "place": "道東",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s05",
+   "type": "インターンシップ",
+   "title": "夏の1dayインターン（見本）",
+   "jobs": [
+    "企画"
+   ],
+   "place": "道東",
+   "url": "https://example.com/intern"
+  },
+  {
+   "sponsor": "s06",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "営業"
+   ],
+   "place": "道南",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s06",
+   "type": "インターンシップ",
+   "title": "夏の1dayインターン（見本）",
+   "jobs": [
+    "営業"
+   ],
+   "place": "道南",
+   "url": "https://example.com/intern"
+  },
+  {
+   "sponsor": "s07",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "販売",
+    "企画"
+   ],
+   "place": "札幌・石狩",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s07",
+   "type": "インターンシップ",
+   "title": "夏の1dayインターン（見本）",
+   "jobs": [
+    "販売"
+   ],
+   "place": "札幌・石狩",
+   "url": "https://example.com/intern"
+  },
+  {
+   "sponsor": "s08",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "事務"
+   ],
+   "place": "札幌・石狩",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s09",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "技術職"
+   ],
+   "place": "道北",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s10",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "生産管理",
+    "営業"
+   ],
+   "place": "道東",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s11",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "店舗運営"
+   ],
+   "place": "道南",
+   "url": "https://example.com/recruit"
+  },
+  {
+   "sponsor": "s12",
+   "type": "新卒採用",
+   "title": "2028年卒 新卒採用（見本）",
+   "jobs": [
+    "総合職"
+   ],
+   "place": "全国",
+   "url": "https://example.com/recruit"
+  }
+ ],
+ "events": [
+  {
+   "title": "体育会学生のための企業説明会（見本）",
+   "date": "2027-06-12",
+   "place": "札幌市内（見本）",
+   "sponsors": [
+    "s01",
+    "s02",
+    "s04"
+   ],
+   "url": ""
+  }
+ ],
+ "become": {
+  "doc": "",
+  "contact": "./about.html#contact",
+  "data": [
+   {
+    "label": "参加大学数",
+    "value": null,
+    "note": "公式記録から自動（書き出し時に入ります）"
+   },
+   {
+    "label": "年間試合数",
+    "value": null,
+    "note": "公式記録から自動"
+   },
+   {
+    "label": "年間ホームページ閲覧数",
+    "value": null,
+    "note": "アクセス数から自動"
+   }
+  ]
+ }
+}
