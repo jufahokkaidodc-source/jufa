@@ -94,11 +94,13 @@
   var col=function(c){return /^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#6b6f74'};
   var BD={C:C};
   // 表示時間（秒）。ダッシュボード「発信 → 試合の映像」で変える（速報の board）
-  BD.DEF={sec:{ko:5,ht:8,sh:5,ft:10,stats:20,events:15,lineups:20,wait:10,ftstats:20,result:15},
+  BD.DEF={sec:{ko:5,ht:8,sh:5,ft:10,stats:20,events:15,lineups:20,wait:10,ftstats:20,result:15,prematch:10},
     order:{ht:['stats','events','lineups','wait'],ft:['ftstats','events','result']},
     on:{stats:true,events:true,lineups:true,wait:true,ftstats:true,result:true}};
   BD.cfg=function(c){c=c||{};return {sec:Object.assign({},BD.DEF.sec,c.sec||{}),order:{ht:(c.order&&c.order.ht)||BD.DEF.order.ht,ft:(c.order&&c.order.ft)||BD.DEF.order.ft},on:Object.assign({},BD.DEF.on,c.on||{})};};
-  BD.NAME={stats:'前半スタッツ',events:'試合経過',lineups:'出場選手',wait:'ハーフタイム待機',ftstats:'最終スタッツ',result:'最終結果'};
+  BD.NAME={stats:'前半スタッツ',events:'試合経過',lineups:'出場選手',wait:'ハーフタイム待機',ftstats:'最終スタッツ',result:'最終結果',prematch:'試合前情報'};
+  // アーカイブのキックオフ前（ctx.pre のときだけ）：試合前情報 → スタメン をくり返す。結果・スタッツは出さない
+  BD.PRE=['prematch','lineups'];
 
   // ---- 速報から、試合の進み（フェーズ）・スコア・前半のスコア・得点者 ----
   var half=function(m){m=String(m||'');var x=m.match(/^(\d+)/);return x&&Number(x[1])<=45?1:2;}; // '45+2' は前半
@@ -117,7 +119,7 @@
     return (lv.goals||[]).filter(function(g){return g.side===side&&(!upto||half(g.minute)<=upto);}).map(function(g){return '⚽ '+esc(g.minute||'')+"' "+esc(g.og?'オウンゴール':g.name)+(g.pk?' (PK)':'');});
   };
   var scoreAt=function(lv,upto){var s={home:0,away:0};(lv.goals||[]).forEach(function(g){if(!upto||half(g.minute)<=upto)s[g.side]++;});return s;};
-  var teamRow=function(ctx,sc,cls){var h=ctx.home||{},a=ctx.away||{};return '<div class="'+(cls||'tm')+'"><i class="bar" style="background:'+col(h.color)+'"></i><div class="nm h"><span>'+esc(h.name||h.short)+'</span></div><div class="sc"><span>'+(sc.home|0)+'</span><i>-</i><span>'+(sc.away|0)+'</span></div><div class="nm a"><span>'+esc(a.name||a.short)+'</span></div><i class="bar" style="background:'+col(a.color)+'"></i></div>';};
+  var teamRow=function(ctx,sc,cls){var h=ctx.home||{},a=ctx.away||{};return '<div class="'+(cls||'tm')+'"><i class="bar" style="background:'+col(h.color)+'"></i><div class="nm h"><span>'+esc(h.name||h.short)+'</span></div><div class="sc">'+(sc?'<span>'+(sc.home|0)+'</span><i>-</i><span>'+(sc.away|0)+'</span>':'<i>VS</i>')+'</div><div class="nm a"><span>'+esc(a.name||a.short)+'</span></div><i class="bar" style="background:'+col(a.color)+'"></i></div>';};
   var glist=function(L,max){if(L.length<=max)return L.map(function(x){return '<p>'+x+'</p>';}).join('');return L.slice(0,max-1).map(function(x){return '<p>'+x+'</p>';}).join('')+'<p>ほか '+(L.length-max+1)+'</p>';};
 
   // ---- 進行テロップ ----
@@ -204,7 +206,7 @@
     return '<div class="bd"><div class="lu">'+side('home')+side('away')+'</div></div>';
   };
   // ---- ボード（ハーフタイム・試合終了）----
-  BD.TITLE={stats:'HALF TIME STATS',events:'MATCH EVENTS',lineups:'LINE-UPS',wait:'HALF TIME',ftstats:'FULL TIME STATS',result:'FULL TIME'};
+  BD.TITLE={stats:'HALF TIME STATS',events:'MATCH EVENTS',lineups:'LINE-UPS',wait:'HALF TIME',ftstats:'FULL TIME STATS',result:'FULL TIME',prematch:'MATCH INFO'};
   // 出せるか（データがない画面は飛ばす）
   BD.ready=function(key,lv){
     if(key==='stats'||key==='ftstats')return BD.stats(lv,key==='stats'?1:0).length>1; // 得点のほかに1つ以上
@@ -213,14 +215,17 @@
     return true;
   };
   BD.board=function(key,lv,ctx,page){
+    var pre=BD.phase(lv)==='pre';
     var ht=key==='stats'||key==='wait'||(key==='events'||key==='lineups')&&BD.phase(lv)==='HT';
-    var sc=ht?scoreAt(lv,1):scoreAt(lv,0),bc=lv.bc||{},bo=bc.board||{};
-    var head='<div class="tt"><small>'+esc(ctx.comp||'')+'</small>'+BD.TITLE[key]+'</div>'+teamRow(ctx,sc);
+    var sc=pre?null:ht?scoreAt(lv,1):scoreAt(lv,0),bc=lv.bc||{},bo=bc.board||{};
+    var head='<div class="tt"><small>'+esc(ctx.comp||'')+'</small>'+(pre&&key==='lineups'?'STARTING XI':BD.TITLE[key])+'</div>'+teamRow(ctx,sc);
     var body='';
     if(key==='stats'||key==='ftstats')body=statsHtml(lv,ctx,key==='stats'?1:0);
     else if(key==='events')body=eventsHtml(BD.events(lv),page||0);
     else if(key==='lineups')body=luHtml(lv,ctx);
     else if(key==='wait')body='<div class="big"><div class="ws">SECOND HALF COMING UP</div>'+(/^\d{1,2}:\d{2}$/.test(bo.restart||'')?'<div class="wt">後半開始予定 '+esc(bo.restart)+'</div>':'')+'</div>';
+    else if(key==='prematch'){var f=ctx.info||{};body='<div class="big"><div class="ws">'+(f.kickoff?'KICK OFF '+esc(f.kickoff):'KICK OFF')+'</div>'+
+      [[f.date,f.round].filter(Boolean).join('　'),f.venue].filter(Boolean).map(function(x){return '<div class="wt">'+esc(x)+'</div>';}).join('')+'</div>';}
     else if(key==='result'){var g=[scorers(lv,'home'),scorers(lv,'away')];body=(g[0].length||g[1].length)?'<div class="gls"><div class="h">'+glist(g[0],6)+'</div><div class="a">'+glist(g[1],6)+'</div></div>':'<div class="big"><div class="wt">'+esc(ctx.comp||'')+'</div></div>';}
     return '<div class="jbd">'+head+body+'</div>';
   };
@@ -253,6 +258,7 @@
     // 250ms ごと。戻り値 { board:出ているか, hideBug:スコアバグを隠すか }
     P.tick=function(lv,ctx){
       lastLv=lv;lastCtx=ctx;
+      if(ctx&&ctx.off){clearPg();clearBoard();phase=null;return {board:false,hideBug:true};} // 何も出さない（録画を見ている など）
       var cfg=BD.cfg(ctx.cfg),now=Date.now(),bc=(lv&&lv.bc)||{},bo=bc.board||{};
       if(bc.stop){clearPg();clearBoard();return {board:false,hideBug:true};}       // 緊急停止
       var ph=BD.phase(lv),tnow=ctx.now||now;
@@ -271,8 +277,9 @@
       phase=ph;
       if(lv&&pg&&now>pgT)clearPg();
       if(pg)return {board:false,hideBug:false};                                    // 進行テロップが出ているあいだは、ボードは出さない
-      if((ph!=='HT'&&ph!=='FT')||!lv||bo.hide){clearBoard();return {board:false,hideBug:false};}
-      var L=list(ph,lv,cfg);if(!L.length){clearBoard();return {board:false,hideBug:false};}
+      var pre=ph==='pre'&&lv&&ctx.pre; // アーカイブのキックオフ前
+      if((ph!=='HT'&&ph!=='FT'&&!pre)||!lv||bo.hide){clearBoard();return {board:false,hideBug:false};}
+      var L=pre?BD.PRE.filter(function(k){return BD.ready(k,lv);}):list(ph,lv,cfg);if(!L.length){clearBoard();return {board:false,hideBug:false};}
       // 固定（pin）
       if(bo.pin&&L.indexOf(bo.pin)>=0){idx=L.indexOf(bo.pin);}
       // 前へ・次へ
