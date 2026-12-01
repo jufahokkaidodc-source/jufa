@@ -94,7 +94,7 @@
   var col=function(c){return /^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#6b6f74'};
   var BD={C:C};
   // 表示時間（秒）。ダッシュボード「発信 → 試合の映像」で変える（速報の board）
-  BD.DEF={sec:{ko:5,ht:8,sh:5,ft:10,stats:20,events:15,lineups:20,wait:10,ftstats:20,result:15,prematch:10},
+  BD.DEF={sec:{ko:5,ht:8,sh:5,ft:10,stats:20,events:15,lineups:20,wait:10,ftstats:20,result:15,prematch:10,htmax:780},
     order:{ht:['stats','events','lineups','wait'],ft:['ftstats','events','result']},
     on:{stats:true,events:true,lineups:true,wait:true,ftstats:true,result:true}};
   BD.cfg=function(c){c=c||{};return {sec:Object.assign({},BD.DEF.sec,c.sec||{}),order:{ht:(c.order&&c.order.ht)||BD.DEF.order.ht,ft:(c.order&&c.order.ft)||BD.DEF.order.ft},on:Object.assign({},BD.DEF.on,c.on||{})};};
@@ -277,6 +277,9 @@
       phase=ph;
       if(lv&&pg&&now>pgT)clearPg();
       if(pg)return {board:false,hideBug:false};                                    // 進行テロップが出ているあいだは、ボードは出さない
+      // ハーフタイムのグラフィックは、前半終了から13分（sec.htmax）で消す（後半が始まらなくても。あとはスコアバグの HT だけ）
+      if(ph==='HT'&&lv){var e1=lv.clock&&lv.clock['前半']&&Number(lv.clock['前半'].e),since=ctx.htMs!=null?ctx.htMs:(e1>1e12?tnow-e1:null);
+        if(since!=null&&since>cfg.sec.htmax*1000){clearBoard();return {board:false,hideBug:false};}}
       var pre=ph==='pre'&&lv&&ctx.pre; // アーカイブのキックオフ前
       if((ph!=='HT'&&ph!=='FT'&&!pre)||!lv||bo.hide){clearBoard();return {board:false,hideBug:false};}
       var L=pre?BD.PRE.filter(function(k){return BD.ready(k,lv);}):list(ph,lv,cfg);if(!L.length){clearBoard();return {board:false,hideBug:false};}

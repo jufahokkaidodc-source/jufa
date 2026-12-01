@@ -1114,6 +1114,8 @@ function archLv(A,now,st){
   const v=JUFA_VIDEO.of(A.m.matchId);
   return {state:'live',score,goals,cards,subs,clock:c,stats:A.d&&A.d.stats||null,lineups,bc:null,bcs:(v&&v.bcs)||null}; // bcs：試合中に配信担当が入れたスタッツ
 }
+/* アーカイブ：ハーフタイムが始まる動画の秒（scorebug.js の fromVideo と同じ考え方） */
+function htStart(A){const k=A.k,L=A.len&&A.len[0]!=null?A.len[0]:null;return k[0]+(L!=null?L:(k[1]!=null?Math.min(k[1]-k[0],45*60+480):45*60+480));}
 function preInfo(m){const d=String(m.date||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return {kickoff:m.kickoff||'',date:d?`${+d[2]}月${+d[3]}日（${'日月火水木金土'[new Date(+d[1],+d[2]-1,+d[3]).getDay()]}）`:'',round:m.round||'',venue:m.venue||''};}
 function archDraw(A,now){
@@ -1130,7 +1132,7 @@ function archDraw(A,now){
     if(!HBD||HBD.mid!==m.matchId){const f=document.querySelector('#mvid .vframe .jbx');if(f)f.remove();HBD=JUFA_BD.player(()=>document.querySelector('#mvid .vframe'),{onBreak:()=>{if(HTL)HTL.clear();}});HBD.mid=m.matchId;}
     const T=sbTeams(m);T.home.name=m.home.name||m.home.short;T.away.name=m.away.name||m.away.short;
     // キックオフ前（pre）は、試合前情報とスタメンだけ（結果・スタッツは出さない）
-    const b=HBD.tick(archLv(A,now,st),{comp:DATA.competition&&DATA.competition.name,home:T.home,away:T.away,cfg:JUFA_LIVE.data&&JUFA_LIVE.data.board,pre:true,info:preInfo(m)});
+    const b=HBD.tick(archLv(A,now,st),{comp:DATA.competition&&DATA.competition.name,home:T.home,away:T.away,cfg:JUFA_LIVE.data&&JUFA_LIVE.data.board,pre:true,info:preInfo(m),htMs:st.phase==='HT'?(now-htStart(A))*1000:null});
     bh=b.hideBug;const vf=document.querySelector('#mvid .vframe');if(vf)vf.classList.toggle('bd-on',b.board);
   }
   if(now>=k[0]){ // キックオフ前は、スコアバグを出さない
