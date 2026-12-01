@@ -22,6 +22,13 @@ html,body{margin:0;background:transparent;overflow:hidden}
 #stage{position:relative;width:100vw;height:56.25vw;container-type:inline-size;--u:calc(100cqw / 1920)}
 body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
 #stage.bd-on .jtl{visibility:hidden}
+/* スポンサー（右上。スコアバグ・テロップにかぶらない。&sp=0 で出さない） */
+.lp{position:absolute;top:calc(var(--u)*48);right:calc(var(--u)*48);display:flex;flex-direction:column;align-items:stretch;background:#fff;box-shadow:0 0 0 calc(var(--u)*1) rgba(0,0,0,.08);transition:opacity .5s;z-index:3}
+.lp.off{opacity:0}
+.lp small{display:block;background:#151719;color:#fff;font:700 calc(var(--u)*14)/1 "Barlow Semi Condensed","Barlow Condensed",sans-serif;letter-spacing:.16em;text-align:center;padding:calc(var(--u)*6) calc(var(--u)*10)}
+.lp span{display:flex;align-items:center;justify-content:center;width:calc(var(--u)*230);height:calc(var(--u)*72);padding:calc(var(--u)*8) calc(var(--u)*14)}
+.lp img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#stage.bd-on .lp{opacity:0}
 </style>
 </head>
 <body>
@@ -29,6 +36,7 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
 <script src="./scorebug.js"></script>
 <script src="./telop.js"></script>
 <script src="./board.js"></script>
+<script src="./sponsor.js?v=20261201"></script>
 <script>
 (function(){
   var Q=new URLSearchParams(location.search),COMP=Q.get('comp')||'',MID=Q.get('match')||'',DELAY0=Math.max(0,Number(Q.get('delay'))||0)*1000,AUTO=Q.get('delay')==='auto';
@@ -38,6 +46,25 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
   var stage=document.getElementById('stage'),tl=JUFA_TL.player(stage,{teams:T}),COMPNAME='',CFG=null;
   // 試合進行テロップ・ハーフタイム／試合終了のグラフィック。ハーフタイム・試合終了に入ったら、待っているイベントテロップは捨てる
   var bd=JUFA_BD.player(stage,{onBreak:function(){tl.clear();}});
+  // スポンサー（sponsor.js。ホームページと同じ公開データ ../results/data/sponsors.json）。読めない・いないときは何も出さない
+  //  スコアボードの右上：live_scoreboard（複数なら15秒ごとに切りかえ）。ハーフタイム・試合終了のボードの下：live_halftime・live_fulltime
+  //  出しているあいだ1分ごとに、出した分を数える（livemin。配信全体の視聴数とは別）。競技の表示とは別に動かす（エラーでも点数・時計は止めない）
+  var SPON={bug:[],ht:[],ft:[]},SPON_OFF=Q.get('sp')==='0';
+  function spLogo(x){return x&&x.s&&x.s.logo?{id:x.s.id,name:x.s.name,src:x.s.logo.src,label:x.label||''}:null;}
+  if(window.JUFA_SP&&!SPON_OFF)JUFA_SP.load().then(function(){try{
+    var c={comp:COMP,match:MID};JUFA_SP.ctx=c;
+    SPON.bug=JUFA_SP.pick('live_scoreboard',c,1).map(spLogo).filter(Boolean);
+    SPON.ht=JUFA_SP.pick('live_halftime',c,3).map(spLogo).filter(Boolean);
+    SPON.ft=JUFA_SP.pick('live_fulltime',c,3).map(spLogo).filter(Boolean);
+  }catch(e){}}).catch(function(){});
+  var lp=null,lpI=0,lpAt=0,lpMin={};
+  function drawSponsor(show){try{
+    if(!SPON.bug.length){if(lp){lp.remove();lp=null;}return;}
+    if(!lp){lp=document.createElement('div');lp.className='lp off';stage.appendChild(lp);}
+    if(Date.now()-lpAt>15000||!lp.firstChild){lpAt=Date.now();var x=SPON.bug[lpI++%SPON.bug.length];lp.innerHTML='<small>'+(x.label||'LIVE PARTNER')+'</small><span><img src="'+x.src.replace(/"/g,'')+'" alt=""></span>';lp.dataset.sp=x.id;}
+    lp.classList.toggle('off',!show);
+    if(show){var k=lp.dataset.sp,m=Math.floor(Date.now()/60000);if(lpMin[k]!==m){if(lpMin[k]!=null)JUFA_SP.send('livemin',{s:k,p:'live_scoreboard'});lpMin[k]=m;}}
+  }catch(e){}}
   // エンブレム（チーム紹介の「エンブレム」）。Google ドライブのものは連盟のシステムを通して読む
   function embUrl(e){e=String(e||'').trim();var d=e.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
     if(d)return 'https://app.jufahokkaido.com/img/drive/'+d[1]+'?sz=w200';if(/^https:\/\//i.test(e))return e;if(/^[^\/\\?#]+\.(png|webp|svg)$/i.test(e))return './emblems/'+encodeURIComponent(e);return '';}
@@ -75,9 +102,10 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
       if(lv!==lastLv){lastLv=lv;var r=JUFA_TL.fromLive(mark,lv);mark=r.mark;r.events.forEach(tl.push);}
       hidden=JUFA_TL.control(tl,lv).hidden||hidden;
       // 優先：緊急停止 ＞ 進行テロップ ＞ ハーフタイム・試合終了 ＞ イベントテロップ ＞ スコアバグ
-      var b=bd.tick(lv,{comp:COMPNAME,home:T.home,away:T.away,cfg:CFG,now:Date.now()-DLY()});if(b.hideBug)hidden=true;stage.classList.toggle('bd-on',b.board);
+      var b=bd.tick(lv,{comp:COMPNAME,home:T.home,away:T.away,cfg:CFG,now:Date.now()-DLY(),partners:SPON});if(b.hideBug)hidden=true;stage.classList.toggle('bd-on',b.board);
     }else{st=M.score?{phase:'FT'}:{phase:'pre'};if(!M.score)hidden=true;}
     JUFA_SB.put(stage,tl.apply({home:T.home,away:T.away,score:score,reds:reds,pk:pk,phase:st.phase,clock:st.clock,add:st.add,text:st.text,ko:st.ko,hidden:hidden}));
+    drawSponsor(!hidden&&!(lv&&lv.bc&&lv.bc.stop)); // スコアバグが出ているときだけ（緊急停止・隠すのときは出さない）
   }
   // 変わったらすぐ受け取る（Server-Sent Events）。つながっているあいだは、読み直しは30秒ごと（つながらないときは5秒ごと）
   var es=null,esOk=false;

@@ -88,6 +88,10 @@
   '.jbd .gls{display:flex;padding:calc(var(--u)*14) calc(var(--u)*40) calc(var(--u)*26)}'+
   '.jbd .gls>div{flex:1;min-width:0;font-size:calc(var(--u)*24);color:'+C.sub+';line-height:1.6}.jbd .gls>div.h{text-align:right;padding-right:calc(var(--u)*130)}.jbd .gls>div.a{padding-left:calc(var(--u)*130)}'+
   '.jbd .gls p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  // スポンサー（ハーフタイム・試合終了のボードの下。ctx.partners があるときだけ。白い帯にロゴ）
+  '.jbd .ptn{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*34);background:#fff;color:'+C.base+';padding:calc(var(--u)*12) calc(var(--u)*30);border-top:calc(var(--u)*4) solid #D80019}'+
+  '.jbd .ptn small{font-family:"Barlow Semi Condensed","Barlow Condensed",sans-serif;font-size:calc(var(--u)*18);letter-spacing:.14em;color:#555}'+
+  '.jbd .ptn img{height:calc(var(--u)*56);max-width:calc(var(--u)*260);width:auto;object-fit:contain;display:block}'+
   '@media (prefers-reduced-motion:reduce){.jpg,.jpg.out,.jbd,.jbd.out,.jbx .dim{animation:none}}';
   var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -227,7 +231,10 @@
     else if(key==='prematch'){var f=ctx.info||{};body='<div class="big"><div class="ws">'+(f.kickoff?'KICK OFF '+esc(f.kickoff):'KICK OFF')+'</div>'+
       [[f.date,f.round].filter(Boolean).join('　'),f.venue].filter(Boolean).map(function(x){return '<div class="wt">'+esc(x)+'</div>';}).join('')+'</div>';}
     else if(key==='result'){var g=[scorers(lv,'home'),scorers(lv,'away')];body=(g[0].length||g[1].length)?'<div class="gls"><div class="h">'+glist(g[0],6)+'</div><div class="a">'+glist(g[1],6)+'</div></div>':'<div class="big"><div class="wt">'+esc(ctx.comp||'')+'</div></div>';}
-    return '<div class="jbd">'+head+body+'</div>';
+    // スポンサーの帯（配信の重ね overlay.html が ctx.partners を渡したときだけ。ないときは何も足さない）
+    var ptn='';
+    try{var PS=(ctx.partners&&ctx.partners[BD.phase(lv)==='HT'?'ht':'ft'])||[];if(PS.length)ptn='<div class="ptn"><small>PRESENTED BY</small>'+PS.slice(0,3).map(function(x){return '<img src="'+esc(x.src)+'" alt="'+esc(x.name||'')+'">';}).join('')+'</div>';}catch(e){ptn='';}
+    return '<div class="jbd">'+head+body+ptn+'</div>';
   };
 
   /* ---- 動かす係 ----

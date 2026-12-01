@@ -1,0 +1,120 @@
+/* スポンサー（パートナー）の表示 … sponsor.js の部品が使う見た目（ブランド v2.0：白・黒・NORTH RED #D80019）
+ *  ・ロゴは白い面の上に置く（企業のロゴの色を変えない・ふちや影を付けない）
+ *  ・データがない部品は、何も出さない（余白も残さない）
+ */
+.sp-hide{display:none!important}
+/* ヘッダーのメニュー：パソコンの幅では「キャリア」は出さない（パートナーのページからたどる）。スマホのメニューには出す */
+@media(min-width:681px){.nav a.sp-navsub{display:none}}
+.sp-band{background:#D80019;color:#fff;text-align:center;font:700 13px/1.5 "Noto Sans JP",sans-serif;padding:6px 10px}
+.sp-lbl{font-family:"Barlow Condensed",var(--num,sans-serif);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+
+/* ロゴ（SponsorLogo）：縦横の比はそのまま。箱の中で中央に */
+.sp-logo{display:flex;align-items:center;justify-content:center;min-width:0;text-decoration:none;color:inherit}
+.sp-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.sp-logo:focus-visible{outline:3px solid #D80019;outline-offset:3px}
+
+/* OFFICIAL TOP PARTNERS（メインビジュアルの下） */
+.sp-top{background:#fff;color:#111;border-bottom:1px solid #e5e5e5}
+.sp-top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:28px;padding:22px 0}
+.sp-top .hd .sp-lbl{display:block;font-size:13px;color:#D80019}
+.sp-top .hd b{display:block;font-size:13px;color:#555;font-weight:700;margin-top:2px;white-space:nowrap}
+.sp-top .lg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 56px}
+.sp-top .sp-logo{width:var(--w,200px);height:72px}
+@media(max-width:760px){
+  .sp-top .wrap{grid-template-columns:1fr;gap:12px;padding:16px 0;text-align:center}
+  .sp-top .lg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px 18px}
+  .sp-top .sp-logo{width:100%;height:56px}
+}
+
+/* Presented by（見出しの右） */
+.sp-pb{display:inline-flex;align-items:center;gap:10px;margin-left:auto;flex:none;min-width:0}
+.sp-pb .sp-lbl{font-size:11px;color:var(--muted,#888);letter-spacing:.12em;white-space:nowrap;text-align:right;line-height:1.25}
+.sp-pb .sp-lbl em{display:block;font-style:normal;color:var(--ink,#111);font-size:11px}
+.sp-pb .sp-pbbox{background:#fff;border-radius:4px;padding:4px 8px;display:flex;align-items:center}
+.sp-pb .sp-logo{width:96px;height:30px}
+.has-sp{flex-wrap:wrap}
+@media(max-width:560px){
+  .has-sp>.sp-pb{order:3;width:100%;justify-content:flex-end;margin:6px 0 0}
+  .sp-pb .sp-logo{width:84px;height:26px}
+}
+
+/* MATCH DAY PARTNER（試合の詳細の上） */
+.sp-md{display:flex;align-items:center;gap:16px;background:#fff;color:#111;border-left:4px solid #D80019;padding:10px 16px;margin:0 0 14px;border-radius:2px}
+.sp-md .t .sp-lbl{display:block;font-size:12px;color:#D80019}
+.sp-md .t small{display:block;font-size:12px;color:#555}
+.sp-md .sp-logo{width:140px;height:44px;margin-left:auto;flex:none}
+.sp-md p{margin:0;font-size:13px;color:#333;flex:1;min-width:0}
+@media(max-width:560px){.sp-md{flex-wrap:wrap}.sp-md p{order:3;flex-basis:100%}.sp-md .sp-logo{width:110px;height:36px}}
+
+/* ロゴの一覧（SponsorTierGroup / SponsorLogoGrid） */
+.sp-tiers{background:#fff;color:#111}
+.sp-tier+.sp-tier{margin-top:30px;padding-top:26px;border-top:1px solid #e5e5e5}
+.sp-tier h3{margin:0 0 16px;text-align:center}
+.sp-tier h3 .sp-lbl{display:block;font-size:15px;color:#111}
+.sp-tier h3 small{display:block;font-size:12px;color:#777;font-weight:700;margin-top:2px}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--w),42%),var(--w)));justify-content:center;gap:18px 34px}
+.sp-grid .sp-logo{height:var(--h);padding:6px}
+@media(max-width:560px){.sp-grid{gap:12px 16px}}
+
+/* OFFICIAL PARTNERS（フッターの上） */
+.sp-foot{background:#fff;color:#111;padding:40px 0 44px;border-top:4px solid #D80019}
+.sp-foot .ttl{text-align:center;margin:0 0 26px}
+.sp-foot .ttl .sp-lbl{display:block;font-size:24px;color:#111}
+.sp-foot .ttl small{display:block;font-size:13px;color:#555;font-weight:700}
+.sp-foot .all{display:block;width:max-content;margin:28px auto 0;font-size:13px;font-weight:700;color:#D80019}
+
+/* 見出し（このページの部品で共通） */
+.sp-sec{padding:44px 0}
+.sp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid currentColor;padding-bottom:10px;margin-bottom:18px}
+.sp-head h2{margin:0;font-size:22px;font-weight:900;line-height:1.3}
+.sp-head h2 .sp-lbl{display:block;font-size:12px;color:var(--blue,#D80019);font-weight:800}
+.sp-head a{font-size:12px;font-weight:700;color:var(--blue,#D80019);white-space:nowrap}
+
+/* PARTNER STORIES（スポーツ紙の特集のような横長の写真） */
+.sp-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sp-story{display:block;color:inherit;text-decoration:none;background:var(--card,#1a1a1a);border-top:3px solid #D80019;min-width:0}
+.sp-story .im{aspect-ratio:16/9;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sp-story .im img{width:100%;height:100%;object-fit:cover}
+.sp-story .im .sp-logo{width:58%;height:52%}
+.sp-story .im .sp-logo img,.sp-art .im .sp-logo img,.sp-hero .ph .sp-logo img{width:auto;height:auto;object-fit:contain}
+.sp-story .tx{padding:12px 14px 16px}
+.sp-story .sp-cat{font-size:11px;color:#ff4d57}
+.sp-story h3{margin:6px 0 8px;font-size:15px;line-height:1.5}
+.sp-story .meta{font-size:12px;color:var(--muted,#9aa0a6)}
+.sp-story:hover h3{text-decoration:underline}
+@media(max-width:860px){.sp-stories{grid-template-columns:1fr}.sp-story{display:grid;grid-template-columns:132px minmax(0,1fr)}.sp-story .im{aspect-ratio:auto;min-height:100%}}
+
+/* BECOME A PARTNER */
+.sp-become{background:#111;color:#fff;position:relative;overflow:hidden;border-top:1px solid #2e2e2e}
+.sp-become .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:46px 0}
+.sp-become .sp-lbl{font-size:13px;color:#ff4d57}
+.sp-become h2{margin:6px 0 10px;font-size:30px;font-weight:900;line-height:1.35}
+.sp-become p{margin:0;color:#cfd2d6;font-size:14px;line-height:1.8}
+.sp-become .cta{display:flex;flex-direction:column;gap:10px}
+.sp-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 18px;border:1px solid #444;color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-radius:2px}
+.sp-btn:hover{border-color:#fff}
+.sp-btn.p{background:#D80019;border-color:#D80019}
+@media(max-width:760px){.sp-become .wrap{grid-template-columns:1fr;padding:34px 0}.sp-become h2{font-size:24px}}
+
+/* 企業カード（SponsorCard / CareerCompanyCard） */
+.sp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.sp-card{background:var(--card,#1a1a1a);border:1px solid var(--line,#2e2e2e);display:flex;flex-direction:column;min-width:0}
+.sp-card .lg{background:#fff;height:110px;display:flex;align-items:center;justify-content:center;padding:14px}
+.sp-card .lg .sp-logo{width:72%;height:100%}
+.sp-card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sp-card h3{margin:0;font-size:16px;line-height:1.4}
+.sp-card .cp{margin:0;font-size:13px;color:#cfd2d6}
+.sp-card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.sp-chip{display:inline-block;font-size:12px;padding:2px 8px;border:1px solid #444;border-radius:999px;color:#ddd}
+.sp-chip.r{border-color:#D80019;color:#fff;background:#D80019}
+.sp-card .go{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
+.sp-card .go a{font-size:13px;font-weight:700;color:#ff4d57}
+
+/* テストデータの印 */
+.sp-sample{position:relative}
+.sp-sample::after{content:"SAMPLE";position:absolute;top:6px;right:6px;font:700 10px/1 sans-serif;letter-spacing:.1em;color:#fff;background:#D80019;padding:3px 5px;pointer-events:none}
+
+/* 大会記録のタブの上の Presented by（results.html） */
+.sp-tabbar{display:flex;justify-content:flex-end;margin:12px 0 -2px}
+.sp-tabbar .sp-pb{margin-left:0}
+@media(max-width:560px){.sp-tabbar .sp-pb{order:0;width:auto;margin:0}}
