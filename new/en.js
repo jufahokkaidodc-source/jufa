@@ -151,6 +151,7 @@
   });
   for (const k of Object.keys(WORDS0)) if (WORDS[k] == null) WORDS[k] = WORDS0[k];
   const RULES = [
+    [/^速報(?:\s+(\S+))?$/, (a, p) => 'LIVE' + (p ? ' ' + ({ 前半: '1st half', 後半: '2nd half', ハーフタイム: 'Half-time', HT: 'HT', 延長前半: 'ET 1st half', 延長後半: 'ET 2nd half', PK戦: 'Penalties', 試合前: 'Pre-match', 試合終了: 'Full time' }[p] || p) : '')], [/^試合終了（確定前）$/, 'Full time (provisional)'],
     // 得点経過（右29↑中65HS → R29↑C65HS）
     [/^[右左中0-9↑→～×SHPKOG\s]+$/, (x) => x.replace(/右/g, 'R').replace(/左/g, 'L').replace(/中/g, 'C')],
     [/(\d{4})年 (\d{1,2})月 (\d{1,2})日（(.)）/g, (a, y, m, d, w) => `${WD[w] || w} ${+d} ${MON[m - 1]} ${y}`], [/\s*キックオフ/g, ' kick-off'],

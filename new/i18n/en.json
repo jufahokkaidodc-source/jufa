@@ -381,5 +381,11 @@
 "条件に合う選手がいません。条件を変えてください。": "No players match. Try different filters.",
 "読み込めませんでした。時間をおいて、もう一度開いてください。": "Could not load the data. Please try again later.",
 "大学サッカー選手名鑑": "Player Directory",
-"選手をさがす": "Players"
+"選手をさがす": "Players",
+"公式記録（確定）": "Official record (confirmed)",
+"結果確定（試合報告）": "Result confirmed (match report)",
+"結果確定": "Result confirmed",
+"当番校が入力し、両チームと主審が承認した記録です": "Entered by the host university and approved by both teams and the referee.",
+"試合報告から取り込んだ記録です": "Imported from the match report.",
+"確定した結果です": "This result is confirmed."
 }

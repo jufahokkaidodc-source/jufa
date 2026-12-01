@@ -140,6 +140,7 @@ button{cursor:pointer}
 ul.tl li[data-vt]{cursor:pointer}ul.tl li[data-vt]:hover{background:rgba(255,255,255,.05)}ul.tl li[data-vt] .min{color:#ff6b72;text-decoration:underline dotted;text-underline-offset:3px}
 .vyt{display:inline-block;margin:0 .6em;color:#ff6b72;font-weight:700;text-decoration:underline}
 .vbadge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--red,#D80019);border-radius:4px;padding:1px 6px;margin-right:6px}
+.rstag{display:inline-block;border:1px solid #ffffff59;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:1px 8px;margin-top:6px}
 .lvtag{display:inline-block;background:var(--red,#D80019);color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;margin-top:6px}
 .mrow .sc.pend{font-size:14px;font-weight:700;border:1px solid var(--line);color:var(--muted)}
 .mrow .meta{grid-column:2 / 5;font-size:12px;color:var(--muted);margin-top:-6px;text-align:center}
@@ -976,12 +977,19 @@ async function openMatch(id){
     DETAIL=det;setQS();rMatch();
   }catch(e){showErr(e)}
 }
+/* 記録の状態（2026-12。公式Web Phase 2）：速報（確定前）は赤の「速報」。確定した試合は、何から確定したかを出す
+ *  公式記録：当番校が入力し、両チーム・主審が承認した記録／試合報告：試合報告（得点・警告など）から取り込んだ記録／結果：結果だけ */
+function recState(m,d){
+  if(!m.score)return '';
+  const k=d&&d.source==='official'?['公式記録（確定）','当番校が入力し、両チームと主審が承認した記録です']:d&&d.source==='report'?['結果確定（試合報告）','試合報告から取り込んだ記録です']:['結果確定','確定した結果です'];
+  return '<div><span class="rstag" title="'+esc(k[1])+'"><span aria-hidden="true">✓</span> '+esc(k[0])+'</span></div>';
+}
 function rMatch(){
   let d=DETAIL;const m=d.match,H=m.home,A=m.away,lv=liveOf(m),sc=m.score||(lv?{home:lv.score.home,away:lv.score.away,pk:lv.pk}:{});
   const halves=d.halves?'<div class="half">前半 '+d.halves.first[0]+'-'+d.halves.first[1]+'　後半 '+d.halves.second[0]+'-'+d.halves.second[1]+(d.halves.extra?'　延長 '+(d.halves.extra[0]??0)+'-'+(d.halves.extra[1]??0):'')+(sc.pk?'　PK '+sc.pk.home+'-'+sc.pk.away:'')+'</div>':(sc.pk?'<div class="half">PK '+sc.pk.home+'-'+sc.pk.away+'</div>':'');
   const head='<div class="mh"><div class="meta">'+esc(DATA.competition.name)+'　'+esc(m.round)+(m.no?'　No.'+esc(m.no):'')+'</div>'+
     '<div class="row"><span class="t">'+crest(H,'lg')+teamLink(H,H.name||H.short)+'</span><span class="big">'+(sc.home!=null?sc.home+' - '+sc.away:'VS')+'</span><span class="t">'+crest(A,'lg')+teamLink(A,A.name||A.short)+'</span></div>'+
-    halves+(lv?'<div><span class="lvtag">'+esc(JUFA_LIVE.label(lv))+'</span></div>':'')+'<div class="meta">'+esc(jd(m.date))+(m.kickoff?' '+esc(m.kickoff):'')+'　'+venueLink((d.info&&d.info.venue)||m.venue||'')+'</div></div>';
+    halves+(lv?'<div><span class="lvtag">'+esc(JUFA_LIVE.label(lv))+'</span></div>':recState(m,d))+'<div class="meta">'+esc(jd(m.date))+(m.kickoff?' '+esc(m.kickoff):'')+'　'+venueLink((d.info&&d.info.venue)||m.venue||'')+'</div></div>';
   // 速報：公式記録の入力中の内容から、スタメン・交代も出す（確定した記録があればそちら）
   if(lv&&!d.lineups&&lv.lineups)d=Object.assign({},d,{lineups:lv.lineups});
   if(lv&&!(d.pk&&d.pk.length)&&(lv.pkKicks||[]).length)d=Object.assign({},d,{pk:lv.pkKicks});
