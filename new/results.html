@@ -1131,8 +1131,8 @@ function archDraw(A,now){
   if(window.JUFA_BD){
     if(!HBD||HBD.mid!==m.matchId){const f=document.querySelector('#mvid .vframe .jbx');if(f)f.remove();HBD=JUFA_BD.player(()=>document.querySelector('#mvid .vframe'),{onBreak:()=>{if(HTL)HTL.clear();}});HBD.mid=m.matchId;}
     const T=sbTeams(m);T.home.name=m.home.name||m.home.short;T.away.name=m.away.name||m.away.short;
-    // キックオフ前（pre）は、試合前情報とスタメンだけ（結果・スタッツは出さない）
-    const b=HBD.tick(archLv(A,now,st),{comp:DATA.competition&&DATA.competition.name,home:T.home,away:T.away,cfg:JUFA_LIVE.data&&JUFA_LIVE.data.board,pre:true,info:preInfo(m),htMs:st.phase==='HT'?(now-htStart(A))*1000:null});
+    // キックオフ前（pre）は、試合前情報とスタメンだけ（結果・スタッツは出さない）。キックオフの30秒前で消す
+    const b=HBD.tick(archLv(A,now,st),{comp:DATA.competition&&DATA.competition.name,home:T.home,away:T.away,cfg:JUFA_LIVE.data&&JUFA_LIVE.data.board,pre:now<k[0]-30,info:preInfo(m),htMs:st.phase==='HT'?(now-htStart(A))*1000:null});
     bh=b.hideBug;const vf=document.querySelector('#mvid .vframe');if(vf)vf.classList.toggle('bd-on',b.board);
   }
   if(now>=k[0]){ // キックオフ前は、スコアバグを出さない
