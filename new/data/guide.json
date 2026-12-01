@@ -1,0 +1,6 @@
+{
+  "_説明": "観戦ガイド（guide.html）の「観戦の決まり」。事務局が決めた決まりだけを入れる。common：どの会場でも同じ決まり（{title,text}）。venues：会場ごとの決まり（会場名 → [{title,text}]。会場名は data/venues.json の name）。空のあいだは、ページに「準備しています」と出る",
+  "updatedAt": "",
+  "common": [],
+  "venues": {}
+}

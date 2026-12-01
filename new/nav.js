@@ -1,0 +1,93 @@
+/* サイトのメニュー（2026-12。公式Web Phase 1 の残り）
+ *  パソコン（1101px〜）：ヘッダーの右に MATCHES・STANDINGS・PLAYERS・NEWS・ABOUT。押す（マウスをのせる）と下に一覧
+ *  スマホ・タブレット（〜1100px）：画面の下に HOME・MATCHES・TABLE・PLAYERS・MENU。MENU で全部のページ
+ *  各ページの </header> のすぐあとで読む。動かなかったときは、もとのメニュー（.nav・☰）がそのまま使える
+ *  英語のページ（window.JUFA_LANG==='en'）：英語の名前で出す（リンクは en.js が英語のページへ向ける） */
+(function(){
+  var head=document.querySelector('.header .head');if(!head||document.querySelector('.nav2'))return;
+  var EN=window.JUFA_LANG==='en';
+  var R='./results.html';
+  // [日本語, 英語, URL, 大会記録のタブ（トップでは選んでいる大会のページへ）]
+  var G=[
+    {k:'MATCHES',ja:'試合',items:[['日程・結果','Fixtures & Results',R,''],['トーナメント','Bracket',R+'?tab=tournament','tournament'],['年間日程表','Season calendar','./schedule.html'],['試合の映像','Match videos','./videos.html'],['写真ギャラリー','Photo gallery','./gallery.html'],['観戦ガイド','Matchday guide','./guide.html']]},
+    {k:'STANDINGS',ja:'順位',items:[['順位表','League table',R+'?tab=standings','standings'],['星取表','Results grid',R+'?tab=grid','grid'],['得点ランキング','Top scorers',R+'?tab=scorers','scorers'],['アシスト','Assists',R+'?tab=assists','assists'],['警告・退場','Discipline',R+'?tab=cards','cards'],['表彰','Awards',R+'?tab=awards','awards']]},
+    {k:'PLAYERS',ja:'選手',items:[['選手名鑑','Player directory','./players.html'],['データセンター','Stats Centre','./stats.html'],['歴代成績','History','./history.html'],['★ お気に入り','★ My favourites','./favorites.html']]},
+    {k:'NEWS',ja:'お知らせ',href:'./news.html',items:[['お知らせ','News','./news.html']]},
+    {k:'ABOUT',ja:'連盟',items:[['連盟について','About us','./about.html'],['加盟大学','Member clubs','./#clubs'],['大会情報','Competitions','./info.html'],['会場案内','Venues','./venues.html'],['パートナー','Partners','./partners.html']]}
+  ];
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var css=
+  '.nav2{display:flex;margin-left:auto;align-self:stretch;gap:2px}'+
+  '.nav2>.g{position:relative;display:flex}'+
+  '.nav2>.g>a,.nav2>.g>button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 14px;background:none;border:0;border-bottom:3px solid transparent;font:inherit;color:#111;cursor:pointer;text-decoration:none;min-height:56px}'+
+  '.nav2>.g>*>b{font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;letter-spacing:.06em;line-height:1}'+
+  '.nav2>.g>*>small{font-size:11px;color:#777;font-weight:700;margin-top:2px}'+
+  '.nav2>.g:hover>*:first-child,.nav2>.g.on>*:first-child,.nav2>.g.open>*:first-child{border-bottom-color:#D80019}'+
+  '.nav2>.g>*:first-child:focus-visible{outline:3px solid #D80019;outline-offset:-3px}'+
+  '.nav2 .dd{display:none;position:absolute;top:100%;left:0;min-width:220px;background:#111;padding:8px 0;box-shadow:0 10px 24px #0006;z-index:80}'+
+  '.nav2>.g.r .dd{left:auto;right:0}'+
+  '@media(hover:hover){.nav2>.g:hover .dd{display:block}}.nav2>.g.open .dd{display:block}'+
+  '.nav2 .dd a{display:block;padding:11px 18px;color:#fff;font-size:14px;font-weight:700;text-decoration:none}'+
+  '.nav2 .dd a:hover,.nav2 .dd a:focus-visible{background:#D80019;outline:0}.nav2 .dd a[aria-current]{box-shadow:inset 3px 0 0 #D80019}'+
+  '.header .nav{display:none!important}.bnav,.sheet{display:none}'+
+  '@media(min-width:1101px){.header .menubtn{display:none!important}}'+
+  '@media(max-width:1100px){'+
+  ' .nav2,.header .menubtn{display:none!important}'+
+  ' body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}'+
+  ' .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid #e0e0e0;padding-bottom:env(safe-area-inset-bottom)}'+
+  ' .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;min-width:0;font:inherit;color:#222;background:none;border:0;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+  ' .bnav b{font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;letter-spacing:.05em;color:#111}'+
+  ' .bnav .on,.bnav .on b{color:#D80019}.bnav .on{box-shadow:inset 0 3px 0 #D80019}'+
+  ' .bnav svg{width:22px;height:22px}'+
+  ' .sheet{position:fixed;left:0;right:0;top:0;bottom:calc(61px + env(safe-area-inset-bottom));z-index:89;background:#0b0b0b;color:#fff;overflow:auto;overscroll-behavior:contain;padding:8px 16px 24px}'+
+  ' .sheet.open{display:block}'+
+  ' .sheet h3{font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.08em;margin:18px 0 8px;color:#fff}'+
+  ' .sheet h3 small{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:#aaa;margin-left:8px;letter-spacing:0}'+
+  ' .sheet .lk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}'+
+  ' .sheet .lk a{display:flex;align-items:center;min-height:48px;padding:8px 12px;background:#1c1c1c;border-left:3px solid #D80019;color:#fff;font-weight:700;font-size:14px;text-decoration:none;overflow-wrap:anywhere}'+
+  ' .sheet .lk a[aria-current]{background:#3a0a10}'+
+  '}'+
+  '@media print{.nav2,.bnav,.sheet{display:none!important}body{padding-bottom:0}}';
+  var st=document.createElement('style');st.id='nav2-css';st.textContent=css;document.head.appendChild(st);
+
+  // 今のページ（大会記録はタブで分ける）
+  var P=location.pathname.split('/').pop()||'index.html',Q=new URLSearchParams(location.search),TAB=Q.get('tab')||'';
+  var isCur=function(h){var u=new URL(h,location.href),p=u.pathname.split('/').pop()||'index.html';if(p!==P||u.hash)return false;
+    if(P==='results.html')return (u.searchParams.get('tab')||'')===(TAB==='schedule'?'':TAB);return true;};
+  var grpOn=function(g){if(g.items.some(function(x){return isCur(x[2]);}))return true;
+    return (g.k==='PLAYERS'&&P==='player.html')||(g.k==='ABOUT'&&/^(team|career|privacy)\.html$/.test(P))||(g.k==='MATCHES'&&P==='results.html'&&/^(schedule|)$/.test(TAB));};
+  // 大会記録を見ているときは、同じ大会のまま
+  var COMP=P==='results.html'?Q.get('comp'):'';
+  var href=function(x){var h=x[2];if(COMP&&/results\.html/.test(h))h+=(h.indexOf('?')<0?'?':'&')+'comp='+encodeURIComponent(COMP);return h;};
+  var lab=function(x){return EN?x[1]:x[0];};
+  var link=function(x,cls){var c=isCur(x[2]);return '<a href="'+esc(href(x))+'"'+(x[3]!=null?' class="js-detail" data-tab="'+x[3]+'"':'')+(c?' aria-current="page"':'')+'>'+esc(lab(x))+'</a>';};
+
+  // パソコン
+  var nav=document.createElement('nav');nav.className='nav2 nolang';nav.setAttribute('aria-label',EN?'Main menu':'メニュー');
+  nav.innerHTML=G.map(function(g,i){var t='<b>'+g.k+'</b>'+(EN?'':'<small>'+g.ja+'</small>'),cls='g'+(grpOn(g)?' on':'')+(i>=G.length-2?' r':'');
+    if(g.href)return '<div class="'+cls+'"><a href="'+g.href+'"'+(isCur(g.href)?' aria-current="page"':'')+'>'+t+'</a></div>';
+    return '<div class="'+cls+'"><button type="button" aria-expanded="false" aria-haspopup="true">'+t+'</button><div class="dd">'+g.items.map(function(x){return link(x);}).join('')+'</div></div>';}).join('');
+  var mb=document.getElementById('menu');head.insertBefore(nav,mb&&mb.parentNode===head?mb:null);
+  var closeAll=function(){nav.querySelectorAll('.g.open').forEach(function(g){g.classList.remove('open');g.querySelector('button').setAttribute('aria-expanded','false');});};
+  nav.querySelectorAll('button').forEach(function(b){b.onclick=function(e){e.stopPropagation();var g=b.parentNode,o=!g.classList.contains('open');closeAll();if(o){g.classList.add('open');b.setAttribute('aria-expanded','true');}};});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))closeAll();});
+
+  // スマホ：下のメニュー
+  var I={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',m:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/>',s:'<path d="M5 20V10M12 20V4M19 20v-7"/>',p:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
+  var sv=function(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';};
+  var on={home:P==='index.html',m:grpOn(G[0]),s:grpOn(G[1]),p:grpOn(G[2])};
+  var bn=document.createElement('nav');bn.className='bnav nolang';bn.setAttribute('aria-label',EN?'Quick menu':'よく使うページ');
+  bn.innerHTML=[['home','./','HOME',''],['m',R,'MATCHES',''],['s',R+'?tab=standings','TABLE','standings'],['p','./players.html','PLAYERS',null]].map(function(x){
+    var h=x[1];if(COMP&&/results\.html/.test(h))h+=(h.indexOf('?')<0?'?':'&')+'comp='+encodeURIComponent(COMP);
+    return '<a href="'+esc(h)+'"'+(x[3]!=null&&x[0]!=='home'?' data-tab="'+x[3]+'"':'')+' class="'+(x[3]!=null&&x[0]!=='home'?'js-detail':'')+(on[x[0]]?' on':'')+'"'+(on[x[0]]?' aria-current="page"':'')+'>'+sv(x[0])+'<b>'+x[2]+'</b></a>';}).join('')+
+    '<button type="button" id="bmenu" aria-expanded="false" aria-controls="sheet">'+sv('menu')+'<b>MENU</b></button>';
+  var sh=document.createElement('div');sh.className='sheet nolang';sh.id='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label',EN?'Menu':'メニュー');
+  sh.innerHTML=G.map(function(g){return '<h3>'+g.k+(EN?'':'<small>'+g.ja+'</small>')+'</h3><div class="lk">'+g.items.map(function(x){return link(x);}).join('')+'</div>';}).join('');
+  var add=function(){document.body.appendChild(sh);document.body.appendChild(bn);
+    var b=document.getElementById('bmenu');
+    var set=function(o){sh.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.classList.toggle('on',o);};
+    b.onclick=function(){set(!sh.classList.contains('open'));};
+    sh.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);closeAll();}});};
+  if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+})();

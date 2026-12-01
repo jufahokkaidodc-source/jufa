@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- i18n:head -->
+<link rel="canonical" href="https://www.jufahokkaido.com/new/">
+<link rel="alternate" hreflang="ja" href="https://www.jufahokkaido.com/new/">
+<link rel="alternate" hreflang="en" href="https://www.jufahokkaido.com/new/en/index.html">
+<link rel="alternate" hreflang="x-default" href="https://www.jufahokkaido.com/new/">
+<!-- /i18n:head -->
 <meta name="theme-color" content="#071b2e">
 <link rel="icon" href="../results/favicon.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../results/apple-touch-icon.png">
@@ -481,6 +487,7 @@ html{scroll-padding-top:0}
 .gal button:hover img{transform:scale(1.04)}
 .gal small{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:12px;font-weight:700;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.7));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:680px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.favall{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;text-decoration:underline}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:8px}
 .lb p{color:#fff;font-size:14px;margin:12px 0 0;text-align:center}
@@ -835,6 +842,7 @@ html{scroll-padding-top:0}
   <div class="comptabs"><div class="wrap" id="comptabs" role="tablist"><button aria-selected="true">読み込み中…</button></div></div>
   <div class="prenote" id="preNote" hidden><div class="wrap">プレ大会（フェスティバル）：シーズン前に、大会運営システム（速報・結果）を試すための大会です。<b>公式の記録ではありません</b>。</div></div>
 </header>
+<script src="./nav.js?v=20261202"></script>
 
 <div class="alert" id="alert" hidden></div>
 
@@ -923,7 +931,7 @@ html{scroll-padding-top:0}
 <footer class="footer">
   <div class="wrap">
     <div><strong>北海道学生サッカー連盟</strong><p>試合の日程・結果・記録は、連盟の大会運営システムから自動で反映しています。</p><p id="updated"></p></div>
-    <nav><a href="../">現行公式サイト</a><a href="./results.html">大会記録</a><a href="./privacy.html">プライバシーポリシー</a><a href="#" onclick="scrollTo({top:0});return false">ページ上部へ ↑</a></nav>
+    <nav><a href="../">現行公式サイト</a><a href="./results.html">大会記録</a><a href="./players.html">選手をさがす</a><a href="./stats.html">データセンター</a><a href="./videos.html">試合の映像</a><a href="./gallery.html">写真ギャラリー</a><a href="./guide.html">観戦ガイド</a><a href="./privacy.html">プライバシーポリシー</a><a href="#" onclick="scrollTo({top:0});return false">ページ上部へ ↑</a></nav>
   </div>
 </footer>
 
@@ -1791,7 +1799,7 @@ async function renderFav(comps){
     const nextH=next?'<a class="fc" href="'+mlink(next)+'"><small>次の試合</small><b>'+esc(favDate(next.date))+(next.kickoff?' '+esc(next.kickoff):'')+'</b><span>vs '+esc(name(opp(next)))+'</span><em>'+esc([next.round,next.venue].filter(Boolean).join('　'))+'</em></a>':'<div class="fc"><small>次の試合</small><b>予定なし</b></div>';
     const lastH=last&&last.score?(()=>{const r=res(last),h=tkey(last.home)===id;return '<a class="fc" href="'+mlink(last)+'"><small>前の試合</small><b><i class="rs '+r[0]+'">'+r[1]+'</i> '+(h?last.score.home:last.score.away)+' - '+(h?last.score.away:last.score.home)+'</b><span>vs '+esc(name(opp(last)))+'</span><em>'+esc(favDate(last.date))+'</em></a>'})():'<div class="fc"><small>前の試合</small><b>まだありません</b></div>';
     const rankH=rank&&rank.rank!=null&&+(rank.played||0)>0?'<a class="fc" href="./results.html?comp='+encodeURIComponent(comp)+'&tab=standings"><small>順位</small><b>'+esc(rank.rank)+'位</b><span>勝点 '+esc(rank.points??'')+'</span><em>'+esc((rank.won??'')+'勝'+(rank.drawn??'')+'分'+(rank.lost??'')+'敗')+'</em></a>':'';
-    box.innerHTML='<div class="fav"><div class="fh"><a class="ft" href="./team.html?comp='+encodeURIComponent(comp)+'&team='+encodeURIComponent(id)+'">'+crest(team)+'<b>'+esc(name(team))+'</b></a><span class="fl">★ お気に入り</span><button type="button" class="fx" id="favClear" aria-label="お気に入りを解除">解除</button></div><div class="fg">'+nextH+lastH+rankH+'</div></div>';
+    box.innerHTML='<div class="fav"><div class="fh"><a class="ft" href="./team.html?comp='+encodeURIComponent(comp)+'&team='+encodeURIComponent(id)+'">'+crest(team)+'<b>'+esc(name(team))+'</b></a><span class="fl">★ お気に入り</span><button type="button" class="fx" id="favClear" aria-label="お気に入りを解除">解除</button></div><div class="fg">'+nextH+lastH+rankH+'</div><a class="favall" href="./favorites.html">お気に入りの選手・すべてのお気に入りを見る ›</a></div>';
     box.hidden=false;
     $('favClear').onclick=()=>{if(!confirm('お気に入りを解除しますか？'))return;try{localStorage.removeItem('jufa:fav')}catch(_){}box.hidden=true};
   }catch(e){console.error(e);box.hidden=true}
@@ -1890,5 +1898,6 @@ function demoData(file){
 <script src="./alert.js"></script>
 <script src="./hit.js"></script>
 <script src="reveal.js" defer></script>
+<script src="./en.js?v=20261201"></script>
 </body>
 </html>

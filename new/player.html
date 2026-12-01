@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- i18n:head -->
+<link rel="canonical" href="https://www.jufahokkaido.com/new/player.html">
+<link rel="alternate" hreflang="ja" href="https://www.jufahokkaido.com/new/player.html">
+<link rel="alternate" hreflang="en" href="https://www.jufahokkaido.com/new/en/player.html">
+<link rel="alternate" hreflang="x-default" href="https://www.jufahokkaido.com/new/player.html">
+<!-- /i18n:head -->
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../results/favicon.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../results/apple-touch-icon.png">
@@ -269,6 +275,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .pteam a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:700;font-size:14px}
 .kana{color:var(--muted);font-size:12px}
 .pmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pfav{margin-top:12px;font:inherit;font-size:14px;font-weight:700;color:inherit;background:var(--card2);border:1px solid #ffffff40;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.pfav.on{background:#FFC400;border-color:#FFC400;color:#222}
 .pmeta span{background:var(--card2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 .ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}
 .pt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -290,6 +298,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 <link rel="stylesheet" href="./theme.css?v=20261130">
 <script src="./site.js?v=20261123a"></script>
 <script src="./en.js?v=20261125a"></script>
+<script src="./fav.js?v=20261202"></script>
 <style>
 /* 黒い背景（theme.css）の上での調整 */
 .pagehead .eyebrow{color:#ff3b47}
@@ -338,6 +347,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
     </nav>
   </div>
 </header>
+<script src="./nav.js?v=20261202"></script>
 
 <main class="wrap main" id="main"><div class="loading">読み込み中…</div></main>
 
@@ -501,7 +511,8 @@ function render(me,rows,prof){
   const photo=prof&&prof.photo?photoSrc(prof.photo,400):'';
   const head='<div class="ph card">'+(photo?'<img class="pimg" src="'+esc(photo)+'" alt="" onerror="this.remove()">':'<div class="pimg none">'+crest(me,'xl')+'</div>')+
     '<div class="pinfo"><div class="pteam"><a href="'+teamUrlP(me)+'">'+crest(me,'xs')+esc(me.univ||me.name)+'</a></div><h1>'+esc(P.name)+'</h1>'+(prof&&prof.kana?'<div class="kana">'+esc(prof.kana)+'</div>':'')+
-    '<div class="pmeta">'+[prof&&prof.no?'背番号 '+esc(prof.no):'',prof&&prof.pos?esc(prof.pos):'',prof&&prof.grade?esc(prof.grade)+'年':'',prof&&prof.school?esc(prof.school):''].filter(Boolean).map(x=>'<span>'+x+'</span>').join('')+'</div></div></div>';
+    '<div class="pmeta">'+[prof&&prof.no?'背番号 '+esc(prof.no):'',prof&&prof.pos?esc(prof.pos):'',prof&&prof.grade?esc(prof.grade)+'年':'',prof&&prof.school?esc(prof.school):''].filter(Boolean).map(x=>'<span>'+x+'</span>').join('')+'</div>'+
+    (window.JUFA_FAV?'<button type="button" class="pfav" id="pfav" aria-pressed="false">☆ お気に入りの選手にする</button>':'')+'</div></div>';
   // 大会ごとの成績＋全公式戦の合計（Jリーグの選手ページと同じ形）
   const hasMin=rows.some(r=>r.p.min);
   // 3つのまとまり：出場（試合・先発・時間）／ゴール（得点・アシスト）／カード（警告・退場）
@@ -521,6 +532,12 @@ function render(me,rows,prof){
   $('main').innerHTML='<a class="back" href="'+teamUrlP(me)+'">‹ '+esc(me.univ||me.name)+'のページへ</a>'+head+byComp+logs+
     (rows.length?'':'<div class="card empty">今シーズンの公式記録はまだありません</div>')+
     '<p class="note">成績は、連盟の公式記録（試合報告をふくむ）から自動で出しています。</p>';
+  // お気に入りの選手（このスマホ・パソコンにだけ覚える。fav.js）。名前は日本語で覚える（英語のページから押しても同じ選手）
+  const fb=$('pfav');
+  if(fb){const nameJa=window.jufaEN&&jufaEN.on?jufaEN.nameJa(P.name):P.name,key={team:me.id||P.team,name:nameJa,univ:me.univ||me.name,comp:P.comp||(rows[0]&&rows[0].comp.id)||''};
+    const draw=()=>{const on=JUFA_FAV.hasPlayer(key.team,key.name);fb.textContent=on?'★ お気に入りの選手':'☆ お気に入りの選手にする';fb.classList.toggle('on',on);fb.setAttribute('aria-pressed',String(on));};
+    fb.onclick=()=>{const r=JUFA_FAV.togglePlayer(key);if(r.full)alert('お気に入りの選手は '+JUFA_FAV.MAX+' 人までです。お気に入りのページで減らしてください。');draw();};
+    JUFA_FAV.on(draw);draw();}
   // 試合ごとの得点・警告（試合詳細のデータから。名前で合わせる）
   for(const r of rows.filter(r=>r.p.log)){
     getJSON(encodeURIComponent(r.comp.id)+'-matches.json').then(md=>{
