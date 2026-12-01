@@ -10,7 +10,7 @@
   //  ・前の ?lang=en・?lang=ja のリンクは、その言葉のページへ移す（同じ試合・タブ・選手のまま）
   const KEY = 'jufa_lang';
   const EN = window.JUFA_LANG === 'en';
-  const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record'];
+  const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players'];
   const pageOf = () => (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   const enPath = () => location.pathname.replace(/\/en\/([^/]*)$/, '/$1').replace(/\/([^/]*)$/, '/en/$1').replace(/\/en\/$/, '/en/index.html');
   const jaPath = () => location.pathname.replace(/\/en\/([^/]*)$/, '/$1');
@@ -220,7 +220,11 @@
   let busy = false;
   function start() {
     // 切りかえのボタン（ページの上・大会名の上）
-    const ph = document.querySelector('.pagehead') || document.querySelector('.bar') || document.querySelector('.header .head') || document.querySelector('main') || document.body;
+    // ボタンの形（ページに形がないときの分。ページの CSS があればそちらが勝つ）
+    if (!document.getElementById('langbtn-css')) { const st = document.createElement('style'); st.id = 'langbtn-css';
+      st.textContent = ':where(.langbtn){display:inline-block;float:right;margin:2px 0 6px 8px;padding:5px 12px;border:1px solid currentColor;border-radius:999px;font-size:12.5px;font-weight:700;color:inherit;text-decoration:none;opacity:.9;line-height:1.4}:where(.langbtn):hover{opacity:1}:where(.pagehead>.langbtn){margin:12px 16px 0 8px}@media print{.langbtn{display:none}}';
+      document.head.appendChild(st); }
+    const ph = document.querySelector('.pagehead .wrap:not([id])') || document.querySelector('.pagehead') || document.querySelector('.bar') || document.querySelector('.header .head') || document.querySelector('main') || document.body;
     if (!PAGES.includes(pageOf())) return;
     const b = document.createElement('a');
     b.href = other(); b.className = 'langbtn nolang'; b.hreflang = EN ? 'ja' : 'en'; b.lang = EN ? 'ja' : 'en';
