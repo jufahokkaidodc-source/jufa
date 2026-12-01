@@ -518,5 +518,12 @@
 "これは予想を楽しむためのもので、公式の順位ではありません。": "This is for fun predictions only and is not the official table.",
 "同じ順位（フェアプレー・くじで決定）": "Level (decided by fair play or lots)",
 "残りの試合はありません。「どこから」で、前の節から試せます。": "No remaining matches. Choose an earlier matchday in Start from.",
-"この大会は順位表がありません（トーナメントなど）。": "This competition has no table (e.g. knockout)."
+"この大会は順位表がありません（トーナメントなど）。": "This competition has no table (e.g. knockout).",
+"年度をまたいだ記録": "Across seasons",
+"優勝回数": "Titles",
+"1部の順位の移り変わり": "Division 1 positions by season",
+"1部の通算成績": "Division 1 all-time table",
+"年数": "Seasons",
+"数字は1部の順位（赤は優勝）。「2部」「3部」は、その年はその部だったこと。空欄は記録にのっていない年です。1部に1回でも入った大学だけを出しています。": "Numbers are Division 1 positions (red = champions). '2部'/'3部' mean the club was in Division 2/3 that season. Blank = no record. Only clubs that have played in Division 1 are shown.",
+"記録がありません。": "No records."
 }

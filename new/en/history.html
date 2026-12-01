@@ -163,6 +163,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .club>.crest .bdg{min-width:22px;height:20px;line-height:20px;font-size:12px;border-radius:10px}
 @media(max-width:680px){.club>.crest{width:60px;height:60px;margin-top:-32px;font-size:21px}.club>.crest.two{font-size:16px}}
 
+/* ---- 年度をまたいだ記録（2026-12） ---- */
+.xs-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:6px 10px}
+.xs-wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.xs-wins h3{font-size:15px;margin:8px 4px}
+.xs-bar{display:grid;grid-template-columns:minmax(0,1fr) 2.4em;gap:2px 8px;align-items:center;padding:6px 4px;font-size:13px;font-weight:700}
+.xs-bar span:first-child{overflow-wrap:anywhere}
+.xs-bar i{grid-column:1;display:block;height:8px;border-radius:4px;background:var(--accent,#D80019)}
+.xs-bar b{grid-row:1/3;grid-column:2;font-family:var(--num);font-size:18px;text-align:right}
+.xs-bar small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+table.xs-mv td,table.xs-mv th{padding:7px 4px;min-width:2.6em}
+table.xs-mv td.l{position:sticky;left:0;background:var(--card,#fff);z-index:1;min-width:8em;max-width:10em;white-space:normal;line-height:1.35;font-size:12px}
+table.xs-mv td .d1{font-family:var(--num);font-weight:800;font-size:15px}
+table.xs-mv td .d2,table.xs-mv td .d3{font-size:11px;color:var(--muted);font-weight:700}
+table.xs-mv td.c1{background:rgba(216,0,25,.16)}
+table.xs-mv td.dv1{background:rgba(127,127,127,.10)}
+.xs-key{font-size:12px;color:var(--muted);margin:8px 4px}
 /* ---- 歴代成績 ---- */
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.ht{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
@@ -175,8 +191,8 @@ table.ht .pts{font-family:var(--num);font-size:18px;font-weight:800}
 table.ht tr.top1 td{background:rgba(216,0,25,.10)}
 .rk{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-family:var(--num);font-weight:800;font-size:15px}
 .rk.r1{background:var(--accent,#D80019);color:#fff}
-.champ{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:8px}
-.champ a{display:block;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.champ{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin-bottom:8px}
+.champ a{display:block;min-width:0;overflow-wrap:anywhere;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .champ a:hover{border-color:var(--accent,#D80019)}
 .champ .y{font-family:var(--num);font-size:24px;font-weight:800;line-height:1}
 .champ .y small{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--muted);font-weight:700;margin-left:6px}
@@ -261,6 +277,10 @@ table.ht tr.top1 td{background:rgba(216,0,25,.10)}
 </div></section>
 <main class="wrap main">
   <section class="section"><div class="sechead"><h2><small>CHAMPIONS</small>Past champions (Division 1)</h2></div><div id="champs"><span class="sk"></span><span class="sk"></span></div></section>
+  <section class="section" id="xsSec"><div class="sechead"><h2><small>ACROSS SEASONS</small>Across seasons</h2></div>
+    <div class="chips" id="xsTabs" role="tablist" aria-label="Record type"><button role="tab" data-x="wins" aria-selected="true">Titles</button><button role="tab" data-x="move" aria-selected="false">Division 1 positions by season</button><button role="tab" data-x="all" aria-selected="false">Division 1 all-time table</button></div>
+    <div id="xs"><span class="sk"></span></div>
+  </section>
   <section class="section" id="yearSec"><div class="sechead"><h2><small>SEASON</small>Records by season</h2></div>
     <div class="chips" id="years" role="tablist" aria-label="Season"></div>
     <div class="chips" id="comps" role="tablist" aria-label="Competition"></div>
@@ -297,7 +317,7 @@ async function boot(){
   YEARS=Object.keys(Y).map(Number).sort((a,b)=>b-a);
   if(!YEARS.length){$('champs').innerHTML='<p class="empty">記録を読み込めませんでした。時間をおいて開き直してください。</p>';$('detail').innerHTML='';return}
   if(!Y[SEL.y])SEL.y=String(YEARS[0]);
-  drawChamps();drawYear();
+  drawChamps();drawXS();drawYear();
 }
 const l1=d=>d.competitions.find(c=>/-L1$/.test(c.id));
 const topT=(d,n)=>{const t=d.standings&&d.standings[0]&&d.standings[0].table;return t&&t[n]?t[n].team:null};
@@ -323,6 +343,47 @@ function drawYear(){
   try{history.replaceState(null,'','?year='+SEL.y+'&comp='+encodeURIComponent(SEL.c))}catch(e){}
   if(d.updatedAt)$('updated').textContent='最終更新 '+String(d.updatedAt).replace('T',' ').slice(0,16);
 }
+/* ---- 年度をまたいだ記録（2026-12。公式Web Phase 6 の一部）：history/〈年〉.json だけから作る ----
+ *  ・優勝回数：大会ごと（1部・2部・3部・Iリーグ・総理大臣杯など）。名前の変わった大学はまとめる（旧名を出す）
+ *  ・1部の順位の移り変わり：大学 × 年度。1部は順位、2部・3部は「2部」「3部」（グループに分かれた年は順位なし）
+ *  ・1部の通算成績：1部のすべての表の 勝・分・敗・得点・失点 の合計。勝点は 勝×3＋分 で数え直す（2段階の年の「予選の勝点をふくむ」は使わない） */
+const RENAME={'道都大学':'星槎道都大学','苫小牧駒澤大学':'北洋大学','北海道大学体育会':'北海道大学'};
+const uname=n=>{n=String(n||'').normalize('NFKC').replace(/\s+/g,'');return RENAME[n]||n;};
+const OLD={};Object.entries(RENAME).forEach(([o,n])=>{(OLD[n]=OLD[n]||[]).push(o);});
+const XK=[['L1','1部'],['L2','2部'],['L3','3部'],['IL','Iリーグ'],['PM','総理大臣杯'],['ROOKIE','新人戦']];
+let XS=QS.get('x')||'wins';
+// 1部などの最終の並び：最初の表（最終順位）→ まだ出ていないチームを、ほかの表の順に
+function finalOrder(c){const out=[],seen=new Set();for(const g of c.standings||[])for(const r of (g.table||[]).slice().sort((a,b)=>(a.rank||0)-(b.rank||0))){const u=uname(r.team&&r.team.name);if(u&&!seen.has(u)){seen.add(u);out.push(u);}}return out;}
+function drawXS(){
+  document.querySelectorAll('#xsTabs [data-x]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.x===XS)));
+  const ys=YEARS.slice().sort((a,b)=>a-b),comp=(y,k)=>(Y[y].competitions||[]).find(c=>key(c)===k);
+  let h='';
+  if(XS==='wins'){
+    h='<div class="xs-wins">'+XK.map(([k,lab])=>{const cnt={},yrs={};ys.forEach(y=>{const c=comp(y,k);if(!c||!c.finished&&c.finished!==undefined&&!c.champion)return;const w=c.champion||(c.finished&&topT(c,0));if(!w)return;const u=uname(w.name);cnt[u]=(cnt[u]||0)+1;(yrs[u]=yrs[u]||[]).push(y);});
+      const L=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja'));if(!L.length)return '';const mx=L[0][1];
+      const yk=ys.filter(y=>comp(y,k));return '<div class="xs-card"><h3>'+esc(lab)+' <small style="color:var(--muted);font-weight:700">'+yk[0]+(yk.length>1?'〜'+yk[yk.length-1]:'')+'</small></h3>'+L.map(([u,n])=>'<div class="xs-bar"><span title="'+esc(u)+'">'+esc(u)+'<small>'+yrs[u].join('・')+'</small></span><i style="width:'+Math.round(n/mx*100)+'%"></i><b>'+n+'</b></div>').join('')+'</div>';}).join('')+'</div>';
+  }else if(XS==='move'){
+    const div={},rk={};
+    ys.forEach(y=>{[['L1',1],['L2',2],['L3',3]].forEach(([k,d])=>{const c=comp(y,k);if(!c)return;const groups=(c.standings||[]).filter(g=>(g.table||[]).length),multi=groups.length>1&&!groups.some(g=>/最終|決勝|チャンピオン|上位/.test(g.group||''));
+      finalOrder(c).forEach((u,i)=>{(div[u]=div[u]||{})[y]=d;if(!multi)(rk[u]=rk[u]||{})[y]=i+1;});});});
+    const inL1=Object.keys(div).filter(u=>ys.some(y=>div[u][y]===1));
+    const score=u=>ys.reduce((a,y)=>a+(div[u][y]===1?100-(rk[u]&&rk[u][y]||50):0),0);
+    inL1.sort((a,b)=>score(b)-score(a));
+    h='<div class="xs-card tw"><table class="ht xs-mv"><thead><tr><th class="l">大学</th>'+ys.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead><tbody>'+inL1.map(u=>'<tr><td class="l">'+esc(u)+(OLD[u]?'<br><small style="color:var(--muted)">（旧 '+esc(OLD[u].join('・'))+'）</small>':'')+'</td>'+ys.map(y=>{const d=div[u][y],r=rk[u]&&rk[u][y];
+      return d===1?'<td class="dv1'+(r===1?' c1':'')+'"><span class="d1">'+(r||'')+'</span></td>':d?'<td><span class="d'+d+'">'+d+'部'+(r&&d<3?'<br>'+r+'位':'')+'</span></td>':'<td></td>';}).join('')+'</tr>').join('')+'</tbody></table></div>'+
+      '<p class="xs-key">数字は1部の順位（赤は優勝）。「2部」「3部」は、その年はその部だったこと。空欄は記録にのっていない年です。1部に1回でも入った大学だけを出しています。</p>';
+  }else{
+    const T={};ys.forEach(y=>{const c=comp(y,'L1');if(!c)return;const seen=new Set();
+      for(const g of c.standings||[])for(const r of g.table||[]){const u=uname(r.team&&r.team.name);const t=T[u]=T[u]||{u,s:new Set(),p:0,w:0,d:0,l:0,gf:0,ga:0,v:0};t.s.add(y);t.p+=+r.played||0;t.w+=+r.won||0;t.d+=+r.drawn||0;t.l+=+r.lost||0;t.gf+=+r.goalsFor||0;t.ga+=+r.goalsAgainst||0;}
+      const w=c.champion||(c.finished&&topT(c,0));if(w&&T[uname(w.name)])T[uname(w.name)].v++;});
+    const L=Object.values(T).map(t=>Object.assign(t,{pts:t.w*3+t.d})).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
+    h='<div class="xs-card tw"><table class="ht"><thead><tr><th>#</th><th class="l">大学</th><th>年数</th><th>優勝</th><th>勝点</th><th>試合</th><th>勝</th><th>分</th><th>敗</th><th>得点</th><th>失点</th><th>得失点差</th></tr></thead><tbody>'+
+      L.map((t,i)=>'<tr'+(i===0?' class="top1"':'')+'><td>'+(i+1)+'</td><td class="l">'+esc(t.u)+'</td><td>'+t.s.size+'</td><td>'+(t.v||'')+'</td><td class="pts">'+t.pts+'</td><td>'+t.p+'</td><td>'+t.w+'</td><td>'+t.d+'</td><td>'+t.l+'</td><td>'+t.gf+'</td><td>'+t.ga+'</td><td>'+(t.gf-t.ga>0?'+':'')+(t.gf-t.ga)+'</td></tr>').join('')+'</tbody></table></div>'+
+      '<p class="xs-key">'+ys[0]+'年度からの1部の試合の合計です。勝点は「勝ち3・引き分け1」で数え直しています（2段階の年の「予選の勝点をふくむ」勝点は使いません）。記録表にない試合（中止など）は入っていません。</p>';
+  }
+  $('xs').innerHTML=h||'<p class="empty">記録がありません。</p>';
+}
+$('xsTabs').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;XS=b.dataset.x;drawXS();try{const q=new URLSearchParams(location.search);q.set('x',XS);history.replaceState(null,'','?'+q)}catch(_){}};
 /* 試合の一覧からトーナメント表を作る：決勝から、両チームが勝ち上がってきた前の試合をたどる */
 function bracket(ms){
   const nm=t=>t&&t.name||'';
