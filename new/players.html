@@ -180,6 +180,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pl-filter label[hidden]{display:none}.pl-filter label{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
 .pl-filter input,.pl-filter select{width:100%;box-sizing:border-box;font:inherit;font-size:15px;min-height:44px;padding:6px 10px;background:#111;color:#fff;border:1px solid #444;border-radius:2px;min-width:0}
 @media(max-width:980px){.pl-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pl-filter label.q{grid-column:1/-1}}
+.favonly .ck{display:flex;align-items:center;gap:8px;min-height:44px;color:#fff;font-size:14px}.favonly input{width:20px;height:20px;min-height:0;accent-color:#FFC400}
+.pl-card .fv{color:#FFC400;margin-left:4px}
 .pl-count{font-size:13px;color:var(--muted);margin:0 0 10px}
 .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .pl-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--card,#1a1a1a);border:1px solid var(--line);border-left:4px solid var(--c,#444);padding:10px 12px;text-decoration:none;color:inherit;min-width:0}
@@ -226,6 +228,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <label>大会<select id="comp"><option value="">すべて</option></select></label>
     <label>大学<select id="club"><option value="">すべて</option></select></label>
     <label>ポジション<select id="pos"><option value="">すべて</option><option>GK</option><option>DF</option><option>MF</option><option>FW</option></select></label>
+    <label class="favonly" id="favBox" hidden><span>お気に入り</span><span class="ck"><input type="checkbox" id="favOnly"> ★ お気に入りの選手だけ</span></label>
     <label id="gradeBox" hidden>学年<select id="grade"><option value="">すべて</option><option value="1">1年</option><option value="2">2年</option><option value="3">3年</option><option value="4">4年</option></select></label>
   </form>
   <p class="pl-count" id="cnt" aria-live="polite">読み込み中…</p>
@@ -239,6 +242,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <nav><a href="./">トップ</a><a href="./results.html">大会記録</a><a href="./players.html">選手をさがす</a><a href="./stats.html">データセンター</a><a href="./videos.html">試合の映像</a><a href="./gallery.html">写真ギャラリー</a><a href="./privacy.html">プライバシーポリシー</a></nav>
   </div>
 </footer>
+<script src="./fav.js?v=20261202"></script>
 <script src="./en.js?v=20261201"></script>
 <script>
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -246,7 +250,7 @@ $('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open'
 /* 選手名鑑：公開している大会の名簿（../results/data/〈大会〉-roster.json）を年度ごとに集める。選手IDで1人にまとめる（同じ年度の複数の大会）
  *  名前・フリガナ・英語名（data/en.json。英語のページ）で探す。条件は URL に残す（共有できる）。カードは選手のページへ */
 const QS=new URLSearchParams(location.search),EN=!!(window.jufaEN&&jufaEN.on),PER=60;
-const S={q:QS.get('q')||'',season:QS.get('season')||'',comp:QS.get('comp')||'',club:QS.get('club')||'',pos:QS.get('pos')||'',grade:QS.get('grade')||''};
+const S={fav:QS.get('fav')||'',q:QS.get('q')||'',season:QS.get('season')||'',comp:QS.get('comp')||'',club:QS.get('club')||'',pos:QS.get('pos')||'',grade:QS.get('grade')||''};
 let COMPS=[],P=[],shown=PER;
 const getJSON=f=>fetch('../results/data/'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
 const kata=s=>String(s||'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'').toLowerCase();
@@ -273,13 +277,14 @@ async function loadSeason(){
 }
 function draw(){
   const q=kata(S.q);
-  const L=P.filter(p=>(!S.comp||p.comps.includes(S.comp))&&(!S.club||p.univ===S.club)&&(!S.pos||p.pos===S.pos)&&(!S.grade||String(p.grade)===S.grade)&&
+  const FV=window.JUFA_FAV?JUFA_FAV:null;$('favBox').hidden=!(FV&&FV.players().length);if($('favBox').hidden)S.fav='';$('favOnly').checked=!!S.fav;
+  const L=P.filter(p=>(!S.fav||FV.hasPlayer(p.teamId,p.name))&&(!S.comp||p.comps.includes(S.comp))&&(!S.club||p.univ===S.club)&&(!S.pos||p.pos===S.pos)&&(!S.grade||String(p.grade)===S.grade)&&
     (!q||kata(p.name).includes(q)||kata(p.kana).includes(q)||kata(p.en||'').includes(q)));
   $('cnt').textContent=EN?L.length+(L.length===1?' player':' players'):L.length+'人';
   $('list').innerHTML=L.length?L.slice(0,shown).map(p=>{const c=S.comp||p.comps[0],no=p.nos[c]||'',ph=photo(p.photo);
     return '<a class="pl-card" style="--c:'+esc(p.col||'#444')+'" href="./player.html?comp='+encodeURIComponent(c)+'&team='+encodeURIComponent(p.teamId)+'&name='+encodeURIComponent(p.name)+'">'+
       '<span class="pl-ph">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(\''+SIL.replace(/"/g,'&quot;')+'\'))">':SIL)+'</span>'+
-      '<span><span class="k">'+esc(p.kana)+'</span><b>'+esc(EN&&p.en&&p.en!==p.name?p.en:p.name)+'</b><span class="m">'+(no?'<span class="no">#'+esc(no)+'</span>':'')+(p.pos?'<span>'+esc(p.pos)+'</span>':'')+(p.grade?'<span>'+(EN?'Year '+esc(p.grade):esc(p.grade)+'年')+'</span>':'')+'</span><span class="m">'+esc(p.univ)+'</span></span></a>';}).join('')
+      '<span><span class="k">'+esc(p.kana)+'</span><b>'+esc(EN&&p.en&&p.en!==p.name?p.en:p.name)+(window.JUFA_FAV&&JUFA_FAV.hasPlayer(p.teamId,p.name)?'<span class="fv" aria-label="お気に入り">★</span>':'')+'</b><span class="m">'+(no?'<span class="no">#'+esc(no)+'</span>':'')+(p.pos?'<span>'+esc(p.pos)+'</span>':'')+(p.grade?'<span>'+(EN?'Year '+esc(p.grade):esc(p.grade)+'年')+'</span>':'')+'</span><span class="m">'+esc(p.univ)+'</span></span></a>';}).join('')
     :'<p class="empty">条件に合う選手がいません。条件を変えてください。</p>';
   $('more').hidden=L.length<=shown;
   save();
@@ -296,6 +301,7 @@ $('season').onchange=e=>{S.season=e.target.value;S.comp='';S.club='';loadSeason(
 ['comp','club','pos','grade'].forEach(k=>$(k).onchange=e=>{S[k]=e.target.value;shown=PER;draw();});
 let qt=0;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();shown=PER;draw();},150);};
 $('more').onclick=()=>{shown+=PER;draw();};
+$('favOnly').onchange=e=>{S.fav=e.target.checked?'1':'';shown=PER;draw();};
 </script>
 <script src="./hit.js"></script>
 </body>

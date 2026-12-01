@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- i18n:head -->
+<link rel="canonical" href="https://www.jufahokkaido.com/new/favorites.html">
+<link rel="alternate" hreflang="ja" href="https://www.jufahokkaido.com/new/favorites.html">
+<link rel="alternate" hreflang="en" href="https://www.jufahokkaido.com/new/en/favorites.html">
+<link rel="alternate" hreflang="x-default" href="https://www.jufahokkaido.com/new/favorites.html">
+<!-- /i18n:head -->
+<meta name="theme-color" content="#071b2e">
+<link rel="icon" href="../results/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../results/apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<title>お気に入り | 北海道学生サッカー連盟</title>
+<meta name="description" content="お気に入りのチーム・選手の次の試合と成績">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="北海道学生サッカー連盟">
+<meta property="og:title" content="お気に入り | 北海道学生サッカー連盟">
+<meta property="og:description" content="お気に入りのチーム・選手の次の試合と成績">
+<meta property="og:url" content="https://www.jufahokkaido.com/new/favorites.html">
+<meta property="og:image" content="https://www.jufahokkaido.com/new/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071b2e;--navy2:#0e2c48;--lime:#c5f26d;--ink:#141e28;--muted:#6b7a89;--line:#e3e8ee;--bg:#f4f6f8;--blue:#145ec9;--red:#c0392b;--num:"Barlow Condensed","Noto Sans JP",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{width:min(1100px,100% - 40px);margin:auto}
+.demo{background:#fff4d6;color:#7a5a00;font-size:12px;text-align:center;padding:7px 16px}
+.header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30}
+.head{height:62px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{height:46px;border-radius:8px;background:#fff;display:flex;align-items:center;flex:none;padding:4px 7px}
+.logo img{height:100%;width:auto;display:block}
+.brandname{font-size:15px;font-weight:900;line-height:1.25}
+.brandname small{display:block;font-family:var(--num);font-size:12px;color:#9fb8cc;letter-spacing:.04em;font-weight:600}
+.nav{display:flex;margin-left:auto;height:100%}
+.nav a{display:flex;align-items:center;padding:0 13px;font-size:13px;font-weight:700;color:#d2e0eb;border-bottom:3px solid transparent;transition:.15s}
+.nav a:hover,.nav a.on{color:#fff;border-bottom-color:var(--lime)}
+.menubtn{display:none;margin-left:auto;background:transparent;border:1px solid #ffffff33;color:#fff;border-radius:8px;padding:7px 11px;font-size:12px}
+.pagehead{background:var(--navy);color:#fff;border-top:1px solid #ffffff12}
+.pagehead .wrap{padding:30px 0 28px}
+.crumb{font-size:12px;color:#9fb8cc;margin-bottom:14px}
+.crumb a:hover{color:#fff;text-decoration:underline}
+.eyebrow{font-family:var(--num);font-size:13px;letter-spacing:.18em;color:var(--lime);font-weight:700}
+.pagehead h1{font-size:clamp(26px,4vw,40px);margin:4px 0 0;font-weight:900;letter-spacing:-.02em}
+.main{padding:32px 0 64px}
+.section{margin-top:44px}
+.section:first-child{margin-top:0}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sechead h2{margin:0;font-size:22px;font-weight:900;line-height:1.3}
+.sechead h2 small{display:block;font-family:var(--num);font-size:12px;letter-spacing:.16em;color:var(--blue);font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.empty{padding:22px;color:var(--muted);font-size:13px;margin:0;line-height:1.8}
+.note{font-size:12px;color:var(--muted);margin:9px 2px 0;line-height:1.7}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.chips::-webkit-scrollbar{display:none}
+.chips button,.chips a{flex:none;border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:30px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.chips [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cat{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);border:1px solid #c9daf2;padding:1px 7px;border-radius:3px;white-space:nowrap}
+.imp{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:2px 7px;border-radius:3px}
+.footer{background:var(--navy);color:#a5bccf;padding:36px 0 30px;font-size:12px}
+.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer strong{color:#fff;font-size:14px}
+.footer p{margin:8px 0 0;line-height:1.8}
+.footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.footer nav a:hover{color:var(--lime)}
+.sk{display:block;height:14px;margin:14px 18px;border-radius:6px;background:linear-gradient(90deg,#e9eef3 25%,#f5f8fa 50%,#e9eef3 75%);background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.jump a{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:30px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.jump a:hover{border-color:var(--ink);color:var(--ink)}
+.ov{display:grid;gap:14px}
+.ov article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.ov h3{margin:0 0 10px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:10px}
+.ov h3:before{content:"";width:4px;height:18px;background:var(--lime);border-radius:2px}
+.ov p{margin:0;font-size:14.5px;line-height:2}
+.ov p a,.ct p a{color:var(--blue);text-decoration:underline;word-break:break-all}
+.ov .lk{display:inline-block;margin-top:10px;font-size:13px;color:var(--blue);font-weight:700}
+.league+.league{margin-top:24px}
+.league h3{font-size:14px;font-weight:900;margin:0 0 10px;display:flex;gap:8px;align-items:baseline}
+.league h3 span{font-size:12px;color:var(--muted);font-weight:500}
+.clubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px} /* 1行に4つ（スマホは2つ） */
+.club{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;transition:.15s;min-width:0}
+.club:hover{border-color:var(--blue);transform:translateY(-2px)}
+.club .cv{--c:#145ec9;position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--c),var(--navy));overflow:hidden}
+.club .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.club .cv:not(.photo):after{content:"";position:absolute;right:-24px;top:-30px;width:110px;height:110px;border-radius:50%;border:16px solid #ffffff1f}
+.club>.crest{margin-top:-22px;position:relative;border:3px solid #fff;box-sizing:content-box}
+.club>.crest.img{background:#fff!important;border-radius:50%}
+.club div{min-width:0;width:100%;padding:6px 10px 12px}
+.club strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.club small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crest{--c:#145ec9;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none;box-shadow:inset 0 0 0 2.5px #ffffff38}
+.crest.two{font-size:12px;letter-spacing:-.05em}
+.crest.img{background:transparent!important;box-shadow:none!important;border-radius:0}
+.crest.img img{width:100%;height:100%;object-fit:contain;display:block}
+.crest{position:relative}
+.crest .bdg{position:absolute;right:-6px;bottom:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--lime);color:var(--navy);font:800 10px/16px var(--num);font-style:normal;letter-spacing:0;text-align:center;white-space:nowrap;box-shadow:0 0 0 1.5px #fff}
+.crest.xs .bdg{display:none}
+.crest.sm .bdg{min-width:14px;height:14px;padding:0 3px;font-size:9px;line-height:14px}
+.crest.xl .bdg{min-width:28px;height:24px;padding:0 7px;border-radius:12px;font-size:15px;line-height:24px;right:-8px;bottom:-2px}
+
+.docs a,.docs div{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:15px 20px;border-top:1px solid var(--line)}
+.docs>:first-child{border-top:0}
+.docs a:hover{background:#f6f9fc}
+.docs .ic{width:40px;height:40px;border-radius:9px;background:#eef3f7;display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:12px;color:var(--muted)}
+.docs .ic.pdf{background:#fdecea;color:var(--red)}
+.docs b{font-size:14.5px}
+.docs small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.6}
+.docs .go{color:var(--muted);font-size:13px}
+.ct{background:var(--navy);color:#fff;border-radius:16px;padding:26px 28px;display:grid;gap:18px}
+.ct h3{margin:0 0 6px;font-size:17px}
+.ct p{margin:0;font-size:14px;line-height:1.9;color:#c9d9e6}
+.ct p a{color:var(--lime)}
+.ct .btn{display:inline-block;margin-top:12px;background:var(--lime);color:var(--navy);font-weight:700;font-size:14px;padding:11px 22px;border-radius:30px}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:820px){.nav a{padding:0 8px;font-size:12px}}
+@media(max-width:680px){
+  .wrap{width:calc(100% - 32px)}
+  .head{height:56px}
+  .logo{height:36px;padding:3px 5px}
+  .brand{gap:8px}
+  .brandname{font-size:13px}
+  .menubtn{font-size:0;padding:6px 11px;flex:none}
+  .menubtn:before{content:"☰";font-size:18px;line-height:1}
+  .brandname small{font-size:12px;letter-spacing:0;white-space:normal;line-height:1.25}
+  .brandname{font-size:13px}
+  .menubtn{display:block}
+  .nav{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;background:var(--navy);padding:6px 16px 14px;height:auto;border-bottom:1px solid #ffffff1a}
+  .nav.open{display:flex}
+  .nav a{padding:13px 8px;border-bottom:1px solid #ffffff12}
+  .pagehead .wrap{padding:22px 0 22px}
+  .main{padding-top:22px}
+  .sechead h2{font-size:19px}
+  .ov article{padding:18px}
+  .clubs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .docs a,.docs div{padding:13px 14px;grid-template-columns:36px 1fr}
+  .docs .go{display:none}
+  .ct{padding:20px}
+  .ct .btn{display:block;text-align:center}
+}
+
+/* カードのエンブレムの丸を大きく（2026-10） */
+.club>.crest{width:76px;height:76px;margin-top:-40px;font-size:26px}
+.club>.crest.two{font-size:21px}
+.club>.crest .bdg{min-width:22px;height:20px;line-height:20px;font-size:12px;border-radius:10px}
+@media(max-width:680px){.club>.crest{width:60px;height:60px;margin-top:-32px;font-size:21px}.club>.crest.two{font-size:16px}}
+.decl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;line-height:1.85}
+.decl .dh{font-weight:900;font-size:1.15rem;text-align:center;padding:10px;margin:-18px -18px 14px;border-radius:14px 14px 0 0;background:var(--navy);color:#fff;letter-spacing:.06em}
+.decl h3{font-size:1rem;margin:16px 0 6px;color:var(--blue)}
+.decl p{margin:0 0 6px}.decl ul,.decl ol{margin:0;padding-left:1.4em}.decl li{margin:3px 0}
+.decl .src{text-align:right;color:var(--muted);font-size:max(12px,.85em);margin-top:12px}
+.offg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.offg h3{margin:0 0 8px;font-size:1rem;color:var(--blue)}
+.off{width:100%;border-collapse:collapse;table-layout:fixed}
+.off th,.off td{text-align:left;vertical-align:top;padding:7px 4px;border-top:1px solid var(--line);line-height:1.6}
+.off tr:first-child th,.off tr:first-child td{border-top:0}
+.off th{width:7em;color:var(--muted);font-weight:700;background:none;word-break:keep-all;overflow-wrap:anywhere;padding-right:10px}
+.off td small{display:block;color:var(--muted);font-size:max(12px,.85em)}
+@media (max-width:480px){.off th{width:6em;font-size:max(12px,.85em)}}
+.kj{display:flex;flex-wrap:wrap;gap:6px}.kj span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:max(12px,.9em)}
+/* 加盟団体一覧のカード：エンブレム × 大学名（写真なし） */
+.club.club2{flex-direction:row;align-items:center;text-align:left;gap:10px;padding:10px 12px}
+
+/* お気に入り */
+.fv-h{font-size:18px;font-weight:900;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.fv-h small{font-size:12px;color:var(--muted);font-weight:700}
+.fv-team{background:var(--card,#1a1a1a);border:1px solid var(--line);border-left:4px solid #FFC400;padding:14px}
+.fv-team .tt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fv-team .tt a{color:#fff;font-weight:900;font-size:18px;text-decoration:none}.fv-team .tt a:hover{text-decoration:underline}
+.fv-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:640px){.fv-g{grid-template-columns:minmax(0,1fr)}}
+.fv-c{display:block;background:#111;border:1px solid #333;padding:10px 12px;color:inherit;text-decoration:none;min-width:0}
+a.fv-c:hover{border-color:#666}
+.fv-c small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.fv-c b{display:block;font-size:16px;margin:2px 0;font-variant-numeric:tabular-nums}
+.fv-c span{display:block;font-size:12px;color:#cfd2d6;overflow-wrap:anywhere}
+.fv-list{display:grid;gap:8px}
+.fv-p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card,#1a1a1a);border:1px solid var(--line);padding:10px 12px}
+.fv-p a{color:#fff;text-decoration:none;font-weight:800;font-size:16px}.fv-p a:hover{text-decoration:underline}
+.fv-p .u{display:block;font-size:12px;color:var(--muted)}
+.fv-p .fv-st{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:#cfd2d6;margin-top:4px;font-variant-numeric:tabular-nums}
+.fv-p .fv-st b{color:#fff}
+.fv-x{font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:6px 12px;background:transparent;color:#ddd;border:1px solid #555;border-radius:999px;cursor:pointer}
+.fv-x:hover{border-color:#aaa}
+.fv-how{background:var(--card,#1a1a1a);border:1px solid var(--line);padding:14px 16px;line-height:1.9;font-size:14px}
+.fv-how a{color:#ff6b73;text-decoration:underline}
+</style>
+<link rel="stylesheet" href="./theme.css?v=20261130">
+<script src="./site.js?v=20261123a"></script>
+</head>
+<body>
+<header class="header">
+  <div class="wrap head">
+    <a href="./" class="brand"><span class="logo"><img src="./img/jufa-hokkaido.png" alt="JUFA Hokkaido" width="77" height="38"></span><span class="brandname">北海道学生サッカー連盟<small>Hokkaido University Football Association</small></span></a>
+    <button class="menubtn" id="menu" aria-controls="nav" aria-expanded="false">☰ メニュー</button>
+    <nav class="nav" id="nav">
+      <a href="./">トップ</a>
+      <a href="./news.html">お知らせ</a>
+      <a href="./results.html">日程・結果</a>
+      <a href="./results.html?tab=standings">順位・ランキング</a>
+      <a href="./history.html">歴代成績</a>
+      <a href="./info.html">大会情報</a>
+      <a href="./venues.html">会場案内</a>
+      <a href="./about.html">連盟について</a>
+    </nav>
+  </div>
+</header>
+<script src="./nav.js?v=20261202"></script>
+<section class="pagehead"><div class="wrap">
+  <div class="crumb"><a href="./">ホーム</a> ／ お気に入り</div>
+  <div class="eyebrow">MY FAVOURITES</div><h1>お気に入り</h1>
+</div></section>
+<main class="wrap main">
+  <div id="out"><p class="empty">読み込み中…</p></div>
+  <p class="note">お気に入りは、このスマホ・パソコンのブラウザにだけ覚えています。連盟には送られません。ほかのスマホ・パソコンでは、もう一度えらんでください。</p>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div><strong>北海道学生サッカー連盟</strong><p>試合の日程・結果・記録は、連盟の大会運営システムから自動で反映しています。</p></div>
+    <nav><a href="./">トップ</a><a href="./results.html">大会記録</a><a href="./players.html">選手をさがす</a><a href="./stats.html">データセンター</a><a href="./videos.html">試合の映像</a><a href="./gallery.html">写真ギャラリー</a><a href="./privacy.html">プライバシーポリシー</a></nav>
+  </div>
+</footer>
+<script src="./fav.js?v=20261202"></script>
+<script src="./en.js?v=20261201"></script>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* お気に入り（2026-12。公式Web Phase 3）：fav.js に覚えたチーム・選手を、今の年度の大会データで見せる
+ *  チーム：次の試合・前の試合・順位（大会ごと）／選手：今シーズンの出場・得点・アシスト・警告（公式記録の集計。なければ得点・アシストのランキング） */
+const EN=!!(window.jufaEN&&jufaEN.on),F=window.JUFA_FAV;
+const getJSON=f=>fetch('../results/data/'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
+const nm=s=>String(s||'').replace(/[\s　]/g,'');
+const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const jd=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');if(!m)return d||'';const x=new Date(d+'T00:00:00Z');return EN?x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}):(+m[2])+'月'+(+m[3])+'日（'+'日月火水木金土'[x.getUTCDay()]+'）';};
+let DATA=[];
+async function load(){
+  const cl=await getJSON('competitions.json');let comps=(cl.competitions||[]).filter(c=>c&&c.id&&!/-PRE$/.test(c.id));
+  const y=[...new Set(comps.map(c=>String(c.year||c.id.slice(0,4))))].sort().reverse()[0];comps=comps.filter(c=>String(c.year||c.id.slice(0,4))===y);
+  DATA=(await Promise.all(comps.map(c=>getJSON(encodeURIComponent(c.id)+'.json').then(d=>({c,d})).catch(()=>null)))).filter(Boolean);
+  if(EN){await jufaEN.ready;DATA.forEach(x=>jufaEN.data(x.d));}
+  draw();
+}
+function teamBlock(f){
+  // 同じチーム（ID）か、年度・大会がかわってIDがちがうときは同じ大学の同じ名前のチーム（セカンドなどのほかのチームは入れない）
+  const same=t=>t&&(t.id===f.id||(!!f.univ&&t.univ===f.univ&&!!f.name&&t.name===f.name));
+  const blocks=[];
+  for(const {c,d} of DATA){
+    const mine=(d.matches||[]).filter(m=>m.home&&m.away&&(same(m.home)||same(m.away)));if(!mine.length)continue;
+    const me=same(mine[0].home)?mine[0].home:mine[0].away,id=me.id,isH=m=>m.home.id===id;
+    const ord=mine.slice().sort((a,b)=>(a.date+(a.kickoff||'')).localeCompare(b.date+(b.kickoff||'')));
+    const next=ord.find(m=>!m.score&&(m.date||'9999')>=today()),last=ord.filter(m=>m.score).pop();
+    let rank=null;(d.groups||[]).forEach(g=>(g.table||[]).forEach(r=>{if(r.team.id===id)rank=r;}));
+    const ml=m=>'./results.html?comp='+encodeURIComponent(c.id)+'&match='+encodeURIComponent(m.matchId);
+    const opp=m=>isH(m)?m.away:m.home;
+    const res=m=>{const a=isH(m)?m.score.home:m.score.away,b=isH(m)?m.score.away:m.score.home;return (a>b?(EN?'W':'勝ち'):a<b?(EN?'L':'負け'):(EN?'D':'引き分け'))+' '+a+' - '+b;};
+    blocks.push('<div class="fv-team"><div class="tt"><a href="./team.html?comp='+encodeURIComponent(c.id)+'&team='+encodeURIComponent(id)+'">★ '+esc(me.name||me.short)+'</a><small style="color:var(--muted)">'+esc((d.competition&&d.competition.name)||c.name)+'</small></div><div class="fv-g">'+
+      (next?'<a class="fv-c" href="'+ml(next)+'"><small>次の試合</small><b>'+esc(jd(next.date))+(next.kickoff?' '+esc(next.kickoff):'')+'</b><span>vs '+esc(opp(next).short)+'　'+esc(next.venue||'')+'</span></a>':'<div class="fv-c"><small>次の試合</small><b>予定なし</b></div>')+
+      (last?'<a class="fv-c" href="'+ml(last)+'"><small>前の試合</small><b>'+esc(res(last))+'</b><span>vs '+esc(opp(last).short)+'　'+esc(jd(last.date))+'</span></a>':'<div class="fv-c"><small>前の試合</small><b>まだありません</b></div>')+
+      (rank&&+rank.played>0?'<a class="fv-c" href="./results.html?comp='+encodeURIComponent(c.id)+'&tab=standings"><small>順位</small><b>'+(EN?'#'+rank.rank:rank.rank+'位')+'</b><span>'+(EN?rank.points+' pts　'+rank.won+'W '+rank.drawn+'D '+rank.lost+'L':'勝点 '+rank.points+'　'+rank.won+'勝'+rank.drawn+'分'+rank.lost+'敗')+'</span></a>':'')+
+      '</div></div>');
+  }
+  return blocks.length?blocks.join(''):'<div class="fv-team"><div class="tt"><b>★ '+esc(f.name||f.short)+'</b></div><p class="empty">今年度の試合が見つかりません。</p></div>';
+}
+function playerStats(p){
+  const sameU=t=>t&&(t.univ||t.name)===p.univ;let s={apps:0,min:0,goals:0,assists:0,yc:0,rc:0,has:false,comp:p.comp,teamId:p.team};
+  for(const {c,d} of DATA){
+    let hit=false;
+    for(const st of (d.playerStats||[]).filter(t=>t.team.id===p.team||sameU(t.team))){const x=(st.players||[]).find(z=>nm(z.name)===nm(p.name));if(x){hit=true;s.has=true;s.comp=c.id;s.teamId=st.team.id;['apps','min','goals','assists','yc','rc'].forEach(k=>s[k]+=Number(x[k])||0);}}
+    if(!hit){const sc=(d.scorers||[]).find(r=>sameU(r.team)&&nm(r.name)===nm(p.name)),as=(d.assists||[]).find(r=>sameU(r.team)&&nm(r.name)===nm(p.name));if(sc||as){s.has=true;s.goals+=sc?sc.count:0;s.assists+=as?as.count:0;}}
+  }
+  return s;
+}
+function draw(){
+  if(!F){$('out').innerHTML='<p class="empty">このブラウザでは、お気に入りを使えません。</p>';return;}
+  const t=F.team(),ps=F.players();
+  let h='';
+  h+='<h2 class="fv-h">お気に入りのチーム</h2>'+(t?teamBlock(t):'<div class="fv-how">まだありません。チームのページの「<b>☆ お気に入りにする</b>」を押すと、こことトップページに、次の試合・前の試合・順位が出ます。<br><a href="./#clubs">加盟大学から選ぶ ›</a></div>');
+  h+='<h2 class="fv-h">お気に入りの選手 <small>'+ps.length+' / '+F.MAX+'</small></h2>';
+  if(!ps.length)h+='<div class="fv-how">まだありません。選手のページの「<b>☆ お気に入りの選手にする</b>」を押すと、ここに今シーズンの成績が出ます。<br><a href="./players.html">選手名鑑から探す ›</a></div>';
+  else h+='<div class="fv-list">'+ps.map((p,i)=>{const s=playerStats(p),shown=EN&&jufaEN.player?jufaEN.player(p.name,p.univ):p.name;
+    return '<div class="fv-p"><div><a href="./player.html?comp='+encodeURIComponent(s.comp||'')+'&team='+encodeURIComponent(s.teamId)+'&name='+encodeURIComponent(p.name)+'">'+esc(shown)+'</a><span class="u">'+esc(p.univ)+'</span>'+
+      (s.has?'<span class="fv-st">'+(s.apps?'<span>出場 <b>'+s.apps+'</b></span>':'')+(s.min?'<span>時間 <b>'+s.min+'</b></span>':'')+'<span>得点 <b>'+s.goals+'</b></span><span>アシスト <b>'+s.assists+'</b></span>'+(s.yc||s.rc?'<span>警告 <b>'+s.yc+'</b></span>':'')+'</span>':'<span class="fv-st">今シーズンの記録はまだありません</span>')+
+      '</div><button type="button" class="fv-x" data-i="'+i+'" aria-label="'+esc(shown)+'をお気に入りから外す">外す</button></div>';}).join('')+'</div>';
+  $('out').innerHTML=h;
+  $('out').querySelectorAll('.fv-x').forEach(b=>b.onclick=()=>{const p=ps[+b.dataset.i];if(p){F.removePlayer(p.team,p.name);}});
+}
+if(F)F.on(draw);
+load().catch(()=>{$('out').innerHTML='<p class="empty">読み込めませんでした。時間をおいて、もう一度開いてください。</p>';});
+</script>
+<script src="./hit.js"></script>
+</body>
+</html>

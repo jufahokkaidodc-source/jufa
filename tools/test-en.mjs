@@ -11,7 +11,7 @@ const eq = (a, b, m) => { if (a !== b) throw new Error(`${m}：${a} ≠ ${b}`); 
 const b = await chromium.launch();
 const page = async (url, w = 1280) => { const p = await b.newPage({ viewport: { width: w, height: 900 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.route(/fonts\.(googleapis|gstatic)|app\.jufahokkaido|youtube/, (r) => r.abort()); await p.goto(B + url); await p.waitForTimeout(2000); p.errs = errs; return p; };
-const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery'];
+const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery', 'favorites'];
 
 await t('T01 今の日本語のページ・URL はそのまま開ける（日本語のまま）', async () => {
   for (const pg of ['', 'results.html', 'results.html?tab=standings', 'team.html', 'news.html']) { const p = await page(pg); eq(await p.evaluate(() => document.documentElement.lang), 'ja', pg); if (p.errs.length) throw new Error(pg + '：' + p.errs[0]); await p.close(); }

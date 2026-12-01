@@ -140,6 +140,8 @@ button{cursor:pointer}
 ul.tl li[data-vt]{cursor:pointer}ul.tl li[data-vt]:hover{background:rgba(255,255,255,.05)}ul.tl li[data-vt] .min{color:#ff6b72;text-decoration:underline dotted;text-underline-offset:3px}
 .vyt{display:inline-block;margin:0 .6em;color:#ff6b72;font-weight:700;text-decoration:underline}
 .vbadge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--red,#D80019);border-radius:4px;padding:1px 6px;margin-right:6px}
+.mrow.isfav{box-shadow:inset 4px 0 0 #FFC400}
+tr.stand.isfav td{background:#FFC4001f}tr.stand.isfav td.rk{box-shadow:inset 4px 0 0 #FFC400}
 .rstag{display:inline-block;border:1px solid #ffffff59;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:1px 8px;margin-top:6px}
 .lvtag{display:inline-block;background:var(--red,#D80019);color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;margin-top:6px}
 .mrow .sc.pend{font-size:14px;font-weight:700;border:1px solid var(--line);color:var(--muted)}
@@ -364,6 +366,7 @@ a.h2r:hover .sc b{color:var(--red)}
 <link rel="stylesheet" href="./sponsor.css?v=20261201">
 <link rel="stylesheet" href="./brand-bg.css?v=20261130">
 <script src="./site.js?v=20261123a"></script>
+<script src="./fav.js?v=20261202"></script>
 <script src="./en.js?v=20261125a"></script>
 <style>
 /* 黒い背景（theme.css）の上での調整 */
@@ -738,6 +741,8 @@ async function drawPreview(m){
 }
 /* 会場名 → 会場案内（venues.html） */
 const venueLink=v=>v?'<a class="vlink" href="./venues.html?v='+encodeURIComponent(v)+'">'+esc(v)+' <small>会場案内</small></a>':'';
+/* お気に入りのチーム（fav.js。このスマホ・パソコンにだけ覚えたもの）：日程・結果と順位表で金色に */
+const favT=t=>!!(window.JUFA_FAV&&t&&JUFA_FAV.isTeam(t));
 /* 速報（確定前の試合だけ） */
 const liveOf=m=>!m.score&&window.JUFA_LIVE?JUFA_LIVE.of(m.matchId):null;
 function mRow(m){
@@ -752,7 +757,7 @@ function mRow(m){
   const lose=id=>m.score&&m.winner&&m.winner!==id?' lose':'';
   const vid=window.JUFA_VIDEO&&JUFA_VIDEO.of(m.matchId);
   const link=!!m.score||!!liveOf(m)||!!vid;
-  return '<div class="mrow'+(link?' link':'')+'"'+(link?' data-match="'+esc(m.matchId)+'" role="button" tabindex="0" aria-label="試合の詳細"':'')+'><span class="ko">'+esc(m.kickoff||'')+'</span>'+
+  return '<div class="mrow'+(link?' link':'')+(favT(m.home)||favT(m.away)?' isfav':'')+'"'+(link?' data-match="'+esc(m.matchId)+'" role="button" tabindex="0" aria-label="試合の詳細"':'')+'><span class="ko">'+esc(m.kickoff||'')+'</span>'+
     '<span class="tm h'+lose(m.home.id)+'">'+crest(m.home,'sm')+'<span>'+esc(m.home.short)+'</span></span>'+sc+
     '<span class="tm'+lose(m.away.id)+'">'+crest(m.away,'sm')+'<span>'+esc(m.away.short)+'</span></span>'+
     '<div class="meta">'+(vid?'<span class="vbadge">'+(m.score?'▶ 映像':'▶ 配信')+'</span>':'')+badges+meta+(link?'　<span class="go">試合詳細 ›</span>':'')+'</div></div>';
@@ -790,7 +795,7 @@ function rStandings(){
     const fp=g.table.some(r=>r.fairPlay!=null),rate=g.table.some(r=>r.pointsRate!=null);
     return (g.group?'<div class="sh"><h2>'+esc(g.group)+'</h2></div>':'<div style="height:14px"></div>')+'<div class="card scroll"><table class="tbl">'+
       '<tr><th>順位</th><th class="l">チーム</th><th>勝点</th><th>試合</th><th>勝</th><th>分</th><th>敗</th><th class="hide-sp">得点</th><th class="hide-sp">失点</th><th>得失点</th>'+(rate?'<th>勝点率</th>':'')+(fp?'<th>FP</th>':'')+'</tr>'+
-      g.table.map(r=>'<tr class="stand" style="--c:'+teamColor(r.team)+'"><td class="rk">'+r.rank+rkMove(DATA.rankPrev,r)+'</td><td class="l"><span class="tn">'+crest(r.team,'xs')+teamLink(r.team,r.team.short)+'</span></td><td class="pts">'+r.points+'</td><td>'+r.played+'</td><td>'+r.won+'</td><td>'+r.drawn+'</td><td>'+r.lost+'</td>'+
+      g.table.map(r=>'<tr class="stand'+(favT(r.team)?' isfav':'')+'" style="--c:'+teamColor(r.team)+'"><td class="rk">'+r.rank+rkMove(DATA.rankPrev,r)+'</td><td class="l"><span class="tn">'+crest(r.team,'xs')+teamLink(r.team,r.team.short)+'</span></td><td class="pts">'+r.points+'</td><td>'+r.played+'</td><td>'+r.won+'</td><td>'+r.drawn+'</td><td>'+r.lost+'</td>'+
         '<td class="hide-sp">'+r.goalsFor+'</td><td class="hide-sp">'+r.goalsAgainst+'</td><td>'+(r.goalDiff>0?'+':'')+r.goalDiff+'</td>'+(rate?'<td>'+(r.pointsRate??'')+'</td>':'')+(fp?'<td>'+(r.fairPlay??'')+'</td>':'')+'</tr>').join('')+
       '</table></div>'+(g.table.some(r=>r.note)?'<p class="note">'+g.table.filter(r=>r.note).map(r=>esc(r.team.short+'：'+r.note)).join('　')+'</p>':'');
   }).join('')+'<p class="note">順位は勝点・得失点差・総得点・当該チーム同士の勝敗の順で決めます（大会要項による）。</p>';
