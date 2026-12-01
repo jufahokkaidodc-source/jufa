@@ -17,7 +17,7 @@ const page = async (url, opt = {}, w = 1280) => { const p = await b.newPage({ vi
   await p.goto(B + url); await p.waitForFunction(() => !/読み込み中|Loading/.test(document.getElementById('up').textContent)); p.errs = errs; return p; };
 
 await t('U01 決まりがまだないとき：「準備しています」と出る（決まりを作って出さない）', async () => {
-  const p = await page('guide.html'); if (!/準備しています/.test(await p.textContent('#rules'))) throw new Error(await p.textContent('#rules'));
+  const p = await page('guide.html', { guide: { common: [], venues: {} } }); if (!/準備しています/.test(await p.textContent('#rules'))) throw new Error(await p.textContent('#rules'));
   eq(await p.$$eval('.gd-rule', (x) => x.length), 0, '決まりの数'); if (p.errs.length) throw new Error(p.errs[0]); await p.close();
 });
 await t('U02 これから2週間の試合が出て、会場の行き方・駐車場と、試合・会場案内へのリンク', async () => {
@@ -30,6 +30,9 @@ await t('U03 事務局が決まりを入れると、全体と会場ごとの決�
   const p0 = await page('guide.html', { up: 2 }); const vn = await p0.$eval('.gd-m .gd-v b', (x) => x.textContent); await p0.close();
   const p = await page('guide.html', { up: 2, guide: { updatedAt: '2027-04-01', common: [{ title: 'テストの決まり', text: '説明' }], venues: { [vn]: [{ title: '会場のテストの決まり' }] } } });
   eq(await p.$$eval('.gd-rule', (x) => x.length), 1, '全体の決まり'); if (!/会場のテストの決まり/.test(await p.textContent('#up'))) throw new Error('会場ごとの決まりが出ない'); await p.close();
+});
+await t('U06 今の data/guide.json の決まりが全部出る', async () => {
+  const g = await (await fetch(B + 'data/guide.json')).json(); const p = await page('guide.html'); eq(await p.$$eval('.gd-rule', (x) => x.length), g.common.length, '決まりの数'); await p.close();
 });
 await t('U04 試合がないときは、年間日程表へ案内', async () => {
   const p = await page('guide.html'); const x = await p.textContent('#up'); if (!/予定されている試合はありません|\.gd-m/.test(x) && !(await p.$('.gd-m'))) throw new Error(x); await p.close();
