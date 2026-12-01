@@ -423,5 +423,15 @@
 "順位表（全試合）": "League table (all matches)",
 "公式記録が確定した試合から": "From matches with a confirmed official record",
 "この大会は、公式記録が確定した試合がまだありません。": "No matches with a confirmed official record yet in this competition.",
-"くらべるチームがありません。": "No teams to compare."
+"くらべるチームがありません。": "No teams to compare.",
+"試合の映像 | 北海道学生サッカー連盟": "Videos | JUFA Hokkaido",
+"北海道の大学サッカーの試合の映像（ライブ配信・アーカイブ）": "Match videos (live streams and replays) of university football in Hokkaido.",
+"／ 試合の映像": "/ Videos",
+"種類": "Type",
+"ライブ配信": "Live stream",
+"アーカイブ": "Replay",
+"映像は、事務局・当番校が入れた YouTube・hudl のものです。カードを押すと、試合のページで映像と記録をいっしょに見られます。": "Videos are YouTube or hudl links added by the federation office and host universities. Open a card to watch the video together with the match record.",
+"条件に合う映像がありません。条件を変えてください。": "No videos match. Try different filters.",
+"この年度の映像は、まだありません。": "No videos for this season yet.",
+"試合の映像": "Match videos"
 }

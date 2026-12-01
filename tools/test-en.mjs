@@ -11,7 +11,7 @@ const eq = (a, b, m) => { if (a !== b) throw new Error(`${m}：${a} ≠ ${b}`); 
 const b = await chromium.launch();
 const page = async (url, w = 1280) => { const p = await b.newPage({ viewport: { width: w, height: 900 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.route(/fonts\.(googleapis|gstatic)|app\.jufahokkaido|youtube/, (r) => r.abort()); await p.goto(B + url); await p.waitForTimeout(2000); p.errs = errs; return p; };
-const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats'];
+const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos'];
 
 await t('T01 今の日本語のページ・URL はそのまま開ける（日本語のまま）', async () => {
   for (const pg of ['', 'results.html', 'results.html?tab=standings', 'team.html', 'news.html']) { const p = await page(pg); eq(await p.evaluate(() => document.documentElement.lang), 'ja', pg); if (p.errs.length) throw new Error(pg + '：' + p.errs[0]); await p.close(); }
@@ -28,7 +28,9 @@ await t('T09 英語のページの中のリンク・タブの切りかえは英�
   const p = await page('en/results.html?comp=2026-L1');
   const bad = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => /^(\.\/)?(results|index|team|news|about|player)\.html/.test(h)));
   if (bad.length) throw new Error('日本語のページへのリンク：' + bad.slice(0, 3).join(' '));
-  const tab = await p.$('a[href*="tab=standings"], button[data-tab="standings"], [data-t="standings"]'); if (tab) { await tab.click(); await p.waitForTimeout(1200); }
+  // 見えているタブ（メニューの中の、閉じている一覧のリンクではなく）
+  const tab = p.locator('#subtabs a[href*="tab=standings"]').first(); if (!(await tab.count())) throw new Error('順位表のタブがない'); await tab.click(); await p.waitForTimeout(1200);
+  if (!/tab=standings/.test(p.url())) throw new Error('タブが切りかわらない：' + p.url());
   if (!new URL(p.url()).pathname.startsWith('/new/en/')) throw new Error('URL が日本語のページにずれた：' + p.url()); await p.close();
 });
 await t('T09 前のリンク ?lang=en は英語のページへ（同じ大会のまま）', async () => {
