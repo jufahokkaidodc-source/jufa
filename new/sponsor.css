@@ -113,3 +113,8 @@
 /* テストデータの印 */
 .sp-sample{position:relative}
 .sp-sample::after{content:"SAMPLE";position:absolute;top:6px;right:6px;font:700 10px/1 sans-serif;letter-spacing:.1em;color:#fff;background:#D80019;padding:3px 5px;pointer-events:none}
+
+/* 大会記録のタブの上の Presented by（results.html） */
+.sp-tabbar{display:flex;justify-content:flex-end;margin:12px 0 -2px}
+.sp-tabbar .sp-pb{margin-left:0}
+@media(max-width:560px){.sp-tabbar .sp-pb{order:0;width:auto;margin:0}}

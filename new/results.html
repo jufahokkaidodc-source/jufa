@@ -354,6 +354,7 @@ a.h2r:hover .sc b{color:var(--red)}
 .langbtn{display:inline-block;float:right;margin:2px 0 6px 8px;padding:5px 12px;border:1px solid currentColor;border-radius:999px;font-size:12.5px;font-weight:700;color:inherit;text-decoration:none;opacity:.9}.langbtn:hover{opacity:1}
 </style>
 <link rel="stylesheet" href="./theme.css?v=20261130">
+<link rel="stylesheet" href="./sponsor.css?v=20261201">
 <link rel="stylesheet" href="./brand-bg.css?v=20261130">
 <script src="./site.js?v=20261123a"></script>
 <script src="./en.js?v=20261125a"></script>
@@ -446,6 +447,7 @@ a.h2r:hover .sc b{color:var(--red)}
 <script src="./brand-bg.js?v=20261130"></script>
 <script>JUFABG.init();</script>
 <script src="./live.js"></script>
+<script src="./sponsor.js?v=20261201"></script>
 <script src="./video.js"></script>
 <script src="./scorebug.js"></script>
 <script src="./telop.js"></script>
@@ -622,6 +624,7 @@ $('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open'
 function render(){
   const f={schedule:rSchedule,standings:rStandings,grid:rGrid,tournament:rTournament,scorers:()=>rRanking(DATA.scorers,'得点'),assists:()=>rRanking(DATA.assists,'アシスト'),cards:rCards,awards:rAwards,analysis:rAnalysis}[S.tab]||rSchedule;
   $('main').innerHTML=f();
+  spDecor();
   const on=(id,k)=>{const el=$(id);if(el)el.addEventListener('change',e=>{S[k]=e.target.value;render();});};
   on('roundSel','round');on('teamSel','team');on('cteamSel','cteam');on('hostSel','host');
   const ha=$('hostAll');if(ha)ha.addEventListener('change',e=>{S.hostAll=e.target.checked;if(S.hostAll&&!ALLM)loadAllMatches().then(render);else render();});
@@ -745,6 +748,32 @@ function mRow(m){
     '<span class="tm h'+lose(m.home.id)+'">'+crest(m.home,'sm')+'<span>'+esc(m.home.short)+'</span></span>'+sc+
     '<span class="tm'+lose(m.away.id)+'">'+crest(m.away,'sm')+'<span>'+esc(m.away.short)+'</span></span>'+
     '<div class="meta">'+(vid?'<span class="vbadge">'+(m.score?'▶ 映像':'▶ 配信')+'</span>':'')+badges+meta+(link?'　<span class="go">試合詳細 ›</span>':'')+'</div></div>';
+}
+
+/* ---------- スポンサー（sponsor.js。PHASE 2）：タブの上に Presented by、試合の詳細に MATCH DAY PARTNER ----------
+ *  順位表 → standings_detail、得点・アシストのランキング → ranking_detail、日程・結果 → home_schedule（トップと同じ枠）
+ *  試合の詳細 → match_day_partner（その試合 → 節 → 大会 → 期間中すべて の順に、いちばん合う契約）。いないときは何も出さない
+ *  スポンサーのデータが読めなくても、競技の情報はそのまま */
+let SP_OK=false;
+if(window.JUFA_SP)JUFA_SP.load().then(()=>{SP_OK=true;spDecor();}).catch(()=>{});
+function spDecor(){
+  if(!SP_OK||!window.JUFA_SP||!DATA)return;
+  try{
+    const SP=JUFA_SP,main=$('main');if(!main)return;
+    if(DETAIL&&S.match){
+      const m=DETAIL.match||{},el=$('spMD');
+      SP.ctx={comp:S.comp,match:m.matchId||''};
+      if(el)SP.matchDay(el,{comp:S.comp,round:m.round||'',match:m.matchId||''});
+      return;
+    }
+    SP.ctx={comp:S.comp};
+    const id={standings:'standings_detail',scorers:'ranking_detail',assists:'ranking_detail',schedule:'home_schedule'}[S.tab||'schedule'];
+    const old=main.querySelector(':scope>.sp-tabbar');if(old)old.remove();
+    if(!id||!SP.pick(id,{comp:S.comp}).length)return;
+    const bar=document.createElement('div');bar.className='sp-tabbar';
+    main.insertBefore(bar,main.firstChild);
+    SP.presentedBy(bar,id,{comp:S.comp});
+  }catch(e){}
 }
 
 /* ---------- 順位表 ---------- */
@@ -997,10 +1026,11 @@ function rMatch(){
   const game=tl+stx+ph+lu+pk+off+note;
   const tabs=started&&both?'<div class="mtabs" role="tablist">'+[['game','試合'],['data','対戦成績・データ']].map(([k,l])=>'<button type="button" role="tab" data-mt="'+k+'" aria-selected="'+(MTAB.t===k)+'" class="'+(MTAB.t===k?'on':'')+'">'+l+'</button>').join('')+'</div>':'';
   const body=!started?(both?data:'')+game:MTAB.t==='data'?data:(game||'<p class="note" style="margin-top:16px">まだ試合の記録はありません。</p>');
-  setMain('<a class="back" href="'+pageUrl(S.comp,S.tab)+'">‹ '+back+'に戻る</a>'+head+vbox+rec+tabs+body+'<div class="foot">'+esc(DATA.competition.name)+'　'+esc(m.matchId)+'</div>');
+  setMain('<a class="back" href="'+pageUrl(S.comp,S.tab)+'">‹ '+back+'に戻る</a>'+head+'<div id="spMD" hidden></div>'+vbox+rec+tabs+body+'<div class="foot">'+esc(DATA.competition.name)+'　'+esc(m.matchId)+'</div>');
   $('main').querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{MTAB.t=b.dataset.mt;rMatch()});
   if($('h2h'))drawH2H(m);
   if($('pre'))drawPreview(m);
+  spDecor();
 }
 let MTAB={id:'',t:'game'};
 
