@@ -1,6 +1,6 @@
 /* スポンサー（パートナー）の共通の部品と、データの読み込み・掲載の決め方・表示回数の計測
  *
- *  データ：./data/sponsors.json（2027年のシステムの「スポンサー管理」が、公開してよい項目だけを書き出す）
+ *  データ：../results/data/sponsors.json（2027年のシステムの「スポンサー管理」が、公開してよい項目だけを書き出す。ロゴは ../results/sponsors/）
  *          ?sample=1 のときだけ ./data/sponsors-sample.json（架空の企業の見本。SAMPLE の帯を出す）
  *  使い方：JUFA_SP.load().then(function(D){ ... JUFA_SP.topPartners(el) ... })
  *          読み込めなかったとき・スポンサーがいないときは、どの部品も何も出さない（試合の情報はそのまま動く）
@@ -22,7 +22,8 @@
 (function(){
   'use strict';
   var Q=new URLSearchParams(location.search),SAMPLE=Q.get('sample')==='1';
-  var SRC=SAMPLE?'./data/sponsors-sample.json':'./data/sponsors.json';
+  // 本物：2027年のシステムが results/data/ に書き出す（ほかの大会記録のデータと同じところ）
+  var SRC=SAMPLE?'./data/sponsors-sample.json':'../results/data/sponsors.json';
   // 計測の送り先（全体システム。アクセス数 hit.js と同じところ）。見本のときは送らない
   var BEACON='https://app.jufahokkaido.com/api/sp';
   var D=null,BYID={},P=null;
@@ -30,7 +31,8 @@
   // 外へのリンクは http(s) だけ（javascript: などは使わない）
   var safeUrl=function(u){u=String(u||'').trim();if(/^https?:\/\//i.test(u))return u;if(/^\.{0,2}\/[^\/]/.test(u)||/^[\w-]+\.html/.test(u))return u;return '';};
   // 日本時間の今日（YYYY-MM-DD）
-  var today=function(){var t=new Date(Date.now()+9*3600e3);return t.toISOString().slice(0,10);};
+  // ブラウザの日付と、データを書き出した日（data.today）の新しいほう（テスト用のシステムは日付を進めて動いているため。本番では同じ）
+  var today=function(){var t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),d=D&&D.today;return d&&d>t?d:t;};
 
   var SP={sample:SAMPLE,esc:esc,safeUrl:safeUrl};
   SP.load=function(){
