@@ -506,5 +506,17 @@
 "ボールに気をつけてください": "Watch out for the ball",
 "ピッチのそばでは、ボールが飛んでくることがあります。": "Balls may fly out near the pitch.",
 "天気の悪い日は、中止・延期を確かめてから": "Check for cancellations in bad weather",
-"中止・延期は、大会記録のページと、連盟のお知らせで知らせます。": "Cancellations and postponements are announced on the competition pages and in federation news."
+"中止・延期は、大会記録のページと、連盟のお知らせで知らせます。": "Cancellations and postponements are announced on the competition pages and in federation news.",
+"順位シミュレーター": "Table predictor",
+"順位シミュレーター | 北海道学生サッカー連盟": "Table Predictor | JUFA Hokkaido",
+"残りの試合の勝ち負けを選ぶと、順位がどう変わるかが分かります": "Pick results for the remaining matches and see how the table changes.",
+"／ 順位シミュレーター": "/ Table predictor",
+"グループ": "Group",
+"どこから": "Start from",
+"今の結果から": "Current results",
+"残りの試合の勝ち負け（点数も入れられます）を選ぶと、右の順位表がすぐ変わります。順位は、勝点 → 得失点差 → 総得点 → 当該チーム同士の成績 の順で決めています。それでも同じときは、フェアプレーポイント・くじ引きで決まるので、ここでは「同じ順位」と出します。": "Pick results (you can also enter scores) for the remaining matches and the table updates instantly. Positions are decided by points, goal difference, goals scored, then head-to-head. If still level, fair-play points or a draw of lots decide, so they are shown as level here.",
+"これは予想を楽しむためのもので、公式の順位ではありません。": "This is for fun predictions only and is not the official table.",
+"同じ順位（フェアプレー・くじで決定）": "Level (decided by fair play or lots)",
+"残りの試合はありません。「どこから」で、前の節から試せます。": "No remaining matches. Choose an earlier matchday in Start from.",
+"この大会は順位表がありません（トーナメントなど）。": "This competition has no table (e.g. knockout)."
 }

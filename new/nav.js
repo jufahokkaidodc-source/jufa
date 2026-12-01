@@ -10,7 +10,7 @@
   // [日本語, 英語, URL, 大会記録のタブ（トップでは選んでいる大会のページへ）]
   var G=[
     {k:'MATCHES',ja:'試合',items:[['日程・結果','Fixtures & Results',R,''],['トーナメント','Bracket',R+'?tab=tournament','tournament'],['年間日程表','Season calendar','./schedule.html'],['試合の映像','Match videos','./videos.html'],['写真ギャラリー','Photo gallery','./gallery.html'],['観戦ガイド','Matchday guide','./guide.html']]},
-    {k:'STANDINGS',ja:'順位',items:[['順位表','League table',R+'?tab=standings','standings'],['星取表','Results grid',R+'?tab=grid','grid'],['得点ランキング','Top scorers',R+'?tab=scorers','scorers'],['アシスト','Assists',R+'?tab=assists','assists'],['警告・退場','Discipline',R+'?tab=cards','cards'],['表彰','Awards',R+'?tab=awards','awards']]},
+    {k:'STANDINGS',ja:'順位',items:[['順位表','League table',R+'?tab=standings','standings'],['星取表','Results grid',R+'?tab=grid','grid'],['得点ランキング','Top scorers',R+'?tab=scorers','scorers'],['アシスト','Assists',R+'?tab=assists','assists'],['警告・退場','Discipline',R+'?tab=cards','cards'],['表彰','Awards',R+'?tab=awards','awards'],['順位シミュレーター','Table predictor','./simulator.html']]},
     {k:'PLAYERS',ja:'選手',items:[['選手名鑑','Player directory','./players.html'],['データセンター','Stats Centre','./stats.html'],['歴代成績','History','./history.html'],['★ お気に入り','★ My favourites','./favorites.html']]},
     {k:'NEWS',ja:'お知らせ',href:'./news.html',items:[['お知らせ','News','./news.html']]},
     {k:'ABOUT',ja:'連盟',items:[['連盟について','About us','./about.html'],['加盟大学','Member clubs','./#clubs'],['大会情報','Competitions','./info.html'],['会場案内','Venues','./venues.html'],['パートナー','Partners','./partners.html']]}
