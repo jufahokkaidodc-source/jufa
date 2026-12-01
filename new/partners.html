@@ -259,6 +259,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:860px){.sp-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sp-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}
 .sp-stat div{background:#fff;color:#111;padding:16px}
+.sp-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--card,#1a1a1a);border:1px solid var(--line);padding:18px}
+.sp-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#ddd}
+.sp-form label b{color:#ff4d57;font-size:11px;margin-left:4px}
+.sp-form input,.sp-form textarea{font:inherit;font-size:15px;min-height:44px;padding:8px 10px;background:#111;color:#fff;border:1px solid #555;border-radius:2px}
+.sp-form .w{grid-column:1/-1}.sp-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sp-form .ck{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400;line-height:1.7}.sp-form .ck input{min-height:0;width:20px;height:20px;flex:none;margin-top:3px}.sp-form .ck a{color:#ff4d57}
+.sp-form .msg{margin:8px 0 0;font-size:14px}.sp-form .msg.ng{color:#ff6b6b}.sp-form .msg.ok{color:#7bd389;font-weight:700}
+@media(max-width:560px){.sp-form{grid-template-columns:1fr}}
 .sp-stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:34px}
 .sp-stat small{display:block;color:#666;font-size:12px}
 /* キャリア */
@@ -386,10 +394,35 @@ function viewBecome(D){
   h+=sec('05 ACTIVATION','掲載・活用の例','<div class="sp-chips">'+['ホームページ掲載','試合速報への掲載','SNS画像への掲載','ライブ配信への掲載','企業紹介記事','キャリア支援','大会・表彰への協賛'].map(x=>'<span class="sp-chip">'+x+'</span>').join('')+'</div>');
   h+='<div id="voice"></div>';
   h+=sec('06 PARTNERSHIP FLOW','掲載までの流れ','<div class="sp-flow">'+['お問い合わせ','ヒアリング','協賛内容の提案','契約締結','素材の提供','掲載開始','協賛効果報告'].map(x=>'<div>'+x+'</div>').join('')+'</div>');
-  h+=sec('07 CONTACT','お問い合わせ','<div class="sp-links">'+(doc?'<a href="'+esc(doc)+'" target="_blank" rel="noopener" data-spdoc="1">協賛資料を見る ↓</a>':'')+'<a href="'+esc(ct)+'">お問い合わせ ›</a></div>');
+  const form=b.form!==false&&!SP.sample?'<form class="sp-form" id="inq" novalidate><p class="note" style="margin:0 0 10px">協賛・パートナーについてのお問い合わせは、こちらからどうぞ。連盟の担当から、メールでご連絡します。</p>'+
+    '<label>会社名・団体名 <b>必須</b><input name="company" maxlength="100" autocomplete="organization" required></label>'+
+    '<label>お名前 <b>必須</b><input name="person" maxlength="60" autocomplete="name" required></label>'+
+    '<label>メールアドレス <b>必須</b><input name="email" type="email" maxlength="120" autocomplete="email" required></label>'+
+    '<label>電話番号<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>'+
+    '<label class="w">お問い合わせの内容 <b>必須</b><textarea name="message" rows="5" maxlength="2000" required></textarea></label>'+
+    '<label class="hp" aria-hidden="true">ウェブサイト<input name="website" tabindex="-1" autocomplete="off"></label>'+
+    '<label class="ck w"><input type="checkbox" name="agree"> <span>入れた内容は、このお問い合わせへの返事のためだけに使います（<a href="./privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）。同意して送ります</span></label>'+
+    '<div class="w"><button class="sp-btn p" type="submit" style="width:100%;justify-content:center">送る</button><p class="msg" id="inqMsg" role="status" aria-live="polite"></p></div></form>':'';
+  h+=sec('07 CONTACT','お問い合わせ',form+'<div class="sp-links" style="margin-top:12px">'+(doc?'<a href="'+esc(doc)+'" target="_blank" rel="noopener" data-spdoc="1">協賛資料を見る ↓</a>':'')+'<a href="'+esc(ct)+'">'+(form?'連盟の連絡先 ›':'お問い合わせ ›')+'</a></div>');
   MAIN.innerHTML=h;
+  if($('inq'))wireInquiry($('inq'));
   const v=(D.stories||[]).filter(x=>x.category==='PARTNER INTERVIEW'&&SP.get(x.sponsor));
   if(v.length){$('voice').innerHTML=sec('PARTNER VOICE','パートナー企業の声','<div class="sp-stories">'+v.slice(0,3).map(SP.storyCard).join('')+'</div>');}
+}
+/* 協賛の問い合わせ：全体システム（app.jufahokkaido.com）に送る。いたずら対策：見えない欄・開いてから送るまでの時間 */
+const INQ_API='https://app.jufahokkaido.com/api/sp-inquiry',INQ_T=Date.now();
+function wireInquiry(f){
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();const m=$('inqMsg'),btn=f.querySelector('button[type=submit]');
+    const v=Object.fromEntries(new FormData(f).entries());v.agree=f.agree.checked;v.t=INQ_T;
+    if(!v.company||!v.person||!v.email||!v.message){m.textContent='必須のところを入れてください';m.className='msg ng';return;}
+    if(!v.agree){m.textContent='個人情報の取り扱いに同意してください';m.className='msg ng';return;}
+    btn.disabled=true;m.textContent='送っています…';m.className='msg';
+    try{const r=await fetch(INQ_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.ok)throw new Error(d.message||'送れませんでした。時間をおいて、もう一度お試しください');
+      f.innerHTML='<p class="msg ok" role="status">'+esc(d.message||'お問い合わせを受け付けました。')+'</p>';}
+    catch(err){m.textContent=err.message;m.className='msg ng';btn.disabled=false;}
+  });
 }
 SP.load().then(D=>{
   if(Q.get('id'))viewProfile(D,Q.get('id'));
