@@ -14,12 +14,12 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const NEW = path.join(ROOT, 'new');
 const SITE = 'https://www.jufahokkaido.com/new/';
 // 英語のページを作るページ（en.js の PAGES と同じ）
-export const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery', 'favorites', 'guide'];
+export const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery', 'favorites', 'guide', 'simulator', 'selection'];
 // 中身（記事・紹介文など）が日本語だけのことがあるページ：上に一言出す
 const JA_CONTENT = { news: 'News articles are published in Japanese. Some articles may not be available in English.', team: 'Club profiles and news are provided by each university and may be in Japanese only.',
   about: 'Some content on this page is available in Japanese only.', info: 'Competition regulations are in Japanese. The Japanese version is the official text.',
   partners: 'Company information is provided by each partner and may be in Japanese only.', career: 'Company and recruitment information may be in Japanese only.',
-  privacy: 'This is a reference translation. The Japanese version is the official text.', venues: 'Venue notes may be in Japanese only.' };
+  privacy: 'This is a reference translation. The Japanese version is the official text.', venues: 'Venue notes may be in Japanese only.', selection: 'Tournament and player information is in Japanese only.' };
 const JP = /[぀-ヿ一-鿿]/;
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
