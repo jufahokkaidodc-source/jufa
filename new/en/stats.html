@@ -179,48 +179,69 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* 加盟団体一覧のカード：エンブレム × 大学名（写真なし） */
 .club.club2{flex-direction:row;align-items:center;text-align:left;gap:10px;padding:10px 12px}
 
-/* データセンター */
+/* データセンター（Stats Centre。仕様 v1.1） */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.dc-filter{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:var(--card,#1a1a1a);border:1px solid var(--line);padding:14px;margin-bottom:12px}
-.dc-filter label{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
-.dc-filter label[hidden]{display:none}
-.dc-filter label.w2{grid-column:span 2}
-.dc-filter input,.dc-filter select{width:100%;box-sizing:border-box;font:inherit;font-size:15px;min-height:44px;padding:6px 10px;background:#111;color:#fff;border:1px solid #444;border-radius:2px;min-width:0}
-@media(max-width:980px){.dc-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dc-filter label.w2{grid-column:1/-1}}
-.dc-tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
-.dc-tabs button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;background:transparent;color:#fff;border:1px solid #555;border-radius:999px;cursor:pointer}
+.dc-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:10px;background:var(--card,#1a1a1a);border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}
+@media(max-width:700px){.dc-top{grid-template-columns:minmax(0,1fr)}}
+.dc-top label,.dc-filter label{min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.dc-top select,.dc-filter select,.dc-filter input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;min-height:44px;padding:6px 10px;background:#111;color:#fff;border:1px solid #444;border-radius:2px;min-width:0}
+.dc-filter input[type=checkbox]{width:20px;min-height:0;height:20px;vertical-align:middle;accent-color:#D80019}
+.dc-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px;position:sticky;top:0;z-index:5;background:var(--bg,#0b0b0b)}
+.dc-tabs::-webkit-scrollbar{display:none}
+.dc-tabs button{flex:none;font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:8px 16px;background:transparent;color:#ddd;border:1px solid #555;border-radius:999px;cursor:pointer;white-space:nowrap}
 .dc-tabs button[aria-selected="true"]{background:#fff;color:#000;border-color:#fff}
 .dc-cov{font-size:13px;color:#cfd2d6;background:#1f1f1f;border-left:3px solid #D80019;padding:8px 12px;margin:0 0 12px;line-height:1.7}
-.dc-cov a{color:#ff6b73;text-decoration:underline}
+.dc-cov small{color:#aaa}.dc-note{font-size:13px;color:#FFC400;margin:0 0 10px}
+.dc-sec{margin:0 0 26px}.dc-sec h2{font-size:18px;font-weight:900;margin:0 0 10px}.dc-sec h2 small{display:block;font-family:var(--num);font-size:12px;letter-spacing:.16em;color:#ff4d57}
+.dc-kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:0 0 22px}
+.dc-kpi div{background:var(--card,#1a1a1a);border:1px solid var(--line);padding:10px 12px}.dc-kpi small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.dc-kpi b{font-family:var(--num);font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.dc-kpi b small{display:inline;font-size:14px}
+.dc-leads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.dc-lead{background:var(--card,#1a1a1a);border:1px solid var(--line);padding:10px 12px;min-width:0}
+.dc-lead h3{font-size:14px;margin:0 0 6px}.dc-lead h3 small{font-size:11px;color:var(--muted)}
+.dc-lead ol{list-style:none;margin:0;padding:0}
+.dc-lead li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0 6px 8px;border-bottom:1px solid #2a2a2a;box-shadow:inset 3px 0 0 var(--c,#666)}
+.dc-lead li .r{font-family:var(--num);font-weight:800;color:var(--muted);text-align:right}
+.dc-lead li .n{min-width:0;overflow-wrap:anywhere}.dc-lead li .n a{color:#fff;font-weight:700;text-decoration:none}.dc-lead li .n a:hover{text-decoration:underline}
+.dc-lead li .n small{display:block;font-size:11px;color:var(--muted)}
+.dc-lead li b{font-family:var(--num);font-size:20px;font-variant-numeric:tabular-nums}
+.dc-lead .more{display:inline-block;margin-top:6px;font-size:13px;color:#ff6b73;font-weight:700}
+.dc-bars{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}.dc-bars th{text-align:left;font-weight:700;padding:4px 8px 4px 0;width:1%;min-width:5em;max-width:10em;overflow-wrap:anywhere;line-height:1.3}
+.dc-bars td{padding:4px 0}.dc-bars .bar{display:block;height:12px;background:#2a2a2a;border-radius:2px}.dc-bars .bar i{display:block;height:100%;background:#D80019;border-radius:2px}
+.dc-bars td.v{text-align:right;padding-left:8px;font-family:var(--num);font-weight:800;white-space:nowrap;width:1%}.dc-bars td.v small{font-family:inherit;font-weight:400;color:var(--muted);margin-left:6px;font-size:11px}
 .dc-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);background:var(--card,#1a1a1a)}
-.dc-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:760px}
+.dc-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .dc-t th,.dc-t td{padding:9px 8px;border-bottom:1px solid #2c2c2c;text-align:right;white-space:nowrap}
-.dc-t th{font-size:12px;color:var(--muted);font-weight:700;position:sticky;top:0;background:#151515}
-.dc-t th button{font:inherit;color:inherit;background:none;border:0;padding:4px 2px;cursor:pointer;min-height:32px}
-.dc-t th[aria-sort] button{color:#fff}
-.dc-t th[aria-sort="descending"] button::after{content:" ▼";font-size:10px}
-.dc-t th[aria-sort="ascending"] button::after{content:" ▲";font-size:10px}
-.dc-t td.l,.dc-t th.l{text-align:left}
-.dc-t td.nm{position:sticky;left:0;background:#1a1a1a;max-width:11em;overflow:hidden;text-overflow:ellipsis}
-.dc-t th.nm{left:0;z-index:1}
+.dc-t th{font-size:12px;color:var(--muted);font-weight:700;background:#151515}
+.dc-t th button{font:inherit;color:#fff;background:none;border:0;padding:4px 2px;cursor:pointer;min-height:32px}
+.dc-t th button[aria-sort="descending"]::after{content:" ▼";font-size:10px}.dc-t th button[aria-sort="ascending"]::after{content:" ▲";font-size:10px}
+.dc-t .l{text-align:left}.dc-t .wrap{white-space:normal;min-width:16em}
+.dc-t td.nm{position:sticky;left:0;background:#1a1a1a;max-width:11em;overflow:hidden;text-overflow:ellipsis}.dc-t th.nm{position:sticky;left:0;z-index:1}
+.dc-t td.cc{box-shadow:inset 4px 0 0 var(--c,#666)}
 .dc-t td.nm a{color:#fff;text-decoration:none;font-weight:700}.dc-t td.nm a:hover{text-decoration:underline}
-.dc-t td.rk{color:var(--muted);width:2.5em}
-.dc-t td.hl{font-weight:800;color:#fff}
-.dc-t small{display:block;color:var(--muted);font-size:11px;font-weight:400}
-.dc-more{display:block;margin:14px auto 0;min-height:48px;padding:10px 24px;font:inherit;font-weight:700;background:transparent;color:#fff;border:1px solid #555;border-radius:2px;cursor:pointer}
-.dc-cmp{max-width:820px;margin:0 auto;background:var(--card,#1a1a1a);border:1px solid var(--line);padding:14px}
-.dc-cmp .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
-.dc-cmp .r{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #2c2c2c;font-variant-numeric:tabular-nums}
+.dc-t td.rk{color:var(--muted)}.dc-t td.hl{font-weight:800;color:#fff}
+.dc-t .cmp{font:inherit;font-weight:800;min-width:36px;min-height:32px;background:transparent;color:#ddd;border:1px solid #555;border-radius:4px;cursor:pointer}
+.dc-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.dc-chips button{font:inherit;font-weight:700;font-size:13px;min-height:40px;padding:6px 14px;background:transparent;color:#ddd;border:1px solid #555;border-radius:999px;cursor:pointer}
+.dc-chips button[aria-pressed="true"]{background:#D80019;border-color:#D80019;color:#fff}
+.fm{display:inline-block;font-style:normal;min-width:1.6em;text-align:center;margin-right:2px;font-size:12px;padding:1px 3px;border-radius:3px;background:#444}
+.fm.W{background:#2e7d32}.fm.L{background:#555}.fm.D{background:#666}
+.dc-filter{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:var(--card,#1a1a1a);border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}
+.dc-filter label.w2{grid-column:span 2}
+@media(max-width:980px){.dc-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dc-filter label.w2{grid-column:1/-1}}
+.dc-def{font-size:13px;color:#cfd2d6;margin:0 0 6px;line-height:1.7}.draft{display:inline-block;font-size:11px;font-weight:800;padding:1px 6px;border-radius:3px;background:#FFC400;color:#222}
+.dc-n{font-size:13px;color:var(--muted);margin:0 0 6px}
+.dc-pg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.dc-pg button{font:inherit;min-width:40px;min-height:40px;background:transparent;color:#ddd;border:1px solid #555;border-radius:4px;cursor:pointer}.dc-pg button[aria-current="page"]{background:#fff;color:#000}
+.dc-cmp{max-width:820px;background:var(--card,#1a1a1a);border:1px solid var(--line);padding:14px}
+.dc-cmp .key{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;margin-bottom:8px}
+.dc-cmp .key span{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}.dc-cmp .key span:last-child{justify-content:flex-end;text-align:right}
+.dc-cmp .key i{width:10px;height:10px;border-radius:2px;flex:none}.dc-cmp .key a{color:#fff}.dc-cmp .key small{width:100%;font-size:11px;color:var(--muted);font-weight:400}
+.dc-cmp .r{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #2c2c2c;font-variant-numeric:tabular-nums}
 .dc-cmp .r b{font-size:18px;font-family:var(--num);text-align:center}
-.dc-cmp .r b.lo{color:var(--muted)}
 .dc-cmp .lb{font-size:12px;color:#cfd2d6;text-align:center;margin-bottom:4px}
-.dc-cmp .bars{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.dc-cmp .bars span{height:8px;background:#2a2a2a;display:flex;border-radius:4px;overflow:hidden}
-.dc-cmp .bars span:first-child{justify-content:flex-end}
-.dc-cmp .bars i{display:block;height:100%;border-radius:4px}
-.dc-cmp .key{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:6px}
-.dc-cmp .key span{display:flex;align-items:center;gap:6px;min-width:0}
-.dc-cmp .key i{width:10px;height:10px;border-radius:2px;flex:none}
+.dc-cmp .bars{display:grid;grid-template-columns:1fr 1fr;gap:4px}.dc-cmp .bars span{height:8px;background:#2a2a2a;display:flex;border-radius:4px;overflow:hidden}.dc-cmp .bars span:first-child{justify-content:flex-end}.dc-cmp .bars i{display:block;height:100%;border-radius:4px}
+.dc-h2h{margin:0;padding-left:1.2em;line-height:2}.dc-h2h a{color:#fff}
+.dc-rules{line-height:1.9;font-size:14px;color:#cfd2d6}
 </style>
 <link rel="stylesheet" href="./theme.css?v=20261130">
 <script src="./site.js?v=20261123a"></script>
@@ -245,22 +266,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="./nav.js?v=20261202"></script>
 <section class="pagehead"><div class="wrap">
   <div class="crumb"><a href="./">Home</a> / Stats Centre</div>
-  <div class="eyebrow">STATS</div><h1>Stats Centre</h1>
+  <div class="eyebrow">STATS CENTRE</div><h1>Stats Centre</h1>
 </div></section>
 <main class="wrap main">
-  <form class="dc-filter" id="flt" onsubmit="return false">
-    <label class="w2">Competition<select id="comp"></select></label>
-    <label class="w2 pv">Name<input type="search" id="q" autocomplete="off" placeholder="e.g. Sato"></label>
-    <label class="pv">Club<select id="club"><option value="">All</option></select></label>
-    <label class="pv">Position<select id="pos"><option value="">All</option><option>GK</option><option>DF</option><option>MF</option><option>FW</option></select></label>
-    <label class="pv">Minutes played<select id="min"><option value="0">Any</option><option value="90">90+ min</option><option value="270">270+ min</option><option value="450">450+ min</option><option value="900">900+ min</option></select></label>
-    <label class="tv" hidden>Team 1<select id="t1"></select></label>
-    <label class="tv" hidden>Team 2<select id="t2"></select></label>
-  </form>
-  <div class="dc-tabs" role="tablist"><button type="button" role="tab" data-v="players">Player stats</button><button type="button" role="tab" data-v="teams">Compare teams</button></div>
-  <p class="dc-cov" id="cov" hidden></p>
+  <form class="dc-top" id="bar" onsubmit="return false"></form>
+  <div class="dc-tabs" id="tabs" role="tablist" aria-label="Stats Centre"></div>
   <div id="out"><p class="empty">Loading…</p></div>
-  <p class="note">Appearances, minutes, goals, assists, cautions and dismissals are counted automatically from matches with a confirmed official record (minutes exclude additional time). Live (provisional) data is not included.</p>
+  <p class="note">All figures are calculated automatically from the official records and match reports published by the federation's competition system. See the Methodology tab for the rules.</p>
 </main>
 <footer class="footer">
   <div class="wrap">
@@ -270,101 +282,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </footer>
 <script src="./i18n/en.js?v=20261201"></script>
 <script src="./en.js?v=20261201"></script>
-<script>
-const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))});
-/* データセンター（2026-12。公式Web Phase 2）
- *  大会ごとのデータ（../results/data/〈大会〉.json）の playerStats（公式記録が確定した試合の集計）と順位表から
- *  ・選手の成績：並べかえ（見出しを押す）・大学・ポジション・最低出場時間・名前でしぼる
- *  ・チームをくらべる：2チームの成績（順位表）と、公式記録の試合の数字
- *  条件は URL に残す。速報（確定前）は使わない */
-const QS=new URLSearchParams(location.search),EN=!!(window.jufaEN&&jufaEN.on),PER=50;
-const S={comp:QS.get('comp')||'',v:QS.get('v')==='teams'?'teams':'players',q:QS.get('q')||'',club:QS.get('club')||'',pos:QS.get('pos')||'',min:QS.get('min')||'0',sort:QS.get('sort')||'goals',dir:QS.get('dir')==='asc'?'asc':'desc',t1:QS.get('t1')||'',t2:QS.get('t2')||''};
-let D=null,P=[],shown=PER;
-const getJSON=f=>fetch('../results/data/'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
-const kata=s=>String(s||'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'').toLowerCase();
-const DEF={comp:'',v:'players',q:'',club:'',pos:'',min:'0',sort:'goals',dir:'desc',t1:'',t2:''};
-function save(){const q=new URLSearchParams();Object.entries(S).forEach(([k,v])=>{if(v&&v!==DEF[k])q.set(k,v);});history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));}
-const COLS=[['apps','出場'],['starts','先発'],['min','時間'],['goals','得点'],['assists','アシスト'],['ga','得点+アシスト'],['g90','90分あたりの得点'],['yc','警告'],['rc','退場']];
-async function load(){
-  $('out').innerHTML='<p class="empty">読み込み中…</p>';
-  D=await getJSON(encodeURIComponent(S.comp)+'.json');
-  if(EN){await jufaEN.ready;jufaEN.data(D);}
-  P=[];for(const st of D.playerStats||[])for(const p of st.players||[]){
-    P.push(Object.assign({},p,{team:st.team,ga:(p.goals||0)+(p.assists||0),g90:p.min>0?(p.goals||0)*90/p.min:0}));}
-  const teams=(D.playerStats||[]).map(t=>t.team).concat(((D.groups||[])[0]||{table:[]}).table.map(r=>r.team)).filter((t,i,a)=>t&&a.findIndex(x=>x.id===t.id)===i);
-  $('club').innerHTML='<option value="">すべて</option>'+[...new Set(P.map(p=>p.team.short))].sort((a,b)=>a.localeCompare(b,'ja')).map(u=>'<option'+(u===S.club?' selected':'')+'>'+esc(u)+'</option>').join('');
-  const tbl=[].concat(...(D.groups||[]).map(g=>g.table||[]));
-  const ord=tbl.length?tbl.map(r=>r.team):teams;
-  if(!ord.some(t=>t.id===S.t1))S.t1=(ord[0]||{}).id||'';if(!ord.some(t=>t.id===S.t2)||S.t2===S.t1)S.t2=(ord.find(t=>t.id!==S.t1)||{}).id||'';
-  const opt=v=>ord.map(t=>'<option value="'+esc(t.id)+'"'+(t.id===v?' selected':'')+'>'+esc(t.name||t.short)+'</option>').join('');
-  $('t1').innerHTML=opt(S.t1);$('t2').innerHTML=opt(S.t2);
-  shown=PER;draw();
-}
-function cov(){
-  const done=(D.matches||[]).filter(m=>m.score&&m.status==='finished').length;
-  const rec=new Set();(D.playerStats||[]).forEach(t=>(t.games||[]).forEach(g=>{if(g.rec)rec.add(g.id);}));
-  $('cov').hidden=false;
-  $('cov').innerHTML=EN?'Player stats come from <b>'+rec.size+'</b> of '+done+' finished matches (matches with a confirmed official record). <a href="./results.html?comp='+encodeURIComponent(S.comp)+'&tab=scorers">Top scorers (all matches) ›</a>'
-    :'選手の成績は、終わった '+done+' 試合のうち、公式記録が確定した <b>'+rec.size+'</b> 試合から集計しています。'+(rec.size<done?'試合報告だけの試合の得点は、<a href="./results.html?comp='+encodeURIComponent(S.comp)+'&tab=scorers">得点ランキング（全試合）</a>で見られます。':'');
-  return rec.size;
-}
-function draw(){
-  document.querySelectorAll('.dc-tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===S.v)));
-  document.querySelectorAll('.pv').forEach(e=>e.hidden=S.v!=='players');document.querySelectorAll('.tv').forEach(e=>e.hidden=S.v!=='teams');
-  const n=cov();
-  if(S.v==='teams')drawTeams(n);else drawPlayers(n);
-  save();
-}
-function drawPlayers(n){
-  if(!n){$('out').innerHTML='<p class="empty">この大会は、公式記録が確定した試合がまだありません。</p>';return;}
-  const q=kata(S.q),mn=Number(S.min)||0;
-  const L=P.filter(p=>(!S.club||p.team.short===S.club)&&(!S.pos||p.pos===S.pos)&&(p.min||0)>=mn&&(!q||kata(p.name).includes(q)||kata(p.kana||'').includes(q)))
-    .sort((a,b)=>{const d=(Number(b[S.sort])||0)-(Number(a[S.sort])||0);return (S.dir==='asc'?-d:d)||(b.goals-a.goals)||(b.min-a.min);});
-  const fmt=(k,v)=>k==='g90'?(v?v.toFixed(2):'0.00'):v||0;
-  const th=COLS.map(([k,l])=>'<th'+(S.sort===k?' aria-sort="'+(S.dir==='asc'?'ascending':'descending')+'"':'')+'><button type="button" data-sort="'+k+'">'+l+'</button></th>').join('');
-  const rows=L.slice(0,shown).map((p,i)=>'<tr><td class="rk">'+(i+1)+'</td><td class="l nm"><a href="./player.html?comp='+encodeURIComponent(S.comp)+'&team='+encodeURIComponent(p.team.id)+'&name='+encodeURIComponent(p.name)+'">'+esc(p.name)+'</a></td><td class="l">'+esc(p.team.short)+'</td><td class="l">'+esc(p.pos||'')+'</td>'+
-    COLS.map(([k])=>'<td'+(k===S.sort?' class="hl"':'')+'>'+fmt(k,p[k])+'</td>').join('')+'</tr>').join('');
-  $('out').innerHTML=(L.length?'<div class="dc-tw"><table class="dc-t"><caption class="sr">選手の成績</caption><thead><tr><th class="l">#</th><th class="l nm">選手</th><th class="l">大学</th><th class="l">ポジション</th>'+th+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    (L.length>shown?'<button type="button" class="dc-more" id="more">もっと見る</button>':''):'<p class="empty">条件に合う選手がいません。条件を変えてください。</p>');
-  $('out').querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{const k=b.dataset.sort;if(S.sort===k)S.dir=S.dir==='asc'?'desc':'asc';else{S.sort=k;S.dir='desc';}draw();});
-  if($('more'))$('more').onclick=()=>{shown+=PER;draw();};
-}
-function drawTeams(){
-  const tbl=[].concat(...(D.groups||[]).map(g=>g.table||[]));
-  const T=[S.t1,S.t2].map(id=>{const r=tbl.find(x=>x.team.id===id)||{},st=(D.playerStats||[]).find(x=>x.team.id===id)||{games:[],players:[]};
-    const g=(st.games||[]).filter(x=>x.rec),pl=st.players||[];
-    const team=r.team||st.team||{id,short:id,name:id};
-    return {team,r,rec:g.length,cs:g.filter(x=>x.ga===0).length,yc:pl.reduce((a,p)=>a+(p.yc||0),0),rc:pl.reduce((a,p)=>a+(p.rc||0),0),used:pl.filter(p=>p.apps>0).length,
-      sc:[...pl].sort((a,b)=>b.goals-a.goals)[0]};});
-  if(!T[0].team.id||!T[1].team.id){$('out').innerHTML='<p class="empty">くらべるチームがありません。</p>';return;}
-  const col=['#D80019','#1976D2'];
-  const per=(x,k)=>x.r.played?(x.r[k]/x.r.played):0;
-  const rows=[['順位',x=>x.r.rank,1,1],['勝点',x=>x.r.points],['試合',x=>x.r.played],['勝',x=>x.r.won],['分',x=>x.r.drawn],['負',x=>x.r.lost,1],['得点',x=>x.r.goalsFor],['失点',x=>x.r.goalsAgainst,1],['得失点差',x=>x.r.goalDiff],
-    ['1試合あたりの得点',x=>+per(x,'goalsFor').toFixed(2)],['1試合あたりの失点',x=>+per(x,'goalsAgainst').toFixed(2),1]]
-    .filter(([,f])=>T.some(x=>f(x)!=null));
-  const rows2=[['公式記録の試合',x=>x.rec],['無失点の試合',x=>x.cs],['出場した選手',x=>x.used],['警告',x=>x.yc,1],['退場',x=>x.rc,1]];
-  const line=([l,f,low,nobar])=>{const a=f(T[0])??'―',b=f(T[1])??'―',na=Number(a)||0,nb=Number(b)||0,mx=Math.max(Math.abs(na),Math.abs(nb),1);
-    const better=low?(na<nb?0:nb<na?1:-1):(na>nb?0:nb>na?1:-1);
-    return '<div class="r"><b class="'+(better===1?'lo':'')+'">'+esc(a)+'</b><div><div class="lb">'+l+'</div>'+(nobar?'':'<div class="bars"><span><i style="width:'+Math.round(Math.abs(na)/mx*100)+'%;background:'+col[0]+'"></i></span><span><i style="width:'+Math.round(Math.abs(nb)/mx*100)+'%;background:'+col[1]+'"></i></span></div>')+'</div><b class="'+(better===0?'lo':'')+'">'+esc(b)+'</b></div>';};
-  const key='<div class="key">'+T.map((x,i)=>'<span><i style="background:'+col[i]+'"></i>'+esc(x.team.name||x.team.short)+'</span>').join('')+'</div>';
-  const top=T.map(x=>x.sc&&x.sc.goals?esc(x.team.short)+'：'+esc(x.sc.name)+'（'+x.sc.goals+'）':'').filter(Boolean).join('　');
-  $('out').innerHTML='<div class="dc-cmp">'+key+(tbl.length?'<h3 class="lb" style="font-size:13px;margin:6px 0">順位表（全試合）</h3>'+rows.map(line).join(''):'')+
-    '<h3 class="lb" style="font-size:13px;margin:14px 0 6px">公式記録が確定した試合から</h3>'+rows2.map(line).join('')+(top?'<p class="note">チームの得点王（公式記録の試合）：'+top+'</p>':'')+'</div>';
-}
-getJSON('competitions.json').then(async d=>{
-  let C=(d.competitions||[]).filter(c=>c&&c.id&&!/-PRE$/.test(c.id));
-  if(EN){await jufaEN.ready;jufaEN.data(d);}
-  if(!C.some(c=>c.id===S.comp))S.comp=(C[0]||{}).id||'';
-  $('comp').innerHTML=C.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===S.comp?' selected':'')+'>'+esc(c.name)+'</option>').join('');
-  $('q').value=S.q;$('pos').value=S.pos;$('min').value=S.min;
-  await load();
-}).catch(()=>{$('out').innerHTML='<p class="empty">読み込めませんでした。時間をおいて、もう一度開いてください。</p>';});
-$('comp').onchange=e=>{S.comp=e.target.value;S.club='';S.t1='';S.t2='';load().catch(()=>{$('out').innerHTML='<p class="empty">読み込めませんでした。</p>';});};
-['club','pos','min','t1','t2'].forEach(k=>$(k).onchange=e=>{S[k]=e.target.value;shown=PER;draw();});
-let qt=0;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();shown=PER;draw();},150);};
-document.querySelectorAll('.dc-tabs button').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;draw();});
-</script>
+<script src="./statlib.js?v=20261202"></script>
+<script src="./stats-app.js?v=20261202"></script>
 <script src="./hit.js"></script>
 </body>
 </html>
