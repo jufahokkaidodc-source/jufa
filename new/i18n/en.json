@@ -525,5 +525,18 @@
 "年数": "Seasons",
 "数字は1部の順位（赤は優勝）。「2部」「3部」は、その年はその部だったこと。空欄は記録にのっていない年です。1部に1回でも入った大学だけを出しています。": "Numbers are Division 1 positions (red = champions). '2部'/'3部' mean the club was in Division 2/3 that season. Blank = no record. Only clubs that have played in Division 1 are shown.",
 "記録がありません。": "No records.",
-"残りの試合の勝ち負け（点数も入れられます）を選ぶと、「予想の順位表」がすぐ変わります。順位は、勝点 → 得失点差 → 総得点 → 当該チーム同士の成績 の順で決めています。それでも同じときは、フェアプレーポイント・くじ引きで決まるので、ここでは「同じ順位」と出します。": "Pick results (you can also enter scores) for the remaining matches and the predicted table updates instantly. Positions are decided by points, goal difference, goals scored, then head-to-head. If still level, fair-play points or a draw of lots decide, so they are shown as level here."
+"残りの試合の勝ち負け（点数も入れられます）を選ぶと、「予想の順位表」がすぐ変わります。順位は、勝点 → 得失点差 → 総得点 → 当該チーム同士の成績 の順で決めています。それでも同じときは、フェアプレーポイント・くじ引きで決まるので、ここでは「同じ順位」と出します。": "Pick results (you can also enter scores) for the remaining matches and the predicted table updates instantly. Positions are decided by points, goal difference, goals scored, then head-to-head. If still level, fair-play points or a draw of lots decide, so they are shown as level here.",
+"学生選抜": "Hokkaido selection",
+"学生選抜 | 北海道学生サッカー連盟": "Hokkaido Selection | JUFA Hokkaido",
+"北海道選抜（デンソーカップチャレンジサッカー）のメンバー・試合結果": "Hokkaido selection team (DENSO CUP Challenge Soccer): squad and results.",
+"／ 学生選抜": "/ Hokkaido selection",
+"選手は、番号・ポジション・名前・大学・学年だけを出しています。写真は、本人の同意があるものだけを出します。": "Only number, position, name, university and year are shown for players. Photos are shown only with the player's consent.",
+"試合結果": "Results",
+"最終順位": "Final standings",
+"メンバー": "Squad",
+"スタッフ": "Staff",
+"勝ち": "W",
+"負け": "L",
+"引き分け": "D",
+"まだ記録がありません。": "No records yet."
 }
