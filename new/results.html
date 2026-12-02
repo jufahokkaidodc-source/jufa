@@ -115,7 +115,8 @@ button{cursor:pointer}
 .mrow .sc small{display:block;font-family:"Noto Sans JP";font-size:12px;font-weight:500;color:var(--muted)}
 .mrow .sc.live{background:var(--red,#D80019);color:#fff}
 .mrow .sc.live small{display:block;font-size:12px;font-weight:700;margin-top:2px}
-.mvid{margin:14px auto 4px;max-width:880px}
+/* 映像の大きさ：画面の幅いっぱい（最大1600px）。ただし映像の全体が画面の高さに入る大きさまで。せまい画面では、ふつうの幅 */
+.mvid{--mvw:max(min(1600px,100vw - 48px,(100svh - 150px) * 16 / 9),min(100%,640px));width:var(--mvw);max-width:none;margin:14px 0 4px calc(50% - var(--mvw) / 2)}
 .mvid h2{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mvid h2 .lvtag{margin:0}
 .vframe{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
