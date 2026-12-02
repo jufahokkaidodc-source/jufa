@@ -23,7 +23,7 @@ await t('P02 名前（カタカナ・ひらがな）で探せて、条件が URL
   await p.fill('#q', 'た'); await p.waitForTimeout(400); const s = await st(p);
   if (!(s.n > 0 && s.n < all)) throw new Error('た：' + s.n); if (!/q=%E3%81%9F/.test(s.q)) throw new Error('URL ' + s.q);
   await p.selectOption('#pos', 'GK'); const g = await st(p); if (!(g.n > 0 && g.n < s.n) || !/pos=GK/.test(g.q)) throw new Error('GK ' + JSON.stringify(g));
-  const pos = await p.$$eval('.pl-card .m', (a) => a.filter((_, i) => i % 2 === 0).map((x) => x.textContent)); if (!pos.every((x) => /GK/.test(x))) throw new Error('GK でない選手');
+  const pos = await p.$$eval('.pl-card', (a) => a.map((x) => x.querySelectorAll('.m:not(.st)')[0].textContent)); if (!pos.every((x) => /GK/.test(x))) throw new Error('GK でない選手');
   await p.close();
 });
 await t('P03 URL の条件で開くと、同じ結果になる（共有できる）', async () => {
@@ -32,8 +32,8 @@ await t('P03 URL の条件で開くと、同じ結果になる（共有できる
 });
 await t('P04 大学でしぼる・カードは選手のページ（大会・チーム・名前つき）へ', async () => {
   const p = await page('players.html'); const u = await p.$$eval('#club option', (o) => o[1].value); await p.selectOption('#club', u);
-  const us = await p.$$eval('.pl-card .m', (a) => a.filter((_, i) => i % 2 === 1).map((x) => x.textContent)); if (!us.every((x) => x === u)) throw new Error('ほかの大学がまじる');
-  const h = await p.getAttribute('.pl-card', 'href'); if (!/^\.\/player\.html\?comp=[^&]+&team=[^&]+&name=/.test(h)) throw new Error(h); await p.close();
+  const us = await p.$$eval('.pl-card', (a) => a.map((x) => x.querySelectorAll('.m:not(.st)')[1].textContent)); if (!us.every((x) => x === u)) throw new Error('ほかの大学がまじる');
+  const h = await p.getAttribute('.pl-card', 'href'); if (!/^\.\/player\.html\?id=[^&]+&comp=[^&]+&team=[^&]+&name=/.test(h)) throw new Error(h); await p.close();
 });
 await t('P05 条件に合わないときは、そう書く', async () => {
   const p = await page('players.html?q=zzzzzz'); eq((await st(p)).n, 0, '人数'); if (!(await p.$('.empty'))) throw new Error('案内なし'); await p.close();

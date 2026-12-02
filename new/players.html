@@ -182,6 +182,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:980px){.pl-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pl-filter label.q{grid-column:1/-1}}
 .favonly .ck{display:flex;align-items:center;gap:8px;min-height:44px;color:#fff;font-size:14px}.favonly input{width:20px;height:20px;min-height:0;accent-color:#FFC400}
 .pl-card .fv{color:#FFC400;margin-left:4px}
+.pl-card .m.st{color:#fff;font-variant-numeric:tabular-nums}.pl-card .m.st span{background:#2a2a2a;padding:0 6px;border-radius:3px}
 .pl-count{font-size:13px;color:var(--muted);margin:0 0 10px}
 .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .pl-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--card,#1a1a1a);border:1px solid var(--line);border-left:4px solid var(--c,#444);padding:10px 12px;text-decoration:none;color:inherit;min-width:0}
@@ -229,6 +230,9 @@ button{font:inherit;color:inherit;cursor:pointer}
     <label>大学<select id="club"><option value="">すべて</option></select></label>
     <label>ポジション<select id="pos"><option value="">すべて</option><option>GK</option><option>DF</option><option>MF</option><option>FW</option></select></label>
     <label class="favonly" id="favBox" hidden><span>お気に入り</span><span class="ck"><input type="checkbox" id="favOnly"> ★ お気に入りの選手だけ</span></label>
+    <label id="schoolBox" hidden>出身校<select id="school"><option value="">すべて</option></select></label>
+    <label>記録<select id="has"><option value="">すべて</option><option value="app">出場あり</option><option value="goal">得点あり</option></select></label>
+    <label>並び順<select id="sort"><option value="">大学・背番号</option><option value="name">名前（フリガナ）</option><option value="app">出場が多い</option><option value="g">得点が多い</option><option value="min">出場時間が多い</option></select></label>
     <label id="gradeBox" hidden>学年<select id="grade"><option value="">すべて</option><option value="1">1年</option><option value="2">2年</option><option value="3">3年</option><option value="4">4年</option></select></label>
   </form>
   <p class="pl-count" id="cnt" aria-live="polite">読み込み中…</p>
@@ -243,6 +247,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </footer>
 <script src="./fav.js?v=20261202"></script>
+<script src="./statlib.js?v=20261202"></script>
 <script src="./en.js?v=20261201"></script>
 <script>
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -250,8 +255,9 @@ $('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open'
 /* 選手名鑑：公開している大会の名簿（../results/data/〈大会〉-roster.json）を年度ごとに集める。選手IDで1人にまとめる（同じ年度の複数の大会）
  *  名前・フリガナ・英語名（data/en.json。英語のページ）で探す。条件は URL に残す（共有できる）。カードは選手のページへ */
 const QS=new URLSearchParams(location.search),EN=!!(window.jufaEN&&jufaEN.on),PER=60;
-const S={fav:QS.get('fav')||'',q:QS.get('q')||'',season:QS.get('season')||'',comp:QS.get('comp')||'',club:QS.get('club')||'',pos:QS.get('pos')||'',grade:QS.get('grade')||''};
-let COMPS=[],P=[],shown=PER;
+const S={fav:QS.get('fav')||'',q:QS.get('q')||'',season:QS.get('season')||'',comp:QS.get('comp')||'',club:QS.get('club')||'',pos:QS.get('pos')||'',grade:QS.get('grade')||'',school:QS.get('school')||'',has:QS.get('has')||'',sort:QS.get('sort')||''};
+let COMPS=[],P=[],shown=PER,STS=null;
+const stOf=p=>{const X=STS&&STS.players[p.id];if(!X)return null;return S.comp?X.byComp[S.comp]||null:X.total;};
 const getJSON=f=>fetch('../results/data/'+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
 const kata=s=>String(s||'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s　]/g,'').toLowerCase();
 const photo=u=>{u=String(u||'').trim();const d=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);if(d)return 'https://app.jufahokkaido.com/img/drive/'+d[1]+'?sz=w200';return /^https:\/\//i.test(u)?u:'';};
@@ -268,6 +274,10 @@ async function loadSeason(){
         if(!o.comps.includes(c.id))o.comps.push(c.id);if(p.no)o.nos[c.id]=p.no;if(!o.photo&&p.photo)o.photo=p.photo;if(!o.grade&&p.grade)o.grade=p.grade;}}}
   P=Object.values(by).sort((a,b)=>a.univ.localeCompare(b.univ,'ja')||(Number(a.nos[a.comps[0]])||999)-(Number(b.nos[b.comps[0]])||999));
   if(EN){await jufaEN.ready;P.forEach(p=>{p.en=jufaEN.player(p.name,p.univ);});}
+  // 成績（statlib.js：公式記録・試合報告から同じ計算）。大会をえらんだときは、その大会の成績
+  try{STS=window.JUFA_STATS?await JUFA_STATS.season(S.season):null;}catch(e){STS=null;}
+  const schools=[...new Set(P.map(p=>p.school).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));$('schoolBox').hidden=!schools.length;
+  $('school').innerHTML='<option value="">すべて</option>'+schools.map(x=>'<option'+(x===S.school?' selected':'')+'>'+esc(x)+'</option>').join('');if(!schools.includes(S.school))S.school='';
   $('gradeBox').hidden=!P.some(p=>p.grade);if($('gradeBox').hidden)S.grade='';
   $('comp').innerHTML='<option value="">すべて</option>'+comps.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===S.comp?' selected':'')+'>'+esc(c.name.replace(/^\d{4}年度\s*(第\d+回)?/,''))+'</option>').join('');
   const unis=[...new Set(P.map(p=>p.univ))].sort((a,b)=>a.localeCompare(b,'ja'));
@@ -278,13 +288,16 @@ async function loadSeason(){
 function draw(){
   const q=kata(S.q);
   const FV=window.JUFA_FAV?JUFA_FAV:null;$('favBox').hidden=!(FV&&FV.players().length);if($('favBox').hidden)S.fav='';$('favOnly').checked=!!S.fav;
-  const L=P.filter(p=>(!S.fav||FV.hasPlayer(p.teamId,p.name))&&(!S.comp||p.comps.includes(S.comp))&&(!S.club||p.univ===S.club)&&(!S.pos||p.pos===S.pos)&&(!S.grade||String(p.grade)===S.grade)&&
-    (!q||kata(p.name).includes(q)||kata(p.kana).includes(q)||kata(p.en||'').includes(q)));
+  const L=P.filter(p=>(!S.fav||FV.hasPlayer(p.teamId,p.name))&&(!S.comp||p.comps.includes(S.comp))&&(!S.club||p.univ===S.club)&&(!S.pos||p.pos===S.pos)&&(!S.grade||String(p.grade)===S.grade)&&(!S.school||p.school===S.school)&&(!S.has||(()=>{const o=stOf(p);return S.has==='app'?!!(o&&o.app>0):!!(o&&o.g>0);})())&&
+    (!q||kata(p.name).includes(q)||kata(p.kana).includes(q)||kata(p.en||'').includes(q)||kata(p.school).includes(q)));
+  // 並び順：記録のない（null）は後ろ。同じ値は大学・背番号の順のまま
+  if(S.sort==='name')L.sort((a,b)=>(a.kana||a.name).localeCompare(b.kana||b.name,'ja'));
+  else if(S.sort){const v=p=>{const o=stOf(p);return o&&o[S.sort]!=null?o[S.sort]:null;};L.sort((a,b)=>{const x=v(a),y=v(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return y-x;});}
   $('cnt').textContent=EN?L.length+(L.length===1?' player':' players'):L.length+'人';
   $('list').innerHTML=L.length?L.slice(0,shown).map(p=>{const c=S.comp||p.comps[0],no=p.nos[c]||'',ph=photo(p.photo);
-    return '<a class="pl-card" style="--c:'+esc(p.col||'#444')+'" href="./player.html?comp='+encodeURIComponent(c)+'&team='+encodeURIComponent(p.teamId)+'&name='+encodeURIComponent(p.name)+'">'+
+    return '<a class="pl-card" style="--c:'+esc(p.col||'#444')+'" href="./player.html?id='+encodeURIComponent(p.id)+'&comp='+encodeURIComponent(c)+'&team='+encodeURIComponent(p.teamId)+'&name='+encodeURIComponent(p.name)+'">'+
       '<span class="pl-ph">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(\''+SIL.replace(/"/g,'&quot;')+'\'))">':SIL)+'</span>'+
-      '<span><span class="k">'+esc(p.kana)+'</span><b>'+esc(EN&&p.en&&p.en!==p.name?p.en:p.name)+(window.JUFA_FAV&&JUFA_FAV.hasPlayer(p.teamId,p.name)?'<span class="fv" aria-label="お気に入り">★</span>':'')+'</b><span class="m">'+(no?'<span class="no">#'+esc(no)+'</span>':'')+(p.pos?'<span>'+esc(p.pos)+'</span>':'')+(p.grade?'<span>'+(EN?'Year '+esc(p.grade):esc(p.grade)+'年')+'</span>':'')+'</span><span class="m">'+esc(p.univ)+'</span></span></a>';}).join('')
+      '<span><span class="k">'+esc(p.kana)+'</span><b>'+esc(EN&&p.en&&p.en!==p.name?p.en:p.name)+(window.JUFA_FAV&&JUFA_FAV.hasPlayer(p.teamId,p.name)?'<span class="fv" aria-label="お気に入り">★</span>':'')+'</b><span class="m">'+(no?'<span class="no">#'+esc(no)+'</span>':'')+(p.pos?'<span>'+esc(p.pos)+'</span>':'')+(p.grade?'<span>'+(EN?'Year '+esc(p.grade):esc(p.grade)+'年')+'</span>':'')+'</span><span class="m">'+esc(p.univ)+'</span>'+(o=>o?'<span class="m st">'+(o.app!=null?'<span>'+(EN?'Apps ':'出場 ')+o.app+'</span>':'')+'<span>'+(EN?'Goals ':'得点 ')+o.g+'</span>'+(o.min?'<span>'+o.min+(EN?' min':'分')+'</span>':'')+'</span>':'')(stOf(p))+'</span></a>';}).join('')
     :'<p class="empty">条件に合う選手がいません。条件を変えてください。</p>';
   $('more').hidden=L.length<=shown;
   save();
@@ -294,11 +307,11 @@ getJSON('competitions.json').then(async d=>{
   const years=[...new Set(COMPS.map(c=>String(c.year||c.id.slice(0,4))))].sort().reverse();
   if(!years.includes(S.season))S.season=years[0]||'';
   $('season').innerHTML=years.map(y=>'<option value="'+y+'"'+(y===S.season?' selected':'')+'>'+y+(EN?' season':'年度')+'</option>').join('');
-  $('q').value=S.q;$('pos').value=S.pos;$('grade').value=S.grade;
+  $('q').value=S.q;$('pos').value=S.pos;$('grade').value=S.grade;$('has').value=S.has;$('sort').value=S.sort;
   await loadSeason();
 }).catch(()=>{$('cnt').textContent='';$('list').innerHTML='<p class="empty">読み込めませんでした。時間をおいて、もう一度開いてください。</p>';});
 $('season').onchange=e=>{S.season=e.target.value;S.comp='';S.club='';loadSeason();};
-['comp','club','pos','grade'].forEach(k=>$(k).onchange=e=>{S[k]=e.target.value;shown=PER;draw();});
+['comp','club','pos','grade','school','has','sort'].forEach(k=>$(k).onchange=e=>{S[k]=e.target.value;shown=PER;draw();});
 let qt=0;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();shown=PER;draw();},150);};
 $('more').onclick=()=>{shown+=PER;draw();};
 $('favOnly').onchange=e=>{S.fav=e.target.checked?'1':'';shown=PER;draw();};

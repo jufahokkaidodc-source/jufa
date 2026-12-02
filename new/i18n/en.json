@@ -539,5 +539,15 @@
 "負け": "L",
 "引き分け": "D",
 "まだ記録がありません。": "No records yet.",
-"数字は、連盟の大会運営システムが公開している公式記録・試合報告から自動で出しています。集計のきまりは「集計方法」のタブにあります。": "All figures are calculated automatically from the official records and match reports published by the federation's competition system. See the Methodology tab for the rules."
+"数字は、連盟の大会運営システムが公開している公式記録・試合報告から自動で出しています。集計のきまりは「集計方法」のタブにあります。": "All figures are calculated automatically from the official records and match reports published by the federation's competition system. See the Methodology tab for the rules.",
+"出身校": "Previous school",
+"記録": "Records",
+"出場あり": "Has appearances",
+"得点あり": "Has goals",
+"並び順": "Sort",
+"大学・背番号": "Club & number",
+"名前（フリガナ）": "Name",
+"出場が多い": "Most appearances",
+"得点が多い": "Most goals",
+"出場時間が多い": "Most minutes"
 }
