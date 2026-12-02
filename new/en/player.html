@@ -521,7 +521,7 @@ function render(){
 }
 function sumCard(o,isGK){
   const items=[[T('出場','Apps'),o.app],[T('先発','Starts'),o.st],[T('途中出場','Sub'),o.sub],[T('出場時間','Minutes'),o.min!=null?o.min+T('分',''):null],[T('得点','Goals'),o.g],[T('アシスト','Assists'),o.a],
-    [T('90分あたり得点','Goals/90'),o.g90!=null?o.g90.toFixed(2)+(o.min<ST.DEF.minMinutes?'<small>'+T('（少ない時間・順位外）',' (small sample)')+'</small>':''):null],[T('シュート','Shots'),o.sh],[T('警告','YC'),o.yc],[T('退場','RC'),o.rc]].concat(isGK?[[T('GK完封（案）','GK clean sheets (draft)'),o.cs]]:[]);
+    [T('90分あたり得点','Goals/90'),o.g90!=null?o.g90.toFixed(2)+(o.min<ST.DEF.minMinutes?'<small>'+T('（少ない時間・順位外）',' (small sample)')+'</small>':''):null],[T('シュート','Shots'),o.sh],[T('警告','YC'),o.yc],[T('退場','RC'),o.rc]].concat(isGK?[[T('GK完封','GK clean sheets'),o.cs]]:[]);
   return '<div class="pkpi">'+items.map(([l,v])=>'<div><small>'+esc(l)+'</small><b>'+(v==null?'—':v)+'</b></div>').join('')+'</div>';
 }
 function pOverview(){
@@ -542,7 +542,7 @@ function pStats(){
   const rows=S.comps.filter(C=>X.byComp[C.id]).map(C=>'<tr><td class="l"><a href="./results.html?comp='+encodeURIComponent(C.id)+'">'+esc(tightComp(C.name))+'</a></td>'+cols.map(c=>'<td>'+cell(X.byComp[C.id],c[0])+'</td>').join('')+'</tr>').join('');
   return '<div class="sh"><h2>'+T('大会ごとの成績','By competition')+'</h2></div><div class="card scroll"><table class="tbl pst"><tr><th class="l">'+T('大会','Competition')+'</th>'+cols.map(c=>'<th>'+esc(c[1])+'</th>').join('')+'</tr>'+rows+
     '<tr class="sum"><td class="l">'+T(S.year+'年度 合計',S.year+' total')+'</td>'+cols.map(c=>'<td class="b">'+cell(X.total,c[0])+'</td>').join('')+'</tr></table></div>'+
-    '<p class="note">'+T('「記録」は、公式記録のある試合／この選手の記録がある試合。90分あたりは、出場時間 '+ST.DEF.minMinutes+' 分未満だと順位の対象外（案）です。','"Rec." = matches with official records / matches with any record for this player.')+'</p>';
+    '<p class="note">'+T('「記録」は、公式記録のある試合／この選手の記録がある試合。90分あたりは、出場時間 '+ST.DEF.minMinutes+' 分未満だと順位の対象外です。','"Rec." = matches with official records / matches with any record for this player.')+'</p>';
 }
 function logTable(S,L){
   const st=l=>l.app===1?(l.st?T('先発','Start'):T('途中','Sub')):l.bench?T('控え（出場なし）','Unused sub'):T('記録なし','Not recorded');
