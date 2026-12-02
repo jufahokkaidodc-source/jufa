@@ -4,7 +4,7 @@
  *  ・0 は「記録があって0」、null は「記録がない（未記録）」。率は分母が0なら null
  *  ・出場・時間・アシスト・シュート・得点の時刻・GK完封は「公式記録のある試合」だけ（試合報告には入っていない）。cov で収録率を出す
  *  ・得点・警告・退場は試合報告もふくむ全試合。PK戦の得点は入れない。オウンゴールは得点者の得点にしない
- *  ・案のまま（連盟の承認待ち）：GK完封＝先発GKが最後まで出て相手の得点0／フル出場＝その試合の試合時間を出場／90分あたりの最低出場時間 270分
+ *  ・2026-12 連盟決定：GK完封＝GKとしてフル出場して失点0／フル出場＝その試合の試合時間をすべて出場／90分あたりの最低出場時間 270分／同じ順位 1,2,2,4／出身校の集計は5人以上
  *  使い方：const S = await JUFA_STATS.season(2026); S.players / S.teams / S.comps / S.league(compId) … */
 (function(){
   var BASE='../results/data/',MEMO={};
@@ -70,7 +70,7 @@
       var lg=logOf[M.id]||{};
       if(src==='official'){
         Object.keys(lg).forEach(function(pid){var l=lg[pid],r=row(pid,l.team);r.app=1;r.st=l.st?1:0;r.min=l.min;r.a=0;r.sh=0;r.gk=l.pos==='GK';});
-        // シュート（前後半）・GK：先発のGKが最後まで出て、相手の得点0 → 完封（案）
+        // シュート（前後半）・GK：先発のGKが最後まで出て、相手の得点0 → 完封（2026-12 連盟決定）
         ['home','away'].forEach(function(sd){var L=M.lineups&&M.lineups[sd];if(!L)return;var team=sd==='home'?M.home:M.away,ga=sd==='home'?M.as:M.hs;
           (L.starters||[]).concat(L.bench||[]).forEach(function(p){var pid=pidOf(team,p.name);if(!pid)return;
             // 控えに入って出なかった選手：出場0（記録で確かめられる0）。メンバー外の選手は作らない（推測しない）

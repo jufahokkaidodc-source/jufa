@@ -24,7 +24,7 @@ const color=t=>(t&&/^#[0-9a-f]{3,8}$/i.test(t.color||''))?t.color:'#666';
 const pLink=(P,txt)=>'<a href="./player.html?id='+encodeURIComponent(P.id)+'&comp='+encodeURIComponent(C.id)+'&team='+encodeURIComponent(P.team)+'&name='+encodeURIComponent(P.name)+'">'+esc(txt||pName(P))+'</a>';
 const tLink=(t,txt)=>'<a href="./team.html?comp='+encodeURIComponent(C.id)+'&team='+encodeURIComponent(t.id)+'">'+esc(txt||teamName(t))+'</a>';
 
-/* ---------- 指標の辞書（仕様 3.4 の表。src：all＝全試合／off＝公式記録の試合だけ。draft＝連盟の承認待ちの定義（案）） ---------- */
+/* ---------- 指標の辞書（仕様 3.4 の表。src：all＝全試合／off＝公式記録の試合だけ。定義は 2026-12 に連盟が決めたもの） ---------- */
 const M=[
   {k:'g',ja:'得点',en:'Goals',src:'all',def:T('得点者として記録された得点。オウンゴール・PK戦は入れない','Goals credited to the scorer. Excludes own goals and penalty shoot-outs')},
   {k:'a',ja:'アシスト',en:'Assists',src:'off',def:T('公式記録にアシストとして記録されたもの','Assists recorded in the official match record')},
@@ -33,8 +33,8 @@ const M=[
   {k:'st',ja:'先発',en:'Starts',src:'off',def:T('先発として記録された試合','Matches started')},
   {k:'sub',ja:'途中出場',en:'Sub appearances',src:'off',def:T('出場のうち先発でない試合','Appearances off the bench')},
   {k:'min',ja:'出場時間',en:'Minutes played',src:'off',def:T('公式記録の出場時間（分）。アディショナルタイムはふくまない','Official minutes played, excluding added time')},
-  {k:'full',ja:'フル出場',en:'Full matches',src:'off',draft:1,def:T('その試合の試合時間をすべて出場（案）','Played the full match duration (draft)')},
-  {k:'g90',ja:'90分あたり得点',en:'Goals per 90',src:'off',per90:1,def:T('得点×90÷出場時間。出場時間が最低ライン（案 270分）未満は順位外','Goals × 90 ÷ minutes. Below the minimum minutes (draft: 270) not ranked')},
+  {k:'full',ja:'フル出場',en:'Full matches',src:'off',def:T('その試合の試合時間をすべて出場','Played the full match duration')},
+  {k:'g90',ja:'90分あたり得点',en:'Goals per 90',src:'off',per90:1,def:T('得点×90÷出場時間。出場時間 270分未満は順位外','Goals × 90 ÷ minutes. Players under 270 minutes are not ranked')},
   {k:'scoring',ja:'得点した試合',en:'Matches scored in',src:'all',def:T('1点以上とった試合の数','Matches with at least one goal')},
   {k:'braces',ja:'2得点試合',en:'Braces',src:'all',def:T('1試合でちょうど2点','Exactly two goals in a match')},
   {k:'hat',ja:'ハットトリック',en:'Hat-tricks',src:'all',def:T('1試合で3点以上','Three or more goals in a match')},
@@ -43,7 +43,7 @@ const M=[
   {k:'sh',ja:'シュート',en:'Shots',src:'off',def:T('公式記録の選手ごとのシュート数（前後半の合計）','Shots per player in the official record')},
   {k:'yc',ja:'警告',en:'Yellow cards',src:'all',def:T('警告の数（2枚目の警告もふくむ）','Cautions (incl. second cautions)')},
   {k:'rc',ja:'退場',en:'Red cards',src:'all',def:T('退場の数（警告2枚による退場もふくむ）','Dismissals (incl. two cautions)')},
-  {k:'cs',ja:'GK完封',en:'GK clean sheets',src:'off',draft:1,gk:1,def:T('先発のGKが最後まで出て、相手の得点0（案）','Starting GK played the full match and conceded no goals (draft)')}
+  {k:'cs',ja:'GK完封',en:'GK clean sheets',src:'off',gk:1,def:T('GKとしてフル出場（試合時間をすべて出場）して、失点0','Played the full match in goal and conceded no goals')}
 ];
 const MK=Object.fromEntries(M.map(m=>[m.k,m]));
 const mLabel=m=>T(m.ja,m.en);
@@ -214,7 +214,7 @@ function development(){
   const by=(f)=>{const o={};ps.forEach(p=>{const k=f(p);if(!k)return;const x=o[k]=o[k]||{n:0,min:0,g:0,app:0};x.n++;x.min+=p.s.min||0;x.g+=p.s.g||0;x.app+=p.s.app||0;});return o;};
   const gy=by(p=>grade(p));h+=Object.keys(gy).length?sec('YEAR SPLIT','学年ごとの出場時間・得点','<table class="dc-t"><thead><tr><th class="l">'+T('学年','Year')+'</th><th>'+T('選手','Players')+'</th><th>'+T('出場時間*','Min*')+'</th><th>'+T('得点','Goals')+'</th></tr></thead><tbody>'+Object.entries(gy).sort().map(([k,v])=>'<tr><td class="l">'+esc(T(k+'年','Year '+k))+'</td><td>'+v.n+'</td><td>'+v.min+'</td><td>'+v.g+'</td></tr>').join('')+'</tbody></table>'):'';
   h+=sec('BY POSITION','ポジションごとの登録選手',bars(cnt(p=>pos(p))));
-  // 出身校：最低人数（案 5人）未満は「その他」にまとめる。空は「未登録」
+  // 出身校：最低人数（5人。2026-12 連盟決定）未満は「その他」にまとめる。空は「未登録」
   const sc={};let other=0,unknown=0;reg.forEach(p=>{if(!p.school){unknown++;return;}sc[p.school]=(sc[p.school]||0)+1;});
   const rows=Object.entries(sc).filter(([,n])=>n>=5).sort((a,b)=>b[1]-a[1]);Object.entries(sc).forEach(([,n])=>{if(n<5)other+=n;});
   h+=sec('ALMA MATER','出身校',(rows.length?bars(rows):'<p class="empty">'+T('5人以上の出身校はまだありません。','No school with 5+ players yet.')+'</p>')+
@@ -230,8 +230,8 @@ function methodology(){
     T('数字は、連盟の大会運営システムが公開している記録（公式記録・試合報告）から自動で出しています。手で直していません。','All figures are calculated automatically from published official records and match reports.'),
     T('「—」は記録がないこと（0ではありません）。率は、分母が0のとき出しません。','"—" means not recorded (not zero). Rates are not shown when the denominator is zero.'),
     T('大会・部・年度を混ぜて合計しません。','Competitions and seasons are never mixed.'),
-    T('同じ順位は 1,2,2,4 の形（案）。公式の順位表・得点王は、それぞれの大会の規程による公式の発表が正しいものです。','Ties ranked 1,2,2,4 (draft). Official tables and top scorers follow competition rules.'),
-    T('90分あたりの指標は、出場時間 '+ST.DEF.minMinutes+' 分以上（案）の選手だけ順位をつけます。','Per-90 rankings require '+ST.DEF.minMinutes+'+ minutes (draft).'),
+    T('同じ順位は 1,2,2,4 の形。公式の順位表・得点王は、それぞれの大会の規程による公式の発表が正しいものです。','Ties ranked 1,2,2,4. Official tables and top scorers follow competition rules.'),
+    T('90分あたりの指標は、出場時間 '+ST.DEF.minMinutes+' 分以上の選手だけ順位をつけます。','Per-90 rankings require '+ST.DEF.minMinutes+'+ minutes.'),
     T('枠内シュート・セーブ・パス・xG などは、記録していないので出していません。','Shots on target, saves, passes and xG are not recorded and are not shown.')].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>');
   return h;
 }
