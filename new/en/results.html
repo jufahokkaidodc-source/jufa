@@ -119,7 +119,8 @@ button{cursor:pointer}
 .mrow .sc small{display:block;font-family:"Noto Sans JP";font-size:12px;font-weight:500;color:var(--muted)}
 .mrow .sc.live{background:var(--red,#D80019);color:#fff}
 .mrow .sc.live small{display:block;font-size:12px;font-weight:700;margin-top:2px}
-.mvid{margin:14px auto 4px;max-width:880px}
+/* 映像の大きさ：画面の幅いっぱい（最大1600px）。ただし映像の全体が画面の高さに入る大きさまで。せまい画面では、ふつうの幅 */
+.mvid{--mvw:max(min(1600px,100vw - 48px,(100svh - 150px) * 16 / 9),min(100%,640px));width:var(--mvw);max-width:none;margin:14px 0 4px calc(50% - var(--mvw) / 2)}
 .mvid h2{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mvid h2 .lvtag{margin:0}
 .vframe{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -129,6 +130,10 @@ button{cursor:pointer}
 .vframe{container-type:inline-size}
 .vframe:fullscreen,.vframe.vfull{border-radius:0;border:0;aspect-ratio:auto;width:100%;height:100%}
 .vframe.vfull{position:fixed;inset:0;z-index:9999;height:100dvh}
+/* 全画面で、画面の縦横が映像（16:9）とちがうとき（スマホの縦向きなど）：映像と、上に重ねる点数・帯を、画面のまん中の映像のところに合わせる */
+.vframe:fullscreen,.vframe.vfull{container-type:size;--vw:min(100cqw,177.778cqh);--u:calc(var(--vw) / 1920)}
+.vframe:fullscreen>:is(iframe,.vov,.vtl,.jbx),.vframe.vfull>:is(iframe,.vov,.vtl,.jbx){inset:0;margin:auto;width:var(--vw);height:min(100cqh,56.25cqw)}
+.vframe:fullscreen>:is(.vov,.vtl),.vframe.vfull>:is(.vov,.vtl){font-size:clamp(11px,calc(var(--vw) * .023),26px)}
 /* 1u ＝ 映像の幅 ÷ 1920。画面の大きさが変わっても、映像に対する大きさは同じ（配信用のページ・フルHDの配信と同じ割合） */
 .vframe{--u:calc(100cqw / 1920)}
 .vframe.bd-on .jtl{visibility:hidden}
@@ -1100,6 +1105,8 @@ function isVod(){
   }catch(e){}
   return VOD.yes;
 }
+/* 配信の映像に、もとから点数（スコアボード）が入っている試合（ダッシュボード「試合の映像」でチェック）：こちらの点数は重ねない。得点などの帯は出す */
+const noBug=m=>{const v=window.JUFA_VIDEO&&JUFA_VIDEO.of(m.matchId);return !!(v&&v.nobug);};
 function liveSB(m){
   // 録画を見ている（キックオフの位置が入っていない）：どこを見ているか分からないので、結果・スタッツなどは出さない
   if(isVod()){if(HBD)HBD.tick(null,{off:true});const vf=document.querySelector('#mvid .vframe');if(vf)vf.classList.remove('bd-on');if(HTL)HTL.clear();return Object.assign(sbTeams(m),{phase:'pre',hidden:true});}
@@ -1121,6 +1128,7 @@ function liveSB(m){
     const b=HBD.tick(lv,{comp:DATA.competition&&DATA.competition.name,home:T.home,away:T.away,cfg:JUFA_LIVE.data&&JUFA_LIVE.data.board,now:tnow});
     if(b.hideBug)o.hidden=true;const vf=document.querySelector('#mvid .vframe');if(vf)vf.classList.toggle('bd-on',b.board);
   }
+  if(noBug(m))o.hidden=true;
   return HTL?HTL.apply(o):o;
 }
 /* 時計は1秒ごとに進める（点数などは速報を読み直したとき） */
@@ -1194,7 +1202,7 @@ function archDraw(A,now){
     const sc={home:0,away:0},reds={home:[],away:[]};A.ev.forEach(e=>{if(e.t<=now){if(e.type==='goal')sc[e.side]++;if(e.red)reds[e.side].push(e.red);}});
     const pk=st.phase==='FT'&&m.score&&m.score.pk?m.score.pk:null;
     let o=Object.assign(sbTeams(m),{score:sc,reds,pk},st);if(HTL)o=HTL.apply(o);
-    if(bh)o.hidden=true;
+    if(bh||noBug(m))o.hidden=true;
     html=o;
   }
   const ov=document.querySelector('#mvid .vov');if(!ov)return;
