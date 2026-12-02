@@ -50,5 +50,39 @@ await t('V05 英語のページ・320〜1440 で横にはみ出さない', async
   if (!/Replay/.test(await p.textContent('.vd-card'))) throw new Error('英語でない'); await p.close();
   for (const w of [320, 390, 768, 1440]) for (const u of ['videos.html', 'en/videos.html']) { const q = await page(u, w); const s = await q.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]); if (s[0] > s[1]) throw new Error(`${u} ${w}px：${s[0]}`); await q.close(); }
 });
+// 試合の詳細のアーカイブ：YouTube の代わりに、再生位置を答えるだけのにせものを使う
+const vpage = async (vid, opt = {}) => {
+  const p = await b.newPage(opt.dev || { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.route(/fonts\.(googleapis|gstatic)|i\.ytimg|app\.jufahokkaido\.com\/api\/(live|sp)/, (r) => r.abort());
+  await p.route(/youtube\.com\/embed/, (r) => r.fulfill({ contentType: 'text/html', body: '<body style="background:#123"></body>' }));
+  await p.route(/youtube\.com\/iframe_api/, (r) => r.fulfill({ contentType: 'application/javascript', body: 'window.YT={Player:function(){this.getCurrentTime=function(){return 900}}};setTimeout(function(){window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady()},0);' }));
+  await p.route(/app\.jufahokkaido\.com\/api\/videos/, (r) => { const u = new URL(r.request().url()), c = u.searchParams.get('comp');
+    r.fulfill({ contentType: 'application/javascript', body: `${u.searchParams.get('callback')}(${JSON.stringify({ ok: true, comp: c, videos: c === '2026-L1' ? { '2026-L1-101': vid } : {} })});` }); });
+  if (opt.noFs) await p.addInitScript(() => { Element.prototype.requestFullscreen = undefined; }); // iPhone のように全画面にできない機種
+  await p.goto(B + 'results.html?comp=2026-L1&match=2026-L1-101'); await p.waitForSelector('#mvid .vframe'); p.errs = errs; return p;
+};
+const arch = (o) => Object.assign({ archive: YT('aaaaaaaaaaa'), sync: { k: [300, 3600, null, null], len: [2760, 2820, null, null] } }, o || {});
+await t('V06 スマホ縦の全画面（iPhone）：点数の表示が、映像のところ（まん中）に出る', async () => {
+  const p = await vpage(arch(), { noFs: true }); await p.waitForSelector('#mvid .jsb', { state: 'attached', timeout: 8000 });
+  await p.click('#mvid .vfs'); await p.waitForTimeout(400);
+  const r = await p.evaluate(() => { const q = (s) => document.querySelector(s).getBoundingClientRect(); return { f: q('#mvid iframe'), o: q('#mvid .vov'), s: q('#mvid .jsb'), H: innerHeight, W: innerWidth }; });
+  const vh = r.W * 9 / 16, top = (r.H - vh) / 2;
+  if (Math.abs(r.f.top - top) > 2 || Math.abs(r.f.height - vh) > 2) throw new Error('映像 ' + JSON.stringify(r.f));
+  if (Math.abs(r.o.top - r.f.top) > 1 || Math.abs(r.o.height - r.f.height) > 1) throw new Error('重ねる所 ' + JSON.stringify(r.o));
+  if (r.s.top < r.f.top || r.s.bottom > r.f.bottom) throw new Error('点数が映像の外 ' + JSON.stringify(r.s));
+  if (p.errs.length) throw new Error(p.errs[0]); await p.close();
+});
+await t('V07 横長の全画面（パソコン・Android）：左右が黒いときも、映像の幅に合わせる', async () => {
+  const p = await vpage(arch(), { dev: { viewport: { width: 1000, height: 400 } } }); await p.waitForSelector('#mvid .jsb', { state: 'attached', timeout: 8000 });
+  await p.click('#mvid .vfs'); await p.waitForTimeout(400);
+  const r = await p.evaluate(() => { const q = (s) => document.querySelector(s).getBoundingClientRect(); return { fs: !!document.fullscreenElement, o: q('#mvid .vov'), W: innerWidth, H: innerHeight }; });
+  const vw = r.H * 16 / 9; if (Math.abs(r.o.width - vw) > 2 || Math.abs(r.o.left - (r.W - vw) / 2) > 2) throw new Error(JSON.stringify(r)); await p.close();
+});
+await t('V08 「配信に点数が入っている」試合は、こちらの点数を重ねない', async () => {
+  const p = await vpage(arch({ nobug: true })); await p.waitForTimeout(2500);
+  const v = await p.evaluate(() => { const s = document.querySelector('#mvid .jsb'); return s ? getComputedStyle(s).display : 'none'; });
+  if (v !== 'none') throw new Error('点数が出ている'); await p.close();
+  const q = await vpage(arch()); await q.waitForSelector('#mvid .jsb', { state: 'visible', timeout: 8000 }); await q.close();
+});
 await b.close();
 console.log(`試合の映像のテスト：OK ${ok} / NG ${ng}`); process.exit(ng ? 1 : 0);
