@@ -133,17 +133,22 @@ html[data-layout="5"] .cols{grid-template-columns:minmax(0,1fr)}
   .nav a{padding:13px 8px!important;font-size:14px!important;border-bottom:1px solid #eee}
 }
 
-/* 指で押しやすく（2026-11）：スマホでは、小さい文字のリンク・節の切りかえなどの押せる高さを40px以上にする（見た目の文字の大きさは変えない） */
+/* 指で押しやすく（2026-11。2026-12 に 44px へ）：指で押す画面（スマホ・タブレット）では、押せる高さを 44px 以上にする（文字の大きさは変えない）
+   見た目の大きさを変えたくない小さいもの（エンブレムの丸・スライドの点・名前のリンク・EN など）は、見えない押せる範囲（::after）だけを 44px に広げる */
 @media (pointer:coarse){
-  .sechead a,.boxhead a,footer a,.foot a,.subtabs button,.subtabs a{min-height:40px;display:inline-flex;align-items:center}
+  .sechead a,.boxhead a,footer a,.foot a,.subtabs button,.subtabs a,.crumb a{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
   .subtabs button{padding-top:8px;padding-bottom:8px}
-}
-@media (pointer:coarse){
-  /* 上のクラブのエンブレムの丸：見た目は30pxのまま、押せる範囲を広げる */
-  .clubbar .wrap>a,.clubbar a{position:relative}
-  .clubbar a::after{content:"";position:absolute;inset:-6px}
-  /* 順位表のクラブ名・選手名・パンくず */
-  a.tt,a.plink,.crumb a{min-height:36px;display:inline-flex;align-items:center}
+  .comptabs button,.tabs button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .comptabs a,.ptabs button,.chips button,.chips a,.mv-btn,.favbtn,button.more,.calsel,.bar select,.sharebox button{min-height:44px}
+  .tbl-foot{padding-top:13px;padding-bottom:13px}
+  .jump a{min-height:44px;display:inline-flex;align-items:center}
+  .clubbar .wrap{gap:14px}
+  .mv .mv-dots button{width:44px}
+  .mapbtn,.sp-subnav a{min-height:44px;display:inline-flex;align-items:center}
+  .ctabs button{min-height:44px}
+  .clubbar a,a.tt,a.plink,.n a,.mv-dots button,.roundnav button,.langbtn,.dc-lead .more,.calbox a,.brand,.vsrc a,.zlist a,.gd-step a,a.back{position:relative}
+  .clubbar a::after,a.tt::after,a.plink::after,.n a::after,.mv-dots button::after,.roundnav button::after,.langbtn::after,.dc-lead .more::after,.calbox a::after,.brand::after,.vsrc a::after,.zlist a::after,.gd-step a::after,a.back::after{
+    content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 }
 
 /* 試合中（速報）を目立たせる（2026-11）：赤い印をゆっくり点滅。動きを減らす設定では点滅しない */
