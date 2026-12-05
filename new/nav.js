@@ -3,7 +3,8 @@
  *  スマホ・タブレット（〜1100px）：画面の下に HOME・MATCHES・TABLE・PLAYERS・MENU。MENU で全部のページ
  *  各ページの </header> のすぐあとで読む。動かなかったときは、もとのメニュー（.nav・☰）がそのまま使える
  *  英語のページ（window.JUFA_LANG==='en'）：英語の名前で出す（リンクは en.js が英語のページへ向ける）
- *  サイト内検索（search.html。2026-12）：パソコンはメニューの右の虫めがね、スマホはヘッダーの右の虫めがねと、MENU のいちばん上の入れる欄 */
+ *  サイト内検索（search.html。2026-12）：パソコンはメニューの右の虫めがね、スマホはヘッダーの右の虫めがねと、MENU のいちばん上の入れる欄
+ *  ホーム画面に追加（2026-12）：sw.js の登録（https のときだけ）・MENU のいちばん下に「ホーム画面に追加」・電波がないときは上に一言 */
 (function(){
   var head=document.querySelector('.header .head');if(!head||document.querySelector('.nav2'))return;
   var EN=window.JUFA_LANG==='en';
@@ -56,8 +57,12 @@
   ' .sheet .lk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}'+
   ' .sheet .lk a{display:flex;align-items:center;min-height:48px;padding:8px 12px;background:#1c1c1c;border-left:3px solid #D80019;color:#fff;font-weight:700;font-size:14px;text-decoration:none;overflow-wrap:anywhere}'+
   ' .sheet .lk a[aria-current]{background:#3a0a10}'+
+  ' .sheet .app{margin:22px 0 4px;padding:12px;border:1px solid #333;background:#141414;font-size:13px;line-height:1.8;color:#ddd}'+
+  ' .sheet .app b{display:block;color:#fff;font-size:14px}'+
+  ' .sheet .app button{display:block;width:100%;min-height:48px;margin-top:8px;font:inherit;font-weight:700;background:#fff;color:#111;border:0;border-radius:2px}'+
   '}'+
-  '@media print{.nav2,.bnav,.sheet,.hsr{display:none!important}body{padding-bottom:0}}';
+  '.offbar{position:sticky;top:0;z-index:95;background:#D80019;color:#fff;font:700 13px/1.6 "Noto Sans JP",sans-serif;text-align:center;padding:6px 12px}'+
+  '@media print{.nav2,.bnav,.sheet,.hsr,.offbar{display:none!important}body{padding-bottom:0}}';
   var st=document.createElement('style');st.id='nav2-css';st.textContent=css;document.head.appendChild(st);
 
   // 今のページ（大会記録はタブで分ける）
@@ -107,4 +112,32 @@
     sh.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);closeAll();}});};
   if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+
+  // ---- ホーム画面に追加（PWA） ----
+  var standalone=function(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}};
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var app=document.createElement('div');app.className='app';app.hidden=true;sh.appendChild(app);
+  var bip=null;
+  var drawApp=function(){
+    if(standalone()){app.hidden=true;return;}
+    if(bip){app.innerHTML='<b>'+(EN?'Add to Home Screen':'ホーム画面に追加')+'</b>'+(EN?'Open fixtures and results in one tap, like an app.':'アプリのように、1回押すだけで日程・結果を開けます。')+'<button type="button" id="appAdd">'+(EN?'Add to Home Screen':'ホーム画面に追加する')+'</button>';app.hidden=false;
+      document.getElementById('appAdd').onclick=function(){var e=bip;bip=null;e.prompt();(e.userChoice||Promise.resolve()).then(function(){drawApp();});};return;}
+    if(ios){app.innerHTML='<b>'+(EN?'Add to Home Screen':'ホーム画面に追加')+'</b>'+(EN?'In Safari, tap the Share button, then “Add to Home Screen”.':'Safari の下の「共有」ボタン（□に↑）を押して、「ホーム画面に追加」を選びます。');app.hidden=false;return;}
+    app.hidden=true;
+  };
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();bip=e;drawApp();});
+  window.addEventListener('appinstalled',function(){bip=null;drawApp();});
+  drawApp();
+  // 電波がないとき：上に一言（前に読んだ内容を出している）
+  var off=null;
+  var net=function(){var o=navigator.onLine===false;
+    if(o&&!off){off=document.createElement('div');off.className='offbar nolang';off.setAttribute('role','status');off.textContent=EN?'You are offline. Showing what you opened before.':'インターネットにつながっていません。前に読んだ内容を出しています。';document.body.insertBefore(off,document.body.firstChild);}
+    if(!o&&off){off.remove();off=null;}};
+  window.addEventListener('online',net);window.addEventListener('offline',net);
+  if(document.body)net();else document.addEventListener('DOMContentLoaded',net);
+  // sw.js（/new/ のページ全部）。公開しているサイト（https）だけ。このパソコンで試すときは ?sw=1 を付けて開く（ほかのテストのじゃまをしない）。?nosw で読みこまない
+  var swTry=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&(function(){try{if(/[?&]sw=1\b/.test(location.search))sessionStorage.setItem('jufa_sw','1');return sessionStorage.getItem('jufa_sw')==='1';}catch(e){return false;}})();
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||swTry)&&!/[?&]nosw\b/.test(location.search)){
+    window.addEventListener('load',function(){try{navigator.serviceWorker.register(new URL('sw.js',document.baseURI).href).catch(function(){});}catch(e){}});
+  }
 })();

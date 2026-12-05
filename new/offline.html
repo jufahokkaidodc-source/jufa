@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<title>インターネットにつながっていません | 北海道学生サッカー連盟</title>
+<!-- 電波がないときに sw.js が出すページ（2026-12）。ほかのファイルを読まなくても出るように、ここに全部書く -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,system-ui,sans-serif;line-height:1.8}
+header{background:#fff;color:#111;border-bottom:4px solid #D80019;padding:12px 16px;font-weight:900;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:22px;margin:0 0 8px;line-height:1.5}
+p{margin:0 0 14px;color:#e6e6e6;font-size:15px}
+.en{color:#c8c8c8;font-size:13px}
+button{display:block;width:100%;min-height:52px;margin:18px 0 26px;font:inherit;font-weight:700;font-size:16px;background:#D80019;color:#fff;border:0;border-radius:2px;cursor:pointer}
+h2{font-size:16px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid #D80019}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li a{display:flex;align-items:center;min-height:48px;padding:8px 12px;background:#1a1a1a;border-left:4px solid #D80019;color:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+li a small{margin-left:auto;padding-left:10px;color:#c8c8c8;font-weight:500;font-size:12px}
+#none{color:#c8c8c8;font-size:14px}
+</style>
+</head>
+<body>
+<header>北海道学生サッカー連盟</header>
+<main>
+  <h1>インターネットにつながっていません</h1>
+  <p>電波のよいところで、もう一度ひらいてください。<br>前に見たページは、このスマホに残っているものだけ見られます（新しい結果ではないことがあります）。</p>
+  <p class="en" lang="en">You are offline. Pages you have opened before may still be available below.</p>
+  <button type="button" onclick="location.reload()">もう一度読みこむ</button>
+  <h2>このスマホに残っているページ</h2>
+  <ul id="list"></ul>
+  <p id="none" hidden>残っているページはありません。</p>
+</main>
+<script>
+(function(){
+  var NAME={'':'トップ','index.html':'トップ','results.html':'日程・結果','players.html':'選手名鑑','player.html':'選手','team.html':'チーム','news.html':'お知らせ','schedule.html':'年間日程表','stats.html':'データセンター','history.html':'歴代成績','venues.html':'会場案内','guide.html':'観戦ガイド','about.html':'連盟について','info.html':'大会情報','search.html':'サイト内検索','favorites.html':'お気に入り','videos.html':'試合の映像','gallery.html':'写真ギャラリー','selection.html':'学生選抜','simulator.html':'順位シミュレーター','partners.html':'パートナー','career.html':'キャリア','privacy.html':'プライバシーポリシー'};
+  var TAB={standings:'順位表',grid:'星取表',scorers:'得点ランキング',assists:'アシスト',cards:'警告・退場',awards:'表彰',tournament:'トーナメント'};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var show=function(urls){
+    var seen={},L=[];
+    urls.forEach(function(h){var u=new URL(h),f=u.pathname.split('/').pop(),en=/\/en\//.test(u.pathname);if(f==='offline.html'||!(f in NAME))return;
+      var t=NAME[f],tab=u.searchParams.get('tab'),nm=u.searchParams.get('name');if(tab&&TAB[tab])t=TAB[tab];if(nm)t+='：'+nm;
+      var k=u.pathname+u.search;if(seen[k])return;seen[k]=1;L.push('<li><a href="'+esc(u.pathname+u.search)+'">'+esc(t)+(en?'<small>English</small>':'')+'</a></li>');});
+    document.getElementById('list').innerHTML=L.join('');document.getElementById('none').hidden=L.length>0;
+  };
+  if(!window.caches){show([]);return;}
+  caches.keys().then(function(ks){var k=ks.filter(function(x){return /-page$/.test(x);}).pop();return k?caches.open(k).then(function(c){return c.keys();}):[];})
+    .then(function(rs){show(rs.map(function(r){return r.url;}).reverse());}).catch(function(){show([]);});
+})();
+</script>
+</body>
+</html>
