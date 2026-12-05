@@ -406,7 +406,6 @@ html{scroll-padding-top:0}
 @media(max-width:680px){.fav .fg{gap:6px}.fav .fc{padding:8px}.fav .fc b{font-size:14px}.fav .fc span{font-size:12px}.fav .rs{display:block;width:max-content;margin-bottom:2px}}
 .rkm{font-style:normal;font-size:10.5px;font-weight:700;margin-left:4px;font-family:var(--num,inherit);white-space:nowrap}.rkm.up{color:#2fbf5f}.rkm.dn{color:#ff5a5f}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap">
 <link rel="stylesheet" href="./theme.css?v=20261130">
 <link rel="stylesheet" href="./brand-bg.css?v=20261130">
 <link rel="stylesheet" href="./sponsor.css?v=20261201">
@@ -1292,6 +1291,7 @@ function mvArt(m){
       const bn=t=>{const v=String(t.short||t.name||'').normalize('NFKC').trim(),g=teamTag(t);return (g?v.slice(0,v.length-g.length).trim():v)||v};
       const pn=(t,c)=>{const v=bn(t);return '<div class="pic jn '+c+'" aria-hidden="true"><span style="--n:'+Math.max(2,[...v].length)+'">'+esc(v)+'</span></div>'};
       box.innerHTML='<div class="jb"></div>'+pn(m.home,'l')+pn(m.away,'r');
+      fudeFill(box);
       JUFABG.apply(box.querySelector('.jb'),{variant:'orbit',color:hc,color2:ac,layout:'center'});
       mv.classList.add('art','jart');return true;
     }
@@ -1318,6 +1318,11 @@ function mvNmFit(){
   nmEl.style.setProperty('--nm-top',top+'px');nmEl.style.setProperty('--nm-fs',Math.max(36,Math.min(R.width*.5*.5,avail/n*1.08))+'px');
 }
 addEventListener('resize',()=>requestAnimationFrame(mvNmFit));
+/* 筆文字の大学名：筆ごしらえ（fonts/fude-goshirae-sub.woff2）に入っていない字だけ、Yuji Boku をその字の分だけ読む（2026-12。ふだんは何も読まない）
+   FUDE_CH は fonts/使う字の足し方.md の「今入っている字」と同じ。字を足して作り直したら、ここにも足す */
+const FUDE_CH='-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzイカキサズセッテトドラルン・ー上人会体公函勝北医十商国園大学宗室小山岩島川工帯幌広後志振支教文新旭星札東校根業槎樽檜水沢洋海渡湖狩産留畜療白知石科空立竜笏羊翔老育胆舎萌蘭見谷路蹄道部都野釧院際雨雪館',fudeAsked=new Set();
+function fudeFill(el){const need=[...(el&&el.textContent||'')].filter(c=>c.trim()&&!FUDE_CH.includes(c)&&!fudeAsked.has(c));if(!need.length)return;need.forEach(c=>fudeAsked.add(c));
+  const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text='+encodeURIComponent(need.join(''));document.head.appendChild(l);}
 function showMV(i){
   $('mv').classList.remove('loading');$('mv').removeAttribute('aria-busy');
   const n=MV.list.length;
@@ -1352,6 +1357,7 @@ function showMV(i){
     const BG_NAME={'札幌':'札大'};
     const nm=(t,c)=>{const b=bn(t),v=BG_NAME[b.v]||b.v;return '<div class="'+c+'"><span style="--n:'+Math.max(2,[...v].length)+'">'+esc(v)+'</span></div>'};
     $('mvNm').innerHTML=nm(m.home,'l')+nm(m.away,'r');
+    fudeFill($('mvNm'));
     const [h0,a0]=matchColors(m),ink=c=>isRed(c)?'#f3e9dc':'color-mix(in srgb,'+c+' 45%,#fff4e0)';
     $('mvNm').style.setProperty('--nkh',ink(h0));$('mvNm').style.setProperty('--nka',ink(a0));
     requestAnimationFrame(mvNmFit);}
