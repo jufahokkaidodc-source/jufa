@@ -25,7 +25,7 @@ small{font-size:max(12px,.85em)}
 .header{background:#fff;color:#111;box-shadow:0 1px 0 #e5e5e5}
 .header .nav a{color:#333}
 .header .nav a:hover,.header .nav a.on{color:#111;border-bottom-color:var(--red)}
-.brandname small{color:#777}
+.brandname small{color:#666}
 .logo{box-shadow:none}  /* ロゴにふち取りを付けない（2026-10） */
 .menubtn{border-color:#ccc;color:#111}
 .comptabs{background:#161616;border-top:0}
@@ -57,7 +57,7 @@ td,th{border-bottom-color:var(--line)}
 .mrow .sc.vs{border-color:var(--line);color:var(--muted)}
 .st{background:#2a2a2a;color:var(--muted)}
 .st.done{background:#000;color:#fff}
-.trow.lose,.tm.lose{color:#6f757b}
+.trow.lose,.tm.lose{color:#8f959b}
 .scorer.lead{background:linear-gradient(90deg,#3a0a0e,var(--card) 75%)}
 .p2{background:var(--card);border-color:#444}
 .club>.crest{border-color:var(--card)}
@@ -173,3 +173,13 @@ html:not([data-design=classic]) .trow b,html:not([data-design=classic]) .tcard .
 /* 順位表：大学の色を左の細い線で（黒地のまま。2026-11）。数字は桁の幅をそろえる */
 html:not([data-design=classic]) tr.stand>td:first-child{box-shadow:inset 4px 0 0 var(--c,transparent)}
 html:not([data-design=classic]) tr.stand td{font-variant-numeric:tabular-nums}
+
+/* 字の濃さ（2026-12）：小さい字は、背景との差 4.5 以上に（白い帯の上は #666、黒地の上の赤い字は明るい赤 --blue） */
+.clubbar small{color:#666}
+.sq th{background:var(--card2)}
+.badge{color:var(--blue);border-color:var(--blue)}
+.champ .w b{color:var(--blue)}
+.rank tr.top td.rk{color:var(--blue)}
+.ptabs button[aria-selected=true] span{color:#fff}  /* 赤いタブの上の人数（赤だと見えない） */
+.mcard.next .lbl{color:#fff}                        /* 赤の上の字は白 */
+:root{--draw:#6b7480}                               /* 「分」の札（白い字）。#8a96a3 では うすい */

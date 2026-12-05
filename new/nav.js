@@ -23,7 +23,7 @@
   '.nav2>.g{position:relative;display:flex}'+
   '.nav2>.g>a,.nav2>.g>button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 14px;background:none;border:0;border-bottom:3px solid transparent;font:inherit;color:#111;cursor:pointer;text-decoration:none;min-height:56px}'+
   '.nav2>.g>*>b{font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;letter-spacing:.06em;line-height:1}'+
-  '.nav2>.g>*>small{font-size:11px;color:#777;font-weight:700;margin-top:2px}'+
+  '.nav2>.g>*>small{font-size:11px;color:#666;font-weight:700;margin-top:2px}'+
   '.nav2>.g:hover>*:first-child,.nav2>.g.on>*:first-child,.nav2>.g.open>*:first-child{border-bottom-color:#D80019}'+
   '.nav2>.g>*:first-child:focus-visible{outline:3px solid #D80019;outline-offset:-3px}'+
   '.nav2 .dd{display:none;position:absolute;top:100%;left:0;min-width:220px;background:#111;padding:8px 0;box-shadow:0 10px 24px #0006;z-index:80}'+

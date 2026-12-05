@@ -365,7 +365,7 @@ function draw(){
       '<div class="card docs" style="margin-bottom:16px">'+pdfsOf(c).map(pdfRow).join('')+'</div>'+
       (c.partial?'<div class="warnbox">この大会のレギュレーションは、まだ一部だけです。くわしくは大会要項（PDF）で確かめてください。</div>':'')+
       sumTable(c.summary)+rules(c.rules)+
-      (c.comps?.length?'<p class="note" style="margin-top:14px">日程・結果・順位は <a href="./results.html?comp='+encodeURIComponent(c.comps[0])+'" style="color:var(--red);text-decoration:underline">大会記録</a> で見られます。</p>':'')],
+      (c.comps?.length?'<p class="note" style="margin-top:14px">日程・結果・順位は <a href="./results.html?comp='+encodeURIComponent(c.comps[0])+'" style="color:var(--blue);text-decoration:underline">大会記録</a> で見られます。</p>':'')],
     ['common','COMMON','どの大会でも共通のこと',rules(d.common)]
   ];
   if(d.registration)parts.push(['registration','REGISTRATION','選手登録の手続き','<p class="lead">'+esc(d.registration.lead)+'</p>'+rules(d.registration.steps)]);
