@@ -549,5 +549,13 @@
 "名前（フリガナ）": "Name",
 "出場が多い": "Most appearances",
 "得点が多い": "Most goals",
-"出場時間が多い": "Most minutes"
+"出場時間が多い": "Most minutes",
+"サイト内検索 | 北海道学生サッカー連盟": "Search | JUFA Hokkaido",
+"選手（名前・フリガナ）・大学・お知らせ・ページを、まとめてさがせます": "Search players, clubs, news and pages of JUFA Hokkaido.",
+"／ サイト内検索": "/ Search",
+"サイト内検索": "Search",
+"選手の名前（漢字・ひらがな・カタカナ）・大学・お知らせ・ページの名前": "Player name (English or Japanese), club, news or page",
+"例：さとう／札幌大学／順位表": "e.g. Sato / Sapporo / table",
+"さがす": "Search",
+"名字だけ・名前の一部でもさがせます。言葉を空白で区切ると、全部をふくむものだけを出します（例：「さとう 札幌」）。": "You can search with part of a name. Separate words with a space to find results that contain all of them (e.g. “Sato Sapporo”)."
 }

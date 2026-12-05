@@ -10,7 +10,7 @@
   //  ・前の ?lang=en・?lang=ja のリンクは、その言葉のページへ移す（同じ試合・タブ・選手のまま）
   const KEY = 'jufa_lang';
   const EN = window.JUFA_LANG === 'en';
-  const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery', 'favorites', 'guide', 'simulator', 'selection'];
+  const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery', 'favorites', 'guide', 'simulator', 'selection', 'search'];
   const pageOf = () => (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   const enPath = () => location.pathname.replace(/\/en\/([^/]*)$/, '/$1').replace(/\/([^/]*)$/, '/en/$1').replace(/\/en\/$/, '/en/index.html');
   const jaPath = () => location.pathname.replace(/\/en\/([^/]*)$/, '/$1');
