@@ -19,7 +19,7 @@
     '.jsb .ck.en{font-size:calc(var(--u)*30)}'+
     '.jsb .tm{background:#151719;padding:0 calc(var(--u)*14)}'+
     '.jsb .tm.h{width:calc(var(--u)*'+W.home+');padding-left:calc(var(--u)*20)}.jsb .tm.a{width:calc(var(--u)*'+W.away+');padding-right:calc(var(--u)*20)}'+
-    '.jsb .tm .ln{position:absolute;top:0;bottom:0;width:calc(var(--u)*8)}.jsb .tm.h .ln{left:0}.jsb .tm.a .ln{right:0}'+
+    '.jsb .tm .ln{position:absolute;top:0;bottom:0;width:calc(var(--u)*8);box-shadow:inset 0 0 0 1px rgba(128,128,128,.7)}.jsb .tm.h .ln{left:0}.jsb .tm.a .ln{right:0}'+
     '.jsb .tm span{overflow:hidden;text-overflow:ellipsis}'+
     // ゴールの帯（時計の右の470）：展開350ms → エンブレム・文字400ms → 1.6秒 → 消す300ms → しまう350ms（合わせて3秒）
     //  参考の中継に合わせて、帯も文字も「端をぼかしたふき取り」で横に出入りする。エンブレムは帯より少し大きく、上下にはみ出す

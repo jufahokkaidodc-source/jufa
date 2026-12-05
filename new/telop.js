@@ -26,7 +26,7 @@
   '.jtl .tp .m{font-variant-numeric:tabular-nums}'+
   '.jtl .tp .acc{position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*10);background:'+C.y+'}'+
   '.jtl .bt{position:relative;background:'+C.base+';min-height:calc(var(--u)*96);display:flex;align-items:center;padding-left:calc(var(--u)*8)}'+
-  '.jtl .bt .ln{position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*8)}'+
+  '.jtl .bt .ln{position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*8);box-shadow:inset 0 0 0 1px rgba(128,128,128,.7)}'+
   '.jtl .ic{width:calc(var(--u)*70);flex:none;display:flex;align-items:center;justify-content:center}'+
   '.jtl .no{width:calc(var(--u)*96);flex:none;text-align:center;font-family:"Barlow Semi Condensed","Barlow Condensed",sans-serif;font-size:calc(var(--u)*60);line-height:1;font-variant-numeric:tabular-nums}'+
   '.jtl .who{flex:1;min-width:0;padding:0 calc(var(--u)*20) 0 calc(var(--u)*4)}'+
