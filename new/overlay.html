@@ -74,7 +74,7 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
     M=(r[0].matches||[]).find(function(x){return x.matchId===MID;});
     if(!M)return;
     var col={},emb={};((r[1]&&r[1].teams)||[]).forEach(function(t){if(!t.profile)return;if(t.profile.color)col[t.team.id]=t.profile.color;emb[t.team.id]=embUrl(t.profile.emblem);});
-    T.home={short:M.home.short,name:M.home.name||M.home.short,color:col[M.home.id],emblem:emb[M.home.id]||''};T.away={short:M.away.short,name:M.away.name||M.away.short,color:col[M.away.id],emblem:emb[M.away.id]||''};tl.teams=T;
+    T.home={short:M.home.short,name:M.home.name||M.home.short,color:col[M.home.id],tc:col[M.home.id],emblem:emb[M.home.id]||''};T.away={short:M.away.short,name:M.away.name||M.away.short,color:col[M.away.id],tc:col[M.away.id],emblem:emb[M.away.id]||''};tl.teams=T;
     COMPNAME=(r[0].competition&&r[0].competition.name)||'';
     draw();
   });
@@ -92,6 +92,8 @@ body.bg #stage{background:linear-gradient(#5d7d4f,#3f6b35)}
   function draw(){
     if(!M)return;
     var lv=cur(),st,score=M.score||{home:0,away:0},reds={home:[],away:[]},pk=M.score&&M.score.pk||null,hidden=false;
+    // ユニフォームの色（公式記録の入力で、マッチミーティングで決めた色を選ぶ）。選んでいないチームはチームカラー
+    ['home','away'].forEach(function(sd){var u=lv&&lv.uni&&lv.uni[sd];T[sd].color=/^#[0-9a-f]{6}$/i.test(u||'')?u:T[sd].tc;});
     if(lv){
       score=lv.score;pk=lv.pk;reds=JUFA_TL.reds(lv.cards);
       if(lv.state!=='live')st={phase:'FT'};
