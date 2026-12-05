@@ -9,9 +9,11 @@
 <link rel="alternate" hreflang="en" href="https://www.jufahokkaido.com/new/en/venues.html">
 <link rel="alternate" hreflang="x-default" href="https://www.jufahokkaido.com/new/venues.html">
 <!-- /i18n:head -->
-<meta name="theme-color" content="#071b2e">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../results/favicon.png" sizes="32x32">
-<link rel="apple-touch-icon" href="../results/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="./img/app/icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="JUFA北海道">
 <meta name="robots" content="noindex,nofollow">
 <title>会場案内 | 北海道学生サッカー連盟</title>
 <meta name="description" content="北海道学生サッカーの試合会場の案内（地図・アクセス・写真）">
@@ -189,7 +191,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .vcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:90px}
 .vcard.hl{outline:2px solid var(--red)}
-.vph{aspect-ratio:16/9;background:#1a2430;display:grid;place-items:center;color:#7d8b99;font-size:12px}
+.vph{aspect-ratio:16/9;background:#1a2430;display:grid;place-items:center;color:#8d9aa7;font-size:12px}
 .vph img{width:100%;height:100%;object-fit:cover;display:block}
 .vbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .vbody h3{margin:0;font-size:16px;font-weight:900;line-height:1.4}
@@ -201,6 +203,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
 .ctabs button{border:1px solid var(--line);background:transparent;color:inherit;padding:8px 16px;border-radius:30px;font:700 13px "Noto Sans JP",sans-serif;cursor:pointer}
 .ctabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.ctabs button[aria-selected=true] .cnt{opacity:1}
 .rules{display:grid;gap:14px}
 .rule{border:1px solid var(--line);border-radius:14px;padding:18px 22px}
 .rule h3{margin:0 0 10px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
@@ -222,7 +225,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .warnbox{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.8;margin-bottom:14px}
 @media(max-width:680px){.rule{padding:14px 16px}.rule ul{font-size:14px}}
 </style>
-<link rel="stylesheet" href="./theme.css?v=20261130">
+<link rel="stylesheet" href="./theme.css?v=20261205">
 <script src="./site.js?v=20261123a"></script>
 </head>
 <body>
@@ -243,7 +246,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </nav>
   </div>
 </header>
-<script src="./nav.js?v=20261202"></script>
+<script src="./nav.js?v=20261205"></script>
 
 <section class="pagehead"><div class="wrap">
   <div class="crumb"><a href="./">ホーム</a> ／ <a href="./info.html">大会情報</a> ／ 会場案内</div>
@@ -352,6 +355,6 @@ $('menu')?.addEventListener('click',e=>{const n=$('nav');const o=n.classList.tog
 <script src="./alert.js"></script>
 <script src="./hit.js"></script>
 <script src="reveal.js" defer></script>
-<script src="./en.js?v=20261201"></script>
+<script src="./en.js?v=20261205"></script>
 </body>
 </html>

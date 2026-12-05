@@ -51,7 +51,7 @@
 .sp-tier+.sp-tier{margin-top:30px;padding-top:26px;border-top:1px solid #e5e5e5}
 .sp-tier h3{margin:0 0 16px;text-align:center}
 .sp-tier h3 .sp-lbl{display:block;font-size:15px;color:#111}
-.sp-tier h3 small{display:block;font-size:12px;color:#777;font-weight:700;margin-top:2px}
+.sp-tier h3 small{display:block;font-size:12px;color:#666;font-weight:700;margin-top:2px}
 .sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--w),42%),var(--w)));justify-content:center;gap:18px 34px}
 .sp-grid .sp-logo{height:var(--h);padding:6px}
 @media(max-width:560px){.sp-grid{gap:12px 16px}}

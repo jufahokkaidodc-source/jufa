@@ -9,9 +9,11 @@
 <link rel="alternate" hreflang="en" href="https://www.jufahokkaido.com/new/en/info.html">
 <link rel="alternate" hreflang="x-default" href="https://www.jufahokkaido.com/new/info.html">
 <!-- /i18n:head -->
-<meta name="theme-color" content="#071b2e">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../results/favicon.png" sizes="32x32">
-<link rel="apple-touch-icon" href="../results/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="./img/app/icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="JUFA北海道">
 <meta name="robots" content="noindex,nofollow">
 <title>大会情報 | 北海道学生サッカー連盟</title>
 <meta name="description" content="大会要項・レギュレーション（試合時間・交代・警告と出場停止・入替え）・当番校の仕事">
@@ -205,7 +207,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tl .tb ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:14px;line-height:1.7}
 @media(max-width:480px){.tl>li{grid-template-columns:1fr;gap:2px}}
 </style>
-<link rel="stylesheet" href="./theme.css?v=20261130">
+<link rel="stylesheet" href="./theme.css?v=20261205">
 <script src="./site.js?v=20261123a"></script>
 </head>
 <body>
@@ -226,7 +228,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </nav>
   </div>
 </header>
-<script src="./nav.js?v=20261202"></script>
+<script src="./nav.js?v=20261205"></script>
 
 <section class="pagehead"><div class="wrap">
   <div class="crumb"><a href="./">ホーム</a> ／ 大会情報</div>
@@ -358,7 +360,7 @@ function draw(){
       '<div class="card docs" style="margin-bottom:16px">'+pdfsOf(c).map(pdfRow).join('')+'</div>'+
       (c.partial?'<div class="warnbox">この大会のレギュレーションは、まだ一部だけです。くわしくは大会要項（PDF）で確かめてください。</div>':'')+
       sumTable(c.summary)+rules(c.rules)+
-      (c.comps?.length?'<p class="note" style="margin-top:14px">日程・結果・順位は <a href="./results.html?comp='+encodeURIComponent(c.comps[0])+'" style="color:var(--red);text-decoration:underline">大会記録</a> で見られます。</p>':'')],
+      (c.comps?.length?'<p class="note" style="margin-top:14px">日程・結果・順位は <a href="./results.html?comp='+encodeURIComponent(c.comps[0])+'" style="color:var(--blue);text-decoration:underline">大会記録</a> で見られます。</p>':'')],
     ['common','COMMON','どの大会でも共通のこと',rules(d.common)]
   ];
   if(d.registration)parts.push(['registration','REGISTRATION','選手登録の手続き','<p class="lead">'+esc(d.registration.lead)+'</p>'+rules(d.registration.steps)]);
@@ -386,6 +388,6 @@ $('menu')?.addEventListener('click',e=>{const n=$('nav');const o=n.classList.tog
 </script>
 <script src="./alert.js"></script>
 <script src="./hit.js"></script>
-<script src="./en.js?v=20261201"></script>
+<script src="./en.js?v=20261205"></script>
 </body>
 </html>

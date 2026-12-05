@@ -159,5 +159,7 @@
   function rank(list,key,dir){var a=list.slice().sort(function(x,y){var u=x[key],v=y[key];if(u==null&&v==null)return 0;if(u==null)return 1;if(v==null)return -1;return dir==='asc'?u-v:v-u;});
     var prev=null,r=0;a.forEach(function(x,i){if(x[key]==null){x._rank=null;return;}if(prev===null||x[key]!==prev){r=i+1;prev=x[key];}x._rank=r;});return a;}
 
-  window.JUFA_STATS={season:season,rank:rank,nm:nm,DEF:DEF,BANDS:['1-15','16-30','31-45','46-60','61-75','76-90','extra','unknown']};
+  // V：計算のしかたの版。計算を変えたら V を変える。連盟のシステム（server/app/src/site/statlib.js）にも同じファイルを入れると、
+  //    選手名鑑の軽いまとめ（data/players-年度.json。v が同じときだけ使う）も新しい計算になる
+  window.JUFA_STATS={V:'2026-12a',season:season,rank:rank,nm:nm,DEF:DEF,BANDS:['1-15','16-30','31-45','46-60','61-75','76-90','extra','unknown']};
 })();
