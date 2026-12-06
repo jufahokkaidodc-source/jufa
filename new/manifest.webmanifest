@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "北海道学生サッカー連盟",
+  "short_name": "JUFA北海道",
+  "description": "北海道の大学サッカーの日程・結果・順位表・選手名鑑・お知らせ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "日程・結果", "short_name": "日程・結果", "url": "./results.html", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "順位表", "short_name": "順位表", "url": "./results.html?tab=standings", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "選手名鑑", "short_name": "選手", "url": "./players.html", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "サイト内検索", "short_name": "検索", "url": "./search.html", "icons": [{ "src": "img/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

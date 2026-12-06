@@ -10,7 +10,7 @@
   //  ・前の ?lang=en・?lang=ja のリンクは、その言葉のページへ移す（同じ試合・タブ・選手のまま）
   const KEY = 'jufa_lang';
   const EN = window.JUFA_LANG === 'en';
-  const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery', 'favorites', 'guide', 'simulator', 'selection'];
+  const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery', 'favorites', 'guide', 'simulator', 'selection', 'search'];
   const pageOf = () => (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   const enPath = () => location.pathname.replace(/\/en\/([^/]*)$/, '/$1').replace(/\/([^/]*)$/, '/en/$1').replace(/\/en\/$/, '/en/index.html');
   const jaPath = () => location.pathname.replace(/\/en\/([^/]*)$/, '/$1');
@@ -138,7 +138,7 @@
   const REC = /record\.html/.test(location.pathname);
   if (REC) Object.assign(WORDS, {
     '公式記録': 'Official Match Report', '日時': 'Date', '会場名': 'Venue', '試合時間': 'Duration', 'ピッチ状態': 'Condition', '風': 'Wind', '当番校': 'Host', '副審1': 'AR 1', '副審2': 'AR 2',
-    '第4の審判': '4th official', 'チーム代表者サイン': 'Team representatives', '✓ 承認済み': '✓ Approved', '交代': 'Subs', '得点': 'Gls', '選手名': 'Player', '位置': 'Pos', '時間': 'Min', '計': 'Tot',
+    '第4の審判': '4th official', 'チーム代表者サイン': 'Team representatives', '✓ 承認済み': '✓ Approved', 'ホーム代表': 'Home rep.', 'アウェイ代表': 'Away rep.', '交代': 'Subs', '得点': 'Gls', '選手名': 'Player', '位置': 'Pos', '時間': 'Min', '計': 'Tot',
     '理由': 'Code', 'チーム合計': 'Team total', '得点者': 'Scorer', '延前': 'ET1', '延後': 'ET2', '前半': '1st', '後半': '2nd', '延長': 'ET', '先攻': '1st', '後攻': '2nd', '成功': 'Scored', '結果': 'Result',
     '印刷・PDF': 'Print / PDF', '‹ 試合の詳細': '‹ Match details', '試合の詳細に戻る': 'Back to match details', '公式記録 | 北海道学生サッカー連盟': 'Official Match Report | Hokkaido University Football Association',
     '得点経過　～ ドリブル　→ ゴロパス　↑ 浮き球パス　× 混戦　S シュート　H ヘディング': 'Build-up:  ～ dribble  → ground pass  ↑ lofted pass  × scramble  S shot  H header',

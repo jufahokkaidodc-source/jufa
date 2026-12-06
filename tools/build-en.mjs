@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const NEW = path.join(ROOT, 'new');
 const SITE = 'https://www.jufahokkaido.com/new/';
 // 英語のページを作るページ（en.js の PAGES と同じ）
-export const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery', 'favorites', 'guide', 'simulator', 'selection'];
+export const PAGES = ['index', 'results', 'team', 'player', 'news', 'about', 'venues', 'info', 'history', 'schedule', 'partners', 'career', 'privacy', 'record', 'players', 'stats', 'videos', 'gallery', 'favorites', 'guide', 'simulator', 'selection', 'search'];
 // 中身（記事・紹介文など）が日本語だけのことがあるページ：上に一言出す
 const JA_CONTENT = { news: 'News articles are published in Japanese. Some articles may not be available in English.', team: 'Club profiles and news are provided by each university and may be in Japanese only.',
   about: 'Some content on this page is available in Japanese only.', info: 'Competition regulations are in Japanese. The Japanese version is the official text.',
@@ -60,7 +60,7 @@ function jaPage(page, html) {
   // 日本語のページ：canonical・hreflang と、言葉の切りかえ（en.js）
   const f = page === 'index' ? '' : page + '.html';
   html = setBlock(html, /<meta name="viewport"[^>]*>/, [`<link rel="canonical" href="${SITE}${f}">`, ...alt(page)].join('\n'));
-  if (!/src="\.\/en\.js/.test(html)) html = html.replace(/<\/body>/i, '<script src="./en.js?v=20261201"></script>\n</body>');
+  if (!/src="\.\/en\.js/.test(html)) html = html.replace(/<\/body>/i, '<script src="./en.js?v=20261205"></script>\n</body>');
   return html;
 }
 function enPage(page, ja, missing) {
@@ -77,8 +77,8 @@ function enPage(page, ja, missing) {
   html = html.replace(/<head>/i, `<head>\n<!-- 自動で作ったページ（tools/build-en.mjs）。手で直さない。日本語のページ new/${page}.html と辞書 new/i18n/en.json を直して作り直す -->\n${head}`);
   // 辞書（ページを開いたあとに出る文にも使う）と en.js
   //  en.js がもう読みこまれているページ（大会記録など。データを読む前に要る）は、その場所の前に辞書を入れる
-  if (/<script src="\.\/en\.js[^"]*"><\/script>/.test(html)) html = html.replace(/<script src="\.\/en\.js/, '<script src="./i18n/en.js?v=20261201"></script>\n<script src="./en.js');
-  else html = html.replace(/<\/body>/i, `<script src="./i18n/en.js?v=20261201"></script>\n<script src="./en.js?v=20261201"></script>\n</body>`);
+  if (/<script src="\.\/en\.js[^"]*"><\/script>/.test(html)) html = html.replace(/<script src="\.\/en\.js/, '<script src="./i18n/en.js?v=20261205"></script>\n<script src="./en.js');
+  else html = html.replace(/<\/body>/i, `<script src="./i18n/en.js?v=20261205"></script>\n<script src="./en.js?v=20261205"></script>\n</body>`);
   // 日本語だけの中身があるページ：上に一言
   if (JA_CONTENT[page]) html = html.replace(/(<body[^>]*>)/i, `$1\n<div class="jaonly nolang" role="note" style="background:#222;color:#ddd;font:500 13px/1.6 'Noto Sans JP',sans-serif;text-align:center;padding:6px 12px">${JA_CONTENT[page]} <a href="${page === 'index' ? './' : page + '.html'}" lang="ja" hreflang="ja" style="color:#ff4d57;font-weight:700" data-ja="1">日本語のページ</a></div>`);
   return html;
@@ -101,7 +101,7 @@ for (const page of PAGES) {
 // 辞書を、ページで使う形（i18n/en.js）にも
 const dictJs = `/* 自動で作ったファイル（tools/build-en.mjs）。直すのは new/i18n/en.json */\nwindow.JUFA_I18N_EN={words:${JSON.stringify(DICT)}};\n`;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-  PAGES.filter((p) => p !== 'record' && p !== 'player').flatMap((p) => {
+  PAGES.filter((p) => p !== 'record' && p !== 'player' && p !== 'search').flatMap((p) => {
     const ja = SITE + (p === 'index' ? '' : p + '.html'), en = `${SITE}en/${p}.html`;
     const links = `<xhtml:link rel="alternate" hreflang="ja" href="${ja}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ja}"/>`;
     return [`<url><loc>${ja}</loc>${links}</url>`, `<url><loc>${en}</loc>${links}</url>`];

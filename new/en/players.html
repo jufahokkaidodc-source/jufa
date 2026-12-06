@@ -13,9 +13,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-<meta name="theme-color" content="#071b2e">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../results/favicon.png" sizes="32x32">
-<link rel="apple-touch-icon" href="../results/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="./img/app/icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="JUFA Hokkaido">
 <meta name="robots" content="noindex,nofollow">
 <title>Players | JUFA Hokkaido</title>
 <meta name="description" content="Player directory of university football in Hokkaido. Search by name, club, season, position and year.">
@@ -201,7 +203,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pl-more{display:block;margin:18px auto 0;min-height:48px;padding:10px 24px;font:inherit;font-weight:700;background:transparent;color:#fff;border:1px solid #555;border-radius:2px;cursor:pointer}
 
 </style>
-<link rel="stylesheet" href="./theme.css?v=20261130">
+<link rel="stylesheet" href="./theme.css?v=20261205">
 <script src="./site.js?v=20261123a"></script>
 </head>
 <body>
@@ -221,7 +223,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </nav>
   </div>
 </header>
-<script src="./nav.js?v=20261202"></script>
+<script src="./nav.js?v=20261205"></script>
 <section class="pagehead"><div class="wrap">
   <div class="crumb"><a href="./">Home</a> / Players</div>
   <div class="eyebrow">PLAYERS</div><h1>Player Directory</h1>
@@ -251,9 +253,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 </footer>
 <script src="./fav.js?v=20261202"></script>
-<script src="./statlib.js?v=20261202"></script>
-<script src="./i18n/en.js?v=20261201"></script>
-<script src="./en.js?v=20261201"></script>
+<script src="./statlib.js?v=20261205"></script>
+<script src="./i18n/en.js?v=20261205"></script>
+<script src="./en.js?v=20261205"></script>
 <script>
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('menu').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(o))});
@@ -270,6 +272,15 @@ const SIL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r=
 function save(){const q=new URLSearchParams();Object.entries(S).forEach(([k,v])=>{if(v)q.set(k,v);});history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));}
 async function loadSeason(){
   const comps=COMPS.filter(c=>String(c.year)===S.season&&!/-PRE$/.test(c.id));
+  // 軽いまとめ（data/players-年度.json。連盟のシステムが、同じ statlib.js で先に作る）があれば、それだけを読む。
+  //  集計の版（v）か大会の顔ぶれがちがうときは、今までどおり全部を読む
+  const sum=await getJSON('players-'+encodeURIComponent(S.season)+'.json').catch(()=>null);
+  if(sum&&sum.ok&&sum.stats&&window.JUFA_STATS&&sum.v===JUFA_STATS.V&&(sum.comps||[]).slice().sort().join()===comps.map(c=>c.id).sort().join()){
+    P=sum.players||[];STS={players:{}};P.forEach(p=>{if(p.t)STS.players[p.id]={total:p.t,byComp:p.c||{}};});
+    P.sort((a,b)=>a.univ.localeCompare(b.univ,'ja')||(Number(a.nos[a.comps[0]])||999)-(Number(b.nos[b.comps[0]])||999));
+    if(EN){await jufaEN.ready;P.forEach(p=>{p.en=jufaEN.player(p.name,p.univ);});}
+    return filters(comps);
+  }
   const rs=await Promise.all(comps.map(c=>getJSON(encodeURIComponent(c.id)+'-roster.json').then(d=>[c,d]).catch(()=>null)));
   const by={};
   for(const x of rs){if(!x)continue;const [c,d]=x;
@@ -281,6 +292,10 @@ async function loadSeason(){
   if(EN){await jufaEN.ready;P.forEach(p=>{p.en=jufaEN.player(p.name,p.univ);});}
   // 成績（statlib.js：公式記録・試合報告から同じ計算）。大会をえらんだときは、その大会の成績
   try{STS=window.JUFA_STATS?await JUFA_STATS.season(S.season):null;}catch(e){STS=null;}
+  filters(comps);
+}
+// 絞りこみの選択肢（出身校・学年・大会・大学）を作って、はじめの60人を出す
+function filters(comps){
   const schools=[...new Set(P.map(p=>p.school).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));$('schoolBox').hidden=!schools.length;
   $('school').innerHTML='<option value="">すべて</option>'+schools.map(x=>'<option'+(x===S.school?' selected':'')+'>'+esc(x)+'</option>').join('');if(!schools.includes(S.school))S.school='';
   $('gradeBox').hidden=!P.some(p=>p.grade);if($('gradeBox').hidden)S.grade='';
