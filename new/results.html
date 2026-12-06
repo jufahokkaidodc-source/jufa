@@ -1107,12 +1107,13 @@ function lvAt(id,lag){const a=LVH[id]||[];if(!a.length)return null;let o=a[0];co
 const sbEmb=t=>{const p=profOf(t);return emblemUrl(p?.emblem)||embFor(t.univ,t.name,t.short)};
 const sbTeams=m=>({home:{short:m.home.short,color:teamColor(m.home),emblem:sbEmb(m.home)},away:{short:m.away.short,color:teamColor(m.away),emblem:sbEmb(m.away)}});
 /* ライブが終わって録画（アーカイブ）を見ているか：YouTube の長さが増えなくなった・ライブでないと分かった
-   ・試合が進んでいる（前半・後半などを始めて75分以内）あいだは、ライブを見ているとする（iPad などで長さが増えないことがあるため）
+   ・試合が進んでいる（前半・後半などを始めて75分以内）・ハーフタイム・試合終了から30分以内は、ライブを見ているとする
+     （パソコン・iPad とも、ライブでも長さが増えないことがあるため）
    ・長さが増えないかは、時計ではなく再生が進んだ秒で見る（止めているあいだは決めない） */
 const VOD={d:0,t:0,yes:false};
 function running(lv){
   const c=lv&&lv.state==='live'&&lv.clock;if(!c)return false;
-  for(const k of ['延長後半','延長前半','後半','前半']){const P=c[k];if(P&&P.s)return !P.e&&Date.now()-Number(P.s)<75*60000;}
+  for(const k of ['PK戦','延長後半','延長前半','後半','前半']){const P=c[k];if(P&&P.s)return Date.now()-Number(P.e||P.s)<(P.e?30:75)*60000;}
   return false;
 }
 function isVod(lv){
