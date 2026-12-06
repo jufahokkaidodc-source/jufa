@@ -279,6 +279,7 @@ const FORM_GROUPS=[
     ['kessan4-rent.pdf','決算様式4（賃借料）','会場使用料のレシート・領収書を貼ります'],
     ['kessan4-supplies.pdf','決算様式4（消耗品費）','石灰代・ペイント代のレシート・領収書を貼ります']]],
   ['読んでおく','',[
+    ['duty-guide.pdf','当番校の運営について','当番校の仕事・持ち物のチェック・役割分担・問題事項報告書・会場校の仕事・学連への連絡のしかた（2027年度版）'],
     ['duty-manual.pdf','当番校マニュアル','当番校の仕事とシステムの使い方（スタメンの確認・公式記録の入力・主審との確認・電波が悪いとき）']]]
 ];
 const KICKOFF_URL='https://kickoff.jfa.jp/';
@@ -371,7 +372,7 @@ function draw(){
   if(d.registration)parts.push(['registration','REGISTRATION','選手登録の手続き','<p class="lead">'+esc(d.registration.lead)+'</p>'+rules(d.registration.steps)]);
   // 当番校の試合の日のタイムライン（キックオフの時刻を入れると、それぞれの時刻が出る）
   parts.push(['timeline','TIMELINE','当番校の試合の日の流れ',tlHtml()]);
-  // 当番校の書類（new/docs/forms/）。担当者の連絡先が入った「当番校の運営について」は載せない（チームページの「書類」にある）
+  // 当番校の書類（new/docs/forms/）。「当番校の運営について」は 2027年度版から電話番号・住所を入れないので、ここにも載せる
   parts.push(['forms','FORMS','当番校の書類',formsHtml()]);
   parts.push(['venues','VENUES','会場案内','<div class="card docs"><a href="./venues.html"><span class="ic">MAP</span><span><b>会場案内</b><small>北海道の地図と、エリアごとの会場の一覧（アクセス・写真）</small></span><span class="go">開く ›</span></a></div>']);
   if(d.faq?.length)parts.push(['faq','FAQ','よくある質問','<div class="faq">'+d.faq.map(f=>'<details><summary>'+esc(f.q)+'</summary><p>'+esc(f.a)+'</p></details>').join('')+'</div>']);
