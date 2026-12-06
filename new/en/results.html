@@ -1083,27 +1083,52 @@ function overlay(m,lv){
   return '<div class="vov">'+JUFA_SB.html(liveSB(m))+'</div>';
 }
 /* 配信の遅れ：YouTube の映像は、現地より遅れて届く。グラフィックも、その分だけ遅らせて出す
-   遅れ＝公式記録の入力の「📺 配信」で測った秒（bc.lag）＋見ている人が一時停止・巻き戻しで遅れている分（YouTube の再生位置から） */
-const LVH={};
-function lvPush(id,lv){const a=LVH[id]=LVH[id]||[];if(a.length&&a[a.length-1].lv===lv)return;a.push({at:Date.now(),lv});while(a.length>2&&Date.now()-a[1].at>300000)a.shift();}
+   遅れ＝公式記録の入力の「📺 配信」で測った秒（bc.lag）＋見ている人が一時停止・巻き戻しで遅れている分（YouTube の再生位置から）
+   速報は、中身が変わったときだけ、2時間分まで覚えておく（巻き戻して見ている人に、先の点数を見せないため） */
+const LVH={},LVMAX=7200000;
+function lvPush(id,lv){const a=LVH[id]=LVH[id]||[];if(a.length&&a[a.length-1].lv===lv)return;let k='';try{k=JSON.stringify(lv);}catch(e){}if(a.length&&k&&a[a.length-1].k===k)return;a.push({at:Date.now(),lv,k});while(a.length>2&&Date.now()-a[1].at>LVMAX)a.shift();}
 let LIVEP=null;
-function lagMs(lv){
-  let ms=((lv&&lv.bc&&Number(lv.bc.lag))||0)*1000;
-  try{if(LIVEP&&typeof LIVEP.getDuration==='function'){const d=LIVEP.getDuration(),t=LIVEP.getCurrentTime();if(d>0&&t>0&&d-t>10&&d-t<7200)ms+=(d-t)*1000;}}catch(e){}
-  return ms;
+/* 見ている人の遅れ（一時停止・巻き戻しの分）：再生位置が、時計どおりに進んでいるかで測る
+   （今の時刻 − 再生位置）は、ふつうに見ているあいだは変わらない。一時停止・巻き戻しで大きくなり、ライブの先頭に戻ると小さくなる
+   YouTube の長さ（getDuration）との差は使わない：iPad などでは、ライブの先頭で見ていても「配信が始まってからの時間」だけ差が出て、
+   グラフィックが試合の始め（00:00）まで戻り、消えてしまうため */
+const BEH={p:null,min:null,t:null};
+function behindMs(){
+  try{
+    const p=LIVEP;if(!p||typeof p.getCurrentTime!=='function')return 0;
+    if(BEH.p!==p){BEH.p=p;BEH.min=null;BEH.t=null;}
+    const t=Number(p.getCurrentTime())||0;if(!(t>0))return 0;
+    if(BEH.t!=null&&t<3&&BEH.t>30)BEH.min=null; // 映像を読み直した（再生位置が0に戻った）：測り直す
+    BEH.t=t;
+    const off=Date.now()-t*1000;
+    if(BEH.min==null||off<BEH.min)BEH.min=off;
+    const x=off-BEH.min;
+    return x>8000?Math.min(x,LVMAX):0;
+  }catch(e){return 0;}
 }
+function lagMs(lv){return ((lv&&lv.bc&&Number(lv.bc.lag))||0)*1000+behindMs();}
 function lvAt(id,lag){const a=LVH[id]||[];if(!a.length)return null;let o=a[0];const at=Date.now()-lag;a.forEach(x=>{if(x.at<=at)o=x;});return o.lv;}
 /* スコアバグ（scorebug.js）に渡す形 */
 const sbEmb=t=>{const p=profOf(t);return emblemUrl(p?.emblem)||embFor(t.univ,t.name,t.short)};
 const sbTeams=m=>({home:{short:m.home.short,color:teamColor(m.home),emblem:sbEmb(m.home)},away:{short:m.away.short,color:teamColor(m.away),emblem:sbEmb(m.away)}});
-/* ライブが終わって録画（アーカイブ）を見ているか：YouTube の長さが増えなくなった・ライブでないと分かった */
-const VOD={d:0,at:0,yes:false};
-function isVod(){
+/* ライブが終わって録画（アーカイブ）を見ているか：YouTube の長さが増えなくなった・ライブでないと分かった
+   ・試合が進んでいる（前半・後半などを始めて75分以内）あいだは、ライブを見ているとする（iPad などで長さが増えないことがあるため）
+   ・長さが増えないかは、時計ではなく再生が進んだ秒で見る（止めているあいだは決めない） */
+const VOD={d:0,t:0,yes:false};
+function running(lv){
+  const c=lv&&lv.state==='live'&&lv.clock;if(!c)return false;
+  for(const k of ['延長後半','延長前半','後半','前半']){const P=c[k];if(P&&P.s)return !P.e&&Date.now()-Number(P.s)<75*60000;}
+  return false;
+}
+function isVod(lv){
   try{
+    if(running(lv))return VOD.yes=false;
     if(!LIVEP||typeof LIVEP.getDuration!=='function')return VOD.yes;
-    const vd=LIVEP.getVideoData&&LIVEP.getVideoData();if(vd&&vd.isLive===false&&LIVEP.getDuration()>0)return VOD.yes=true;
-    const d=LIVEP.getDuration();if(!(d>0))return VOD.yes;
-    if(d!==VOD.d){VOD.d=d;VOD.at=Date.now();VOD.yes=false;}else if(Date.now()-VOD.at>12000)VOD.yes=true;
+    const vd=LIVEP.getVideoData&&LIVEP.getVideoData();
+    if(vd&&vd.isLive===true)return VOD.yes=false;
+    const d=LIVEP.getDuration(),t=Number(LIVEP.getCurrentTime())||0;if(!(d>0))return VOD.yes;
+    if(vd&&vd.isLive===false)return VOD.yes=true;
+    if(d!==VOD.d||t<VOD.t){VOD.d=d;VOD.t=t;VOD.yes=false;}else if(t-VOD.t>20)VOD.yes=true;
   }catch(e){}
   return VOD.yes;
 }
@@ -1111,7 +1136,7 @@ function isVod(){
 const noBug=m=>{const v=window.JUFA_VIDEO&&JUFA_VIDEO.of(m.matchId);return !!(v&&v.nobug);};
 function liveSB(m){
   // 録画を見ている（キックオフの位置が入っていない）：どこを見ているか分からないので、結果・スタッツなどは出さない
-  if(isVod()){if(HBD)HBD.tick(null,{off:true});const vf=document.querySelector('#mvid .vframe');if(vf)vf.classList.remove('bd-on');if(HTL)HTL.clear();return Object.assign(sbTeams(m),{phase:'pre',hidden:true});}
+  if(isVod(VLIVE.lv)){if(HBD)HBD.tick(null,{off:true});const vf=document.querySelector('#mvid .vframe');if(vf)vf.classList.remove('bd-on');if(HTL)HTL.clear();return Object.assign(sbTeams(m),{phase:'pre',hidden:true});}
   const latest=VLIVE.lv,lag=lagMs(latest),lv=lvAt(m.matchId,lag)||latest,tnow=Date.now()-lag;
   // 新しい出来事 → テロップ（遅らせた中身で）
   if(HTL&&lv!==VLIVE.seen){VLIVE.seen=lv;const r=JUFA_TL.fromLive(HMARK,lv);HMARK=r.mark;if(r.events.length)setTimeout(()=>r.events.forEach(HTL.push),0);}
