@@ -467,7 +467,6 @@ html{scroll-padding-top:0}
 .mv-match>.mv-c{grid-area:2/2/3/4;position:relative;z-index:1;max-width:28vw}
 .mv-tm>b{align-self:start;text-align:center;max-width:100%;padding:0 12px;margin-top:16px}
 .mv-in>.mv-btn{grid-area:3/2/4/4;align-self:start;margin:16px 0 46px}
-.mv-in>.mv-dots{grid-area:3/2/4/4;align-self:end}
 .mv-tm b{font-size:clamp(15px,2.4vw,26px);text-shadow:0 1px 2px rgba(0,0,0,.35);word-break:keep-all;overflow-wrap:anywhere}
 .mv-tm b{font-size:clamp(14px,2.2vw,22px);font-weight:900;line-height:1.35;overflow-wrap:anywhere}
 /* エンブレムは白い丸にのせず、チームカラーの上にそのまま（画像がないチームは頭文字を白い線の丸で） */
@@ -509,10 +508,6 @@ html{scroll-padding-top:0}
 .mv-bg:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(255,255,255,.45);z-index:1}
 .mv-btn span{font-family:var(--num);font-size:22px;line-height:1}
 .mv-btn:hover{background:#f0f0f0}
-.mv-dots{display:flex;gap:2px;margin-top:10px;min-height:28px}
-.mv-dots button{width:28px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center}
-.mv-dots button:before{content:"";width:8px;height:8px;border-radius:50%;background:#ffffff70;transition:.2s}
-.mv-dots button[aria-current=true]:before{background:#fff;width:28px;border-radius:4px}
 /* スマホ：上の段に大会名・日付・会場、まん中の段にエンブレム（1/4・3/4、上下の真ん中）、下の段にチーム名とボタン（小さめ） */
 @media(max-width:680px){.mv-in{padding:14px 0;min-height:0}
   .mv-match>.mv-c{grid-area:1/1/2/5;align-self:start;padding:0 16px 12px;max-width:none}
@@ -521,7 +516,6 @@ html{scroll-padding-top:0}
   .mv-tm>b{margin-top:8px;padding:0 8px}.mv-tm b{font-size:13px;line-height:1.45}.mv-emb{width:min(84%,40vw)}
   .mv-c .vn{font-size:12px}.mv-c .bx{margin-top:6px}
   .mv-in>.mv-btn{grid-area:3/1/4/5;margin:52px 0 40px;min-height:40px;padding:0 20px;font-size:13px;gap:6px}.mv-btn span{font-size:17px}
-  .mv-in>.mv-dots{grid-area:3/1/4/5}
 }
 /* スマホの横向きなど、高さが低い画面：注目の試合が画面の高さに入るように、エンブレムと日付を高さに合わせて小さく */
 @media(orientation:landscape) and (max-height:520px) and (min-width:681px){
@@ -605,7 +599,6 @@ html{scroll-padding-top:0}
 .mv-btn b{font-weight:900}.mv-btn i{width:1px;height:1.1em;background:currentColor;opacity:.35;margin:0 2px}
 .mv-btn:not(.done):not(.live) b,.mv-btn:not(.done):not(.live) i{display:none}
 .mv-btn.live{background:var(--red,#D80019);color:#fff}.mv-btn.live:hover{background:#c4000f}
-.mv.art .mv-in>.mv-dots{position:static;margin:6px auto 0;min-height:26px}
 @media(max-width:680px){
   .mv.art{--ah:84vw}
   .mv.art .mv-match{width:100%}
@@ -627,7 +620,6 @@ html{scroll-padding-top:0}
 .mv.post .mv-in{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(420px,44vw,620px);padding:30px 16px 16px;background:radial-gradient(70% 70% at 50% 45%,rgba(0,0,0,.55),rgba(0,0,0,.2))}
 .mv.post .mv-match{display:block;width:min(1100px,100%)}
 .mv.post .mv-in>.mv-btn{align-self:center;margin:20px 0 0;min-height:46px;padding:0 26px;font-size:15px}
-.mv.post .mv-in>.mv-dots{position:static;margin:10px auto 0}
 .ps{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:mvCIn .6s ease both;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .ps .psh{display:flex;flex-direction:column;align-items:center;gap:4px}
 .ps .eb{font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.92}
@@ -727,9 +719,8 @@ html{scroll-padding-top:0}
   .mv .mv-in,.mv.post .mv-in,.mv.art .mv-in{min-height:var(--mvh)}
 }
 /* ───── トップのスライドの調整（2026-11） ───── */
-/* スライドを選ぶ点：どのスライドでも同じ位置（スライドの下から10px） */
+/* 試合の一覧の場所：どのスライドでも同じ位置（スライドの下）。下の .mv-rail を見る */
 .mv .mv-in{padding-bottom:48px}
-.mv .mv-in>.mv-dots,.mv.art .mv-in>.mv-dots,.mv.post .mv-in>.mv-dots{position:absolute;left:0;right:0;bottom:10px;margin:0;justify-content:center;z-index:3}
 /* 左右の矢印：丸のまん中に（文字ではなく図で描く） */
 .mv-nav{align-items:center;justify-content:center;padding:0}
 .mv-nav svg{width:22px;height:22px;display:block}
@@ -807,6 +798,62 @@ html{scroll-padding-top:0}
   .ps-final .pfr{gap:6px}.ps-final .pfsc b{font-size:44px}.ps-final .pfs b{font-size:14px;text-wrap:balance}
   .ps .rl{font-size:13px;gap:6px 12px}.ps .rp b{font-size:16px}
 }
+/* ───── 試合の一覧・止めるボタン・残りの線（2026-12） ─────
+ * 点（●●●）の代わりに、スライドの下に試合の一覧。押すとその試合。今の試合は白く、切りかわるまでの残りを下の赤い線で
+ * 左はしに止めるボタン（自動で動くものには止める手段を。WCAG 2.2.2）。一覧が横に入りきらないときは横にスクロール */
+.mv{--rb:48px}.mv.multi{--rb:84px}
+.mv .mv-in,.mv.art .mv-in,.mv.post .mv-in{padding-bottom:var(--rb)}
+.mv-rail{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;width:min(100% - 32px,1200px);margin:0 auto}
+.mv-rail[hidden]{display:none}
+.mv-pp{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(10,10,10,.7);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.mv-pp svg{width:18px;height:18px;grid-area:1/1}.mv-pp .pl,.mv.stopped .mv-pp .pa{display:none}.mv.stopped .mv-pp .pl{display:block}
+.mv-pp:hover,.mv-pp:focus-visible{background:#000;border-color:#fff}
+.mv-rl{position:relative;flex:0 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0} /* 入りきるときは止めるボタンといっしょにまん中に。入りきらないときは横にスクロール */
+.mv-rl::-webkit-scrollbar{display:none}
+.mv-rl button{position:relative;flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:48px;min-width:118px;max-width:220px;padding:5px 12px 7px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,10,.72);color:#fff;text-align:left;cursor:pointer;overflow:hidden;font:inherit}
+.mv-rl button:hover{border-color:#fff}
+.mv-rl small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:1.3;color:#cfcfcf;white-space:nowrap}
+.mv-rl small i,.mv-rl b i{font-style:normal;font-family:var(--num),"Noto Sans JP",sans-serif;font-weight:800;letter-spacing:.02em}
+.mv-rl small em{font-style:normal;color:#ff6b73;display:inline-flex;align-items:center;gap:5px}
+.mv-rl small em:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:kLive 1.2s ease-in-out infinite}
+.mv-rl b{display:block;max-width:100%;font-size:14px;font-weight:900;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-rl b i{font-size:1.08em;margin:0 .1em}
+.mv-rl button[aria-current=true]{background:#fff;color:#111;border-color:#fff}
+.mv-rl button[aria-current=true] small{color:#555}.mv-rl button[aria-current=true] small em{color:var(--red,#D80019)}
+.mv-rl .pg{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red,#D80019);transform-origin:0 50%;transform:scaleX(0)}
+.mv-rl button:not([aria-current=true]) .pg,.mv.stopped .mv-rl .pg{display:none}
+@media(prefers-reduced-motion:reduce){.mv-rl small em:before{animation:none}}
+/* 左右の矢印：対戦カードのときは、上の絵の高さのまん中に（下の帯との境目にかからないように） */
+.mv.art .mv-nav{top:calc(var(--ah) / 2)}
+/* 試合前の下の行は会場だけ。会場名は会場案内へのリンク */
+.kvn{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.kvn:hover{text-decoration-thickness:2px}
+.kxi{font-size:14px;opacity:1}
+/* パソコン：上の絵を少し低くして、チーム名・日付・試合の一覧を大きく */
+@media(min-width:681px){
+  .mv{--mvh:clamp(560px,min(50vw,calc(100vh - 180px)),720px)}
+  .mv.art .mv-match{width:min(100%,1200px)}
+  .kx .kt{gap:10px;padding:16px 14px 14px}
+  .kx .kt .pe{width:clamp(56px,6vw,92px)}
+  .kx .kt b{font-size:clamp(16px,1.9vw,28px);line-height:1.3}
+  .kx .kcn{min-width:clamp(170px,20vw,290px)}
+  .kx .mid{font-size:14px;padding:7px 14px}
+  .kdt{font-size:clamp(40px,4.8vw,68px)}
+  .kko{font-size:clamp(16px,1.9vw,26px)}
+  .ksc{font-size:clamp(56px,7vw,104px)}
+  .kxi{font-size:clamp(14px,1.15vw,17px);margin-top:12px}
+  .mv-rl button{min-width:150px;min-height:54px;padding:6px 16px 8px}
+  .mv-rl small{font-size:13px}.mv-rl b{font-size:16px}
+  .mv.multi{--rb:92px}
+}
+@media(max-width:680px){
+  .mv{--mvh:max(560px,calc(84vw + 230px))}
+  .mv.multi{--rb:72px}
+  .mv-rail{bottom:10px;width:calc(100% - 24px);gap:6px}
+  .mv-rl button{min-width:104px;padding:4px 10px 6px}
+  .mv-rl b{font-size:13px}
+  .kxi{font-size:12.5px}
+}
 /* 読み込み中（最初のスライドを出すまで）：筆の背景・まん中の線・ボタン・点は出さず、黒い面に小さな「読み込み中」だけ。高さはスライドと同じ */
 .mv.loading .mv-bg,.mv.loading .mv-art,.mv.loading .mv-nm,.mv.loading .mv-in>*,.mv.loading .mv-nav,.mv.loading #mvJbg{display:none!important}
 .mv.loading{background:var(--bg)}
@@ -855,7 +902,7 @@ html{scroll-padding-top:0}
   <div class="mv-in">
     <div class="mv-match" id="mvMatch" aria-live="polite"></div>
     <a class="mv-btn" id="mvBtn" href="./results.html">試合情報はこちら<span aria-hidden="true">»</span></a>
-    <div class="mv-dots" id="mvDots"></div>
+    <div class="mv-rail" id="mvRail" hidden><button type="button" class="mv-pp" id="mvPP" aria-pressed="false" aria-label="スライドを止める"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></button><div class="mv-rl" id="mvList" role="group" aria-label="試合の一覧"></div></div>
   </div>
   <button type="button" class="mv-nav p" id="mvPrev" aria-label="前のスライド"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="mv-nav n" id="mvNext" aria-label="次のスライド"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </section>
@@ -1214,8 +1261,10 @@ function renderTopics(ms,scorers,compName){
   $('topics').innerHTML=items.length?items.slice(0,NEWS_N()).map(it=>'<a href="'+esc(it.href||detail(S.id))+'"><time>'+esc(it.date?fmtDate(it.date):'')+'<span class="cat'+(it.news?' nw':'')+'">'+esc(it.cat)+'</span>'+(it.imp?'<span class="cat imp">重要</span>':'')+'</time><p>'+esc(it.text)+'</p></a>').join(''):'<p class="empty">'+esc(compName)+'のトピックスはまだありません。</p>';
 }
 
-/* マッチビジュアル：注目の試合（速報中 → 今日・これからの試合 → なければ最近の結果）を5試合まで、6秒ごとに切り替え */
-const MV={list:[],i:0,timer:null,paused:false};
+/* マッチビジュアル：注目の試合（今日の試合を全部 → なければ次の試合日の試合を全部 → なければ最近の結果）。6秒ごとに切り替え。下に試合の一覧と止めるボタン（2026-12） */
+const MV={list:[],i:0,timer:null,paused:false,t:0,vis:true};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+MV.user=RM.matches; // 止めるボタンで止めたとき（動きを減らす設定の人は、はじめから止めておく）
 /* 背景にする色：明るい色は白い文字が読めるように暗くする */
 function lum(c){const n=parseInt(c.slice(1),16),L=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*L[0]+.7152*L[1]+.0722*L[2]}
 /* 背景の明るさにかかわらず、エンブレムに白い光を付ける大学（2026-10 事務局決定） */
@@ -1254,8 +1303,15 @@ function matchColors(m){
 function renderMV(ms,compLabel){
   const today=jstToday(),o=order(ms||[]).filter(m=>m.home&&m.away&&typeof m.home==='object'&&typeof m.away==='object');
   const live=o.filter(m=>liveOf(m)),up=o.filter(m=>!isDone(m)&&!liveOf(m)&&(m.date||'9999')>=today&&!/中止|延期/.test(m.status||''));
-  let list=live.concat(up).slice(0,5);
-  if(!list.length)list=o.filter(isDone).slice(-5).reverse();
+  // 今日の試合は、終わった試合もふくめて全部。今日の試合がない・もう全部終わったときは、次の試合日の試合も全部（少ない日は、その次の日も）
+  const day=m=>String(m.date||'').slice(0,10);
+  let list=o.filter(m=>day(m)===today&&!/中止|延期/.test(m.status||''));
+  if(!list.some(m=>!isDone(m)))for(const d of [...new Set(up.map(day).filter(d=>d>today))].sort()){list=list.concat(up.filter(m=>day(m)===d));if(list.filter(m=>!isDone(m)).length>=3)break}
+  list=live.filter(m=>!list.includes(m)).concat(list); // 日付がずれていても、速報中の試合は出す
+  if(!list.length)list=up.slice(0,5); // 日付がまだ決まっていない試合
+  // これからの試合がないとき：最後に試合があった日の結果を全部（1試合だけの日は、最近の5試合）
+  if(!list.length){const ld=day(o.filter(isDone).pop()||{}),same=o.filter(m=>isDone(m)&&day(m)===ld);list=same.length>=2?same:o.filter(isDone).slice(-5).reverse()}
+  list=list.slice(0,24);
   // シーズンオフ：これからの試合がなく、最後の試合から2週間たったら、終わった試合ではなく「全日程終了」と優勝チームを出す
   const lastDone=o.filter(isDone).pop(),ld=lastDone?daysUntil(lastDone.date):null;
   //   延期などでまだ終わっていない試合があるときは、優勝・全日程終了を出さない（結果が確定していないため）
@@ -1266,10 +1322,13 @@ function renderMV(ms,compLabel){
   if(st.allDone&&!live.length){const post=buildPost(S.d||{},ms||[]);if(post.length)list=post.concat(ld!=null&&ld>=-14?o.filter(isDone).slice(-3).reverse():[])}
   // 開幕前：大会の名前と開幕日（NEXT SEASON）を先に。日程がまだない大会も、これを出す
   else if(!st.started&&!live.length&&S.d?.competition)list=[{next:1}].concat(list.filter(m=>!m.off));
-  MV.list=list;MV.label=compLabel||'';MV.i=0;
-  $('mvDots').innerHTML=list.length>1?list.map((_,i)=>'<button type="button" data-i="'+i+'" aria-label="'+(i+1)+'枚目"></button>').join(''):'';
+  MV.list=list;MV.label=compLabel||'';MV.i=0;MV.key=list.map(m=>m.matchId||m.post||(m.next?'next':m.off?'off':'')).join('|');
   $('mv').classList.toggle('multi',list.length>1);
-  showMV(0);startMV();
+  mvRail();
+  // 最初に出すのは：速報中の試合 → 今日のこれからの試合 → いちばん前
+  const mt=m=>m&&m.home&&!m.post&&!m.next&&!m.off;
+  let s0=list.findIndex(m=>mt(m)&&liveOf(m));if(s0<0)s0=list.findIndex(m=>mt(m)&&!isDone(m)&&day(m)===today);
+  showMV(Math.max(0,s0));startMV();
 }
 /* 背景：筆の柄＋筆で書いた大学名（2026-10 決定。B案） */
 const MV_BG='name';
@@ -1321,11 +1380,52 @@ addEventListener('resize',()=>requestAnimationFrame(mvNmFit));
 const FUDE_CH='-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzイカキサズセッテトドラルン・ー上人会体公函勝北医十商国園大学宗室小山岩島川工帯幌広後志振支教文新旭星札東校根業槎樽檜水沢洋海渡湖狩産留畜療白知石科空立竜笏羊翔老育胆舎萌蘭見谷路蹄道部都野釧院際雨雪館',fudeAsked=new Set();
 function fudeFill(el){const need=[...(el&&el.textContent||'')].filter(c=>c.trim()&&!FUDE_CH.includes(c)&&!fudeAsked.has(c));if(!need.length)return;need.forEach(c=>fudeAsked.add(c));
   const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text='+encodeURIComponent(need.join(''));document.head.appendChild(l);}
-function showMV(i){
+/* 会場名 → 会場案内（空中写真つき）へのリンク。会場が決まっていないときは文字だけ */
+const vLink=(v,f,noPin)=>v?'<a class="kvn" href="./venues.html?v='+encodeURIComponent(v)+'">'+(noPin?'':'📍 ')+f(v)+'</a>':(noPin?'':'📍 ')+'会場未定';
+/* スライドの下の試合の一覧（2026-12）：上の小さい字＝いつ・何か、下の太い字＝どの試合・だれか。押すとそのスライドへ */
+const RAIL_POST={champ:'優勝',ranking:'最終順位',final:'決勝',best4:'ベスト4',mvp:'最優秀選手賞',excellent:'優秀選手賞',rookie:'新人賞',position:'ポジション別',playoff:'入替戦',division:'翌年度の所属'};
+function railItem(m,multiDay){
+  const sn=t=>t&&typeof t==='object'?String(t.short||t.name||''):String(t||''),j=a=>a.filter(Boolean).map(esc).join('・');
+  if(m.next)return ['NEXT SEASON',esc(S.d?.competition?.name||MV.label||'')];
+  if(m.off)return ['全日程終了',m.team&&typeof m.team==='object'?esc(sn(m.team)):''];
+  if(m.post){
+    const k=m.post==='final'&&m.label?'最終結果':m.post==='final'&&String(m.m.round||'').trim()!=='決勝'?esc(m.m.round||''):RAIL_POST[m.post]||'';
+    const sc=f=>esc(sn(f.home))+' '+esc(f.score.home)+'-'+esc(f.score.away)+' '+esc(sn(f.away));
+    const b=m.post==='champ'?esc(sn(m.team)):m.post==='ranking'?j(m.rows.map(r=>sn(r.team))):m.post==='final'?sc(m.m):m.post==='best4'?j([...new Set(m.sf.flatMap(f=>[sn(f.home),sn(f.away)]))])
+      :m.post==='mvp'?esc(m.p.name||''):m.post==='excellent'?j(m.list.slice(0,2).map(p=>p.name))+(m.list.length>2?'…':''):m.post==='rookie'?esc((m.best||m.list[0]||{}).name||'')
+      :m.post==='position'?j(m.list.map(p=>p.slot)):'';
+    return [k,b];
+  }
+  const lv=liveOf(m),done=isDone(m),dm=/^(\d{4})-(\d{2})-(\d{2})/.exec(m.date||''),sc=done?m.score:lv?lv.score:null;
+  const when=(multiDay&&dm?'<i>'+(+dm[2])+'.'+dm[3]+'</i>':'')+(lv?'<em>速報</em>':done?'試合終了':m.kickoff?'<i>'+esc(m.kickoff)+'</i>':dm?'時間未定':'日程未定');
+  return [when,sc?esc(sn(m.home))+' <i>'+esc(sc.home)+'-'+esc(sc.away)+'</i> '+esc(sn(m.away)):esc(sn(m.home))+'－'+esc(sn(m.away))];
+}
+function mvRail(){
+  const r=$('mvList'),box=$('mvRail');if(!r||!box)return;
+  const L=MV.list,ms=L.filter(m=>m&&m.home&&!m.post&&!m.next&&!m.off),multiDay=new Set(ms.map(m=>String(m.date||'').slice(0,10))).size>1;
+  box.hidden=L.length<2;
+  const html=m=>{const [a,b]=railItem(m,multiDay);return '<small>'+a+'</small>'+(b?'<b>'+b+'</b>':'')+'<span class="pg" aria-hidden="true"></span>'};
+  // 速報で中身だけ変わったときは、ボタンはそのまま（押している途中・選んでいるボタンがずれないように）
+  const bs=r.querySelectorAll('button');
+  if(bs.length===L.length&&r.dataset.n===String(L.length)&&r.dataset.k===MV.key){bs.forEach((b,i)=>{const h=html(L[i]);if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}});return mvSel()}
+  r.dataset.n=String(L.length);r.dataset.k=MV.key||'';
+  r.innerHTML=L.length<2?'':L.map((m,i)=>{const h=html(m);return '<button type="button" data-i="'+i+'" aria-current="false" data-h="'+esc(h)+'">'+h+'</button>'}).join('');
+  mvSel();
+}
+/* 今のスライドの印と、一覧のスクロール（今のスライドがまん中あたりに来るように。ページは動かさない） */
+function mvSel(){
+  const r=$('mvList');if(!r)return;let a=null;
+  r.querySelectorAll('button').forEach(b=>{const on=+b.dataset.i===MV.i;b.setAttribute('aria-current',String(on));if(on)a=b});
+  mvProg();
+  if(a&&r.scrollWidth>r.clientWidth+1)r.scrollTo({left:Math.max(0,a.offsetLeft-(r.clientWidth-a.offsetWidth)/2),behavior:RM.matches?'auto':'smooth'});
+}
+function showMV(i,auto){
   $('mv').classList.remove('loading');$('mv').removeAttribute('aria-busy');
+  // 自動で切りかわるときは読み上げない（読み上げが止まらなくならないように）。自分で選んだときは読み上げる
+  $('mvMatch').setAttribute('aria-live',auto?'off':'polite');
   const n=MV.list.length;
   if(!n){mvArt(null);$('mv').classList.remove('post','jbgon');$('mvMatch').innerHTML='<div></div><div class="mv-c"><span class="cp">'+esc(MV.label)+'</span><span class="vn">試合の日程が決まると、ここに出ます</span></div><div></div>';$('mvBtn').href=detail(S.id);return}
-  i=((i%n)+n)%n;MV.i=i;const m=MV.list[i];
+  i=((i%n)+n)%n;if(i!==MV.i)MV.t=0;MV.i=i;const m=MV.list[i];mvSel();
   $('mv').classList.toggle('post',!!(m.post||m.next));
   if(!m.post)$('mv').classList.remove('jbgon');
   if(m.post||m.next){mvArt(null);return showPost(m)}
@@ -1364,7 +1464,7 @@ function showMV(i){
   $('mvMatch').innerHTML=tm(m.home,eh,' l'+lt(hc,m.home))+
     '<div class="mv-c"><span class="cp">'+esc(art?(m.round||''):[MV.label,m.round].filter(Boolean).join('　'))+'</span>'+
       (sc?'<span class="dt">'+sc+'</span><span class="ko" style="font-size:clamp(18px,3vw,26px)">'+(dm?(+dm[2])+'.'+dm[3]:'')+(m.kickoff?' '+esc(m.kickoff)+'KO':'')+'</span>':'<span class="dt'+(dm?'':' tbd')+'">'+dt+'</span>'+(m.kickoff?'<span class="ko">'+esc(m.kickoff)+'KO</span>':''))+
-      '<span class="vn">'+vn(m.venue||'会場未定')+'</span>'+
+      '<span class="vn">'+vLink(m.venue,vn,1)+'</span>'+
       (lv?'<span class="bx live">'+esc(JUFA_LIVE.label(lv))+'</span>':done?'<span class="bx">試合終了</span>':'')+ // 「あと○日」「本日開催」は出さない（試合終了・速報だけ）
     '</div>'+tm(m.away,ea,' r'+lt(ac,m.away));
   if(art){
@@ -1376,7 +1476,8 @@ function showMV(i){
     const side=(t,c)=>'<div class="kt '+c+'">'+pEmb(t)+'<b>'+esc(t.name||t.short||'')+'</b></div>';
     const cen=sc2?'<b class="ksc">'+esc(sc2.home)+'<i>-</i>'+esc(sc2.away)+'</b>'
       :(dm?'<b class="kdt">'+md+'<small>'+WD[new Date(+dm[1],+dm[2]-1,+dm[3]).getDay()]+'</small></b>'+(ko?'<span class="kko">'+ko+'</span>':''):'<b class="kdt tbd">日程未定</b>');
-    const info=(dm?md+(ko?' '+ko:'')+'　':'')+'📍 '+vn(m.venue||'会場未定');
+    // 下の行：試合前は会場だけ（日付・キックオフはまん中に大きく出ているので）。試合中・試合後は日付・キックオフも。会場名は会場案内へのリンク
+    const info=(sc2&&dm?md+(ko?' '+ko:'')+'　':'')+vLink(m.venue,vn);
     $('mvMatch').innerHTML='<div class="kx">'+side(m.home,'h')+'<div class="kcn">'+mid+cen+'</div>'+side(m.away,'a')+'</div><div class="kxi">'+info+'</div>';
     const [h1,a1]=matchColors(m);$('mvMatch').style.setProperty('--hc',h1);$('mvMatch').style.setProperty('--ac',a1);
     requestAnimationFrame(mvArtFit);
@@ -1386,7 +1487,6 @@ function showMV(i){
   $('mvBtn').classList.toggle('done',!!(art&&done));$('mvBtn').classList.toggle('live',!!(art&&lv&&!done));
   // ボタン（画像のとき）：試合前「試合情報を見る」・試合中「速報を見る」（赤）・試合後「結果を見る」。試合中・試合後のようすは上の赤い札で分かる
   $('mvBtn').innerHTML=art?(done?'結果を見る':lv?'速報を見る':'試合情報を見る')+'<span aria-hidden="true">»</span>':'試合情報はこちら<span aria-hidden="true">»</span>';
-  $('mvDots').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.i===i)));
 }
 /* 試合の勝者（PKもふくむ。引き分けは null） */
 function winnerOf(m){
@@ -1552,7 +1652,6 @@ function showPost(m){
   $('mvBg').style.setProperty('--hc',col);$('mvBg').style.setProperty('--ac',col);$('mvNm').innerHTML='';
   $('mvMatch').innerHTML=html;
   $('mvBtn').classList.remove('done','live');$('mvBtn').href=btn[1];$('mvBtn').innerHTML=esc(btn[0])+'<span aria-hidden="true">»</span>';
-  $('mvDots').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.i===MV.i)));
 }
 /* シーズンオフの大きな表示：全日程終了と優勝チーム（リーグは順位表の1位、トーナメントは最後の試合の勝者） */
 function showOff(m){
@@ -1641,22 +1740,35 @@ function embLoaded(el){
   embFin(el,t[0]);
 }
 function embNext(el){if(el.dataset.done){el.remove();return}el.dataset.k=+el.dataset.k+1;embStart(el)}
-function stopMV(){clearTimeout(MV.timer);MV.timer=null}
+function stopMV(){cancelAnimationFrame(MV.timer);MV.timer=null}
 /* 表示時間：試合は6秒、大会結果のスライドは読む量に合わせて8〜11秒 */
 const mvDur=m=>!m?6000:m.post==='excellent'||m.post==='position'||m.post==='playoff'||m.post==='division'?11000:m.post||m.next?8000:6000;
-function startMV(){stopMV();if(matchMedia('(prefers-reduced-motion: reduce)').matches||MV.list.length<2)return;
-  const tick=()=>{if(!MV.paused&&!document.hidden)showMV(MV.i+1);MV.timer=setTimeout(tick,mvDur(MV.list[MV.i]))};MV.timer=setTimeout(tick,mvDur(MV.list[MV.i]))}
+/* 切りかわるまでの残り：今のスライドのボタンの下の赤い線（左から右へのびる） */
+function mvProg(){const g=$('mvList')?.querySelector('[aria-current=true] .pg');if(g)g.style.transform='scaleX('+Math.min(1,MV.t/mvDur(MV.list[MV.i])).toFixed(4)+')'}
+/* 時間は、見えているあいだ・止めていないあいだだけ進める（マウスをのせている・リンクを選んでいる・画面の外・別のタブのときは進めない） */
+function runMV(){stopMV();$('mv').classList.toggle('stopped',!!MV.user);$('mvPP')?.setAttribute('aria-pressed',String(!!MV.user));
+  if(MV.user||MV.list.length<2)return;let last=performance.now();
+  const step=now=>{const dt=Math.min(now-last,250);last=now;
+    if(!MV.paused&&!document.hidden&&MV.vis){MV.t+=dt;if(MV.t>=mvDur(MV.list[MV.i])){showMV(MV.i+1,1)}}
+    mvProg();MV.timer=requestAnimationFrame(step)};
+  MV.timer=requestAnimationFrame(step)}
+function startMV(){MV.t=0;mvProg();runMV()}
+// 止めるボタン：押すと止まる・もう一度押すと続きから動く
+$('mvPP')?.addEventListener('click',()=>{MV.user=!MV.user;runMV()});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{MV.vis=es[es.length-1].isIntersecting}).observe($('mv'));
 $('mvPrev')?.addEventListener('click',()=>{showMV(MV.i-1);startMV()});$('mvNext')?.addEventListener('click',()=>{showMV(MV.i+1);startMV()});
 // キーボード：スライドの中にいるとき、左右の矢印で切りかえ
 $('mv').addEventListener('keydown',e=>{if(MV.list.length<2||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showMV(MV.i+(e.key==='ArrowRight'?1:-1));startMV()}});
 // 読んでいるあいだ（ボタン・リンクにフォーカスがあるあいだ）は止める
-$('mv').addEventListener('focusin',()=>MV.paused=true);$('mv').addEventListener('focusout',()=>MV.paused=false);
-$('mvDots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){showMV(+b.dataset.i);startMV()}});
-$('mvMatch').addEventListener('mouseenter',()=>MV.paused=true);$('mvMatch').addEventListener('mouseleave',()=>MV.paused=false);
+//   （試合の一覧・止めるボタンを選んでいるときは止めない。止めるのは止めるボタンで）
+$('mv').addEventListener('focusin',e=>{MV.paused=!e.target.closest('#mvRail')});$('mv').addEventListener('focusout',()=>MV.paused=false);
+$('mvList').addEventListener('click',e=>{const b=e.target.closest('button');if(b){showMV(+b.dataset.i);startMV()}});
+// マウスをのせているあいだ（試合の情報・試合の一覧）は止める（スマホで指でふれたときは止めない。止めるのは止めるボタンで）
+for(const id of ['mvMatch','mvList']){$(id).addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')MV.paused=true});$(id).addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')MV.paused=false})}
 // 指で左右にはらって切り替え
 (()=>{let x0=null;const el=$('mvMatch');el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){showMV(MV.i+(dx<0?1:-1));startMV()}},{passive:true})})();
 // 試合が始まったら、トップの大きな表示を試合中の試合に切りかえる（読み込んだあとに始まったときも）
-if(window.JUFA_LIVE)JUFA_LIVE.on(()=>{if(!MV.list.length)return;const ms=S.ms||[],hasLive=ms.some(m=>liveOf(m)),showing=MV.list.some(m=>!m.off&&liveOf(m));if(hasLive&&!showing)renderMV(ms,MV.label);else showMV(MV.i)});
+if(window.JUFA_LIVE)JUFA_LIVE.on(()=>{if(!MV.list.length)return;const ms=S.ms||[],hasLive=ms.some(m=>liveOf(m)),showing=MV.list.some(m=>!m.off&&liveOf(m));if(hasLive&&!showing)renderMV(ms,MV.label);else{mvRail();showMV(MV.i)}});
 
 /* top photos：写真がないときは何も出さない。今の1枚と次の1枚だけ読み込む */
 let HERO=[],TEAMPH=[];

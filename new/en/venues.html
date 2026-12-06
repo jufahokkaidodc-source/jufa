@@ -408,7 +408,8 @@ function go(ids){
   document.querySelectorAll('.vcard.hl').forEach(x=>x.classList.remove('hl'));els.forEach(el=>el.classList.add('hl'));
   els[0].scrollIntoView({behavior:'smooth',block:els.length>1?'start':'center'});
 }
-fetch('./data/venues.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+// 英語のページでは、会場の英語名（トップのスライドなどから ?v=英語名 で来る）でも探せるように、英語名を読みおわってから
+fetch('./data/venues.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>Promise.resolve(window.jufaEN&&jufaEN.ready).catch(()=>{}).then(()=>d)).then(d=>{
   VD=d;const vs=d.venues||[],sp=new URLSearchParams(location.search);
   TAB=sp.get('area')||'all';if(TAB!=='all'&&!vs.some(v=>v.area===TAB))TAB='all';
   $('vlead').textContent=d.lead||'';$('vnote').textContent=d.note||'';
@@ -419,7 +420,8 @@ fetch('./data/venues.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.rej
   const want=sp.get('v');
   if(want){
     const w=nz(want);
-    const v=vs.find(v=>[v.name,...(v.aliases||[])].some(n=>nz(n)===w))||vs.find(v=>[v.name,...(v.aliases||[])].some(n=>{const k=nz(n);return k&&(w.includes(k)||k.includes(w))}));
+    const en=n=>window.jufaEN&&jufaEN.on?[n,jufaEN.venue(n)]:[n],names=v=>[v.name,...(v.aliases||[])].flatMap(en);
+    const v=vs.find(v=>names(v).some(n=>nz(n)===w))||vs.find(v=>names(v).some(n=>{const k=nz(n);return k&&(w.includes(k)||k.includes(w))}));
     if(v)$('vfeat').innerHTML='<div class="vfeat"><div class="vfh"><b>この会場の案内</b><a href="#vall">ほかの会場も見る ↓</a></div>'+card(v,true)+'</div>';
   }
   drawList();
