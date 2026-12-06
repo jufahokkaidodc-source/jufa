@@ -1,6 +1,6 @@
 {
- "lead": "試合を行う会場の案内です。地図の点を押すと、その会場の案内に移ります。下のタブで地区ごとに見られます。",
- "note": "地図の点はおおよその位置です。くわしい場所は「地図を開く」で確かめてください。アクセスは各施設などの案内による目安です（2026年10月調べ）。バスの時刻・駐車場の使い方は、大会ごとの案内で確かめてください。",
+ "lead": "試合の会場の場所と行き方です。会場名や市町村でさがすか、地区をえらんでください。写真は、上から見た空中写真です。",
+ "note": "地図の点と写真は、国土地理院の空中写真で確かめた場所です。行き方は各施設などの案内による目安です（2026年10月調べ）。バスの時刻・駐車場の使い方は、大会ごとの案内で確かめてください。",
  "areas": [
   "札幌",
   "道央",
@@ -12,8 +12,8 @@
   {
    "name": "札幌大学",
    "area": "札幌",
-   "lat": 43.012,
-   "lng": 141.392,
+   "lat": 43.01148,
+   "lng": 141.38234,
    "aliases": [
     "札幌大学"
    ],
@@ -22,6 +22,7 @@
    "parking": "大会の指示にしたがってください",
    "note": "大学のサッカーグラウンドです。",
    "photo": "",
+   "aerial": "./img/venues/sapporo-u.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E6%9C%AD%E5%B9%8C%E5%A4%A7%E5%AD%A6%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E8%B1%8A%E5%B9%B3%E5%8C%BA%E8%A5%BF%E5%B2%A13%E6%9D%A17%E4%B8%81%E7%9B%AE3%E7%95%AA1%E5%8F%B7",
    "photoPage": "https://www.norddea.jp/access",
    "sources": [
@@ -32,8 +33,8 @@
   {
    "name": "札幌国際大学",
    "area": "札幌",
-   "lat": 42.99,
-   "lng": 141.452,
+   "lat": 43.00086,
+   "lng": 141.42402,
    "aliases": [
     "札幌国際大学"
    ],
@@ -42,6 +43,7 @@
    "parking": "大会の指示にしたがってください",
    "note": "大学のグラウンドです。",
    "photo": "",
+   "aerial": "./img/venues/sapporo-kokusai.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E6%9C%AD%E5%B9%8C%E5%9B%BD%E9%9A%9B%E5%A4%A7%E5%AD%A6%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%B8%85%E7%94%B0%E5%8C%BA%E6%B8%85%E7%94%B04%E6%9D%A11%E4%B8%81%E7%9B%AE4%E7%95%AA1%E5%8F%B7",
    "photoPage": "https://www.siu.ac.jp/club/football/",
    "sources": [
@@ -52,8 +54,8 @@
   {
    "name": "札幌大谷学園丘珠グラウンド",
    "area": "札幌",
-   "lat": 43.118,
-   "lng": 141.38,
+   "lat": 43.12848,
+   "lng": 141.39761,
    "aliases": [
     "札幌大谷学園丘珠グラウンド"
    ],
@@ -62,6 +64,7 @@
    "parking": "駐車場あり（大型バスも可）",
    "note": "学校（東区北16条）とは別の場所です。人工芝と天然芝があります。",
    "photo": "",
+   "aerial": "./img/venues/okadama.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E6%9C%AD%E5%B9%8C%E5%A4%A7%E8%B0%B7%E5%AD%A6%E5%9C%92%E4%B8%98%E7%8F%A0%E3%82%B0%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%9D%B1%E5%8C%BA%E4%B8%98%E7%8F%A0%E7%94%BA721%E7%95%AA%E5%9C%B0",
    "photoPage": "https://hasetai.com/work/sapporo-otani-gakuen-okadama-ground-soccer-field",
    "sources": [
@@ -72,8 +75,8 @@
   {
    "name": "東雁来公園サッカー場",
    "area": "札幌",
-   "lat": 43.098,
-   "lng": 141.43,
+   "lat": 43.09849,
+   "lng": 141.43288,
    "aliases": [
     "東雁来公園サッカー場"
    ],
@@ -82,6 +85,7 @@
    "parking": "30台",
    "note": "人工芝2面。札幌サッカーアミューズメントパークとは道路を挟んだ別の施設です。",
    "photo": "",
+   "aerial": "./img/venues/higashikariki.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E6%9D%B1%E9%9B%81%E6%9D%A5%E5%85%AC%E5%9C%92%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E5%A0%B4%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%9D%B1%E5%8C%BA%E6%9D%B1%E9%9B%81%E6%9D%A512%E6%9D%A14%E4%B8%81%E7%9B%AE",
    "photoPage": "https://www.city.sapporo.jp/sports/sisetsu/institution/stadium/higashikariki.html",
    "sources": [
@@ -92,8 +96,8 @@
   {
    "name": "札幌サッカーアミューズメントパーク",
    "area": "札幌",
-   "lat": 43.108,
-   "lng": 141.445,
+   "lat": 43.10023,
+   "lng": 141.43301,
    "aliases": [
     "札幌サッカーアミューズメントパーク（天然芝）",
     "札幌サッカーアミューズメントパーク（人工芝）"
@@ -103,6 +107,7 @@
    "parking": "",
    "note": "人工芝・天然芝の2面。道路を挟んだ東雁来公園サッカー場とは別の施設です。",
    "photo": "",
+   "aerial": "./img/venues/amusement-park.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E6%9C%AD%E5%B9%8C%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%A1%E3%83%B3%E3%83%88%E3%83%91%E3%83%BC%E3%82%AF%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%9D%B1%E5%8C%BA%E6%9D%B1%E9%9B%81%E6%9D%A512%E6%9D%A13%E4%B8%81%E7%9B%AE1-1",
    "photoPage": "https://www.norddea.jp/access",
    "sources": [
@@ -113,8 +118,8 @@
   {
    "name": "大和ハウス プレミストドーム（屋外サッカー練習場）",
    "area": "札幌",
-   "lat": 43.015,
-   "lng": 141.41,
+   "lat": 43.01354,
+   "lng": 141.41401,
    "aliases": [
     "大和ハウス プレミストドーム（屋外サッカー練習場・人工芝）"
    ],
@@ -123,6 +128,7 @@
    "parking": "",
    "note": "",
    "photo": "",
+   "aerial": "./img/venues/premist-dome.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E5%A4%A7%E5%92%8C%E3%83%8F%E3%82%A6%E3%82%B9%20%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9%E3%83%88%E3%83%89%E3%83%BC%E3%83%A0%EF%BC%88%E5%B1%8B%E5%A4%96%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E7%B7%B4%E7%BF%92%E5%A0%B4%EF%BC%89%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E8%B1%8A%E5%B9%B3%E5%8C%BA%E7%BE%8A%E3%82%B1%E4%B8%981%E7%95%AA%E5%9C%B0",
    "photoPage": "https://www.sapporo-dome.co.jp/facility/enjoy/soccer/",
    "sources": [
@@ -134,8 +140,8 @@
   {
    "name": "札幌厚別公園陸上競技場",
    "area": "札幌",
-   "lat": 43.03,
-   "lng": 141.47,
+   "lat": 43.0187,
+   "lng": 141.4641,
    "aliases": [
     "札幌厚別公園陸上競技場",
     "札幌厚別公園陸上競技場（補助競技場）",
@@ -146,6 +152,7 @@
    "parking": "大会ごとに条件がちがいます",
    "note": "補助競技場も同じ公園の中にあります。",
    "photo": "",
+   "aerial": "./img/venues/atsubetsu.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E6%9C%AD%E5%B9%8C%E5%8E%9A%E5%88%A5%E5%85%AC%E5%9C%92%E9%99%B8%E4%B8%8A%E7%AB%B6%E6%8A%80%E5%A0%B4%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E5%8E%9A%E5%88%A5%E5%8C%BA%E4%B8%8A%E9%87%8E%E5%B9%8C3%E6%9D%A11%E4%B8%81%E7%9B%AE2-1",
    "photoPage": "https://anto.sports.coocan.jp/s1/sapporo/atubetu/atubetu.html",
    "sources": [
@@ -156,8 +163,8 @@
   {
    "name": "白旗山競技場",
    "area": "札幌",
-   "lat": 42.96,
-   "lng": 141.43,
+   "lat": 42.95872,
+   "lng": 141.43231,
    "aliases": [
     "白旗山競技場A",
     "白旗山競技場B"
@@ -167,6 +174,7 @@
    "parking": "約100台",
    "note": "",
    "photo": "",
+   "aerial": "./img/venues/shirahatayama.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E7%99%BD%E6%97%97%E5%B1%B1%E7%AB%B6%E6%8A%80%E5%A0%B4%20%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%B8%85%E7%94%B0%E5%8C%BA%E7%9C%9F%E6%A0%84502%E7%95%AA%E5%9C%B01",
    "photoPage": "https://kiyota-shinnei.kiyotamin.net/archives/3057",
    "sources": [
@@ -177,8 +185,8 @@
   {
    "name": "駒岡第二サッカー場",
    "area": "札幌",
-   "lat": 42.97,
-   "lng": 141.37,
+   "lat": 42.97268,
+   "lng": 141.37063,
    "aliases": [
     "駒岡第二サッカー場"
    ],
@@ -187,6 +195,7 @@
    "parking": "",
    "note": "",
    "photo": "",
+   "aerial": "./img/venues/komaoka2.jpg",
    "map": "",
    "photoPage": "",
    "sources": [],
@@ -195,8 +204,8 @@
   {
    "name": "北海道教育大学岩見沢校",
    "area": "道央",
-   "lat": 43.205,
-   "lng": 141.77,
+   "lat": 43.18674,
+   "lng": 141.77866,
    "aliases": [
     "北海道教育大学岩見沢校"
    ],
@@ -205,6 +214,7 @@
    "parking": "",
    "note": "大学の人工芝グラウンドです。",
    "photo": "",
+   "aerial": "./img/venues/iwamizawa.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%95%99%E8%82%B2%E5%A4%A7%E5%AD%A6%E5%B2%A9%E8%A6%8B%E6%B2%A2%E6%A0%A1%20%E5%B2%A9%E8%A6%8B%E6%B2%A2%E5%B8%82%E7%B7%91%E3%81%8C%E4%B8%982%E4%B8%81%E7%9B%AE34%E7%95%AA%E5%9C%B01",
    "photoPage": "https://gankyosoccer.com/team/",
    "sources": [
@@ -215,8 +225,8 @@
   {
    "name": "小樽市望洋サッカー場",
    "area": "道央",
-   "lat": 43.16,
-   "lng": 141.04,
+   "lat": 43.15725,
+   "lng": 141.0255,
    "aliases": [
     "小樽市望洋サッカー場"
    ],
@@ -225,6 +235,7 @@
    "parking": "",
    "note": "正式な名前は「小樽市望洋サッカー・ラグビー場」。A・Bの2面があります。",
    "photo": "",
+   "aerial": "./img/venues/boyo.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E5%B0%8F%E6%A8%BD%E5%B8%82%E6%9C%9B%E6%B4%8B%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E5%A0%B4%20%E5%B0%8F%E6%A8%BD%E5%B8%82%E6%9C%9D%E9%87%8C%E5%B7%9D%E6%B8%A9%E6%B3%891%E4%B8%81%E7%9B%AE143%E7%95%AA%E5%9C%B0",
    "photoPage": "https://anto.sports.coocan.jp/s1/doou/otaruboyo/otaruboyo.html",
    "sources": [
@@ -235,8 +246,8 @@
   {
    "name": "芦別市陸上競技場",
    "area": "道央",
-   "lat": 43.52,
-   "lng": 142.19,
+   "lat": 43.50909,
+   "lng": 142.20327,
    "aliases": [
     "芦別市陸上競技場"
    ],
@@ -245,6 +256,7 @@
    "parking": "駐車場あり",
    "note": "なまこ山総合運動公園の中にあります。",
    "photo": "",
+   "aerial": "./img/venues/ashibetsu.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E8%8A%A6%E5%88%A5%E5%B8%82%E9%99%B8%E4%B8%8A%E7%AB%B6%E6%8A%80%E5%A0%B4%20%E8%8A%A6%E5%88%A5%E5%B8%82%E4%B8%8A%E8%8A%A6%E5%88%A5%E7%94%BA6%E7%95%AA%E5%9C%B0",
    "photoPage": "https://yoyacool.e-harp.jp/ashibetsu/FacilityGuides/Index/012165/1001",
    "sources": [
@@ -255,8 +267,8 @@
   {
    "name": "浜厚真野原公園サッカー場",
    "area": "道央",
-   "lat": 42.62,
-   "lng": 141.83,
+   "lat": 42.60916,
+   "lng": 141.84132,
    "aliases": [
     "浜厚真野原公園サッカー場"
    ],
@@ -265,6 +277,7 @@
    "parking": "200台",
    "note": "2025年度の改修のあとは、天然芝2面・人工芝1面です。",
    "photo": "",
+   "aerial": "./img/venues/hamaatsuma.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E6%B5%9C%E5%8E%9A%E7%9C%9F%E9%87%8E%E5%8E%9F%E5%85%AC%E5%9C%92%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E5%A0%B4%20%E5%8B%87%E6%89%95%E9%83%A1%E5%8E%9A%E7%9C%9F%E7%94%BA%E5%AD%97%E6%B5%9C%E5%8E%9A%E7%9C%9F300%E7%95%AA%E5%9C%B08",
    "photoPage": "https://www.town.atsuma.lg.jp/page/1038.html",
    "sources": [
@@ -275,8 +288,8 @@
   {
    "name": "洞爺湖町月浦運動公園ポロモイスタジアム",
    "area": "道央",
-   "lat": 42.6,
-   "lng": 140.8,
+   "lat": 42.59873,
+   "lng": 140.78798,
    "aliases": [
     "洞爺湖町月浦運動公園ポロモイスタジアム"
    ],
@@ -285,6 +298,7 @@
    "parking": "",
    "note": "人工芝のピッチです。",
    "photo": "",
+   "aerial": "./img/venues/poromoi.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E6%B4%9E%E7%88%BA%E6%B9%96%E7%94%BA%E6%9C%88%E6%B5%A6%E9%81%8B%E5%8B%95%E5%85%AC%E5%9C%92%E3%83%9D%E3%83%AD%E3%83%A2%E3%82%A4%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%20%E8%99%BB%E7%94%B0%E9%83%A1%E6%B4%9E%E7%88%BA%E6%B9%96%E7%94%BA%E6%9C%88%E6%B5%A644%E7%95%AA42",
    "photoPage": "https://hasetai.com/work/tsukiura-sports-park-poromoi-stadium",
    "sources": [
@@ -295,8 +309,8 @@
   {
    "name": "千歳青葉公園サッカー場",
    "area": "道央",
-   "lat": 42.81,
-   "lng": 141.665,
+   "lat": 42.81342,
+   "lng": 141.63107,
    "aliases": [
     "千歳青葉公園サッカー場"
    ],
@@ -305,6 +319,7 @@
    "parking": "中央広場の駐車場（163台・ほかの施設と共用）",
    "note": "公園の入口から離れているので、地図はサッカー場を目的地にしてください。",
    "photo": "",
+   "aerial": "./img/venues/chitose-aoba.jpg",
    "photoPage": "https://www.chitose-sportscamp.jp/facilities/facility-07",
    "sources": [
     "https://www.chitose-sportscamp.jp/facilities/facility-07"
@@ -315,8 +330,8 @@
   {
    "name": "千歳臨空公園サッカー場",
    "area": "道央",
-   "lat": 42.77,
-   "lng": 141.695,
+   "lat": 42.7643,
+   "lng": 141.65086,
    "aliases": [
     "千歳臨空公園サッカー場"
    ],
@@ -325,6 +340,7 @@
    "parking": "60台（共用）",
    "note": "日本庭園の側ではなく、運動施設の側です。",
    "photo": "",
+   "aerial": "./img/venues/chitose-rinku.jpg",
    "photoPage": "https://www.chitose-sportscamp.jp/facilities/facility-09",
    "sources": [
     "https://yoyacool.e-harp.jp/chitose/FacilityGuides/Index/012246/1062"
@@ -335,8 +351,8 @@
   {
    "name": "TOMASEIフットボールフィールド",
    "area": "道央",
-   "lat": 42.645,
-   "lng": 141.59,
+   "lat": 42.65216,
+   "lng": 141.59482,
    "aliases": [
     "TOMASEIフットボールフィールド",
     "苫小牧市緑ヶ丘公園サッカー場"
@@ -346,6 +362,7 @@
    "parking": "",
    "note": "苫小牧市緑ヶ丘公園サッカー場。人工芝・天然芝があります。",
    "photo": "",
+   "aerial": "./img/venues/tomasei.jpg",
    "photoPage": "https://www.city.tomakomai.hokkaido.jp/kyoiku/sportsshisetsu/shisetsu/midorigaoka_football.html",
    "sources": [
     "https://fd-cup.com/venue/"
@@ -356,8 +373,8 @@
   {
    "name": "夕張市平和運動公園",
    "area": "道央",
-   "lat": 43.04,
-   "lng": 141.97,
+   "lat": 43.01989,
+   "lng": 141.9775,
    "aliases": [
     "夕張市平和運動公園"
    ],
@@ -366,6 +383,7 @@
    "parking": "",
    "note": "愛称は「サングリンスポーツヴィレッジ」。球技場・多目的広場・陸上競技場で入口がちがいます。",
    "photo": "",
+   "aerial": "./img/venues/yubari.jpg",
    "photoPage": "https://anto.sports.coocan.jp/s1/doou/yuubari/yuubari.html",
    "sources": [
     "https://yubari-sports.wixsite.com/yubari-sports/blank-1"
@@ -376,8 +394,8 @@
   {
    "name": "リアルター夢りんご東光スポーツ公園球技場",
    "area": "道北",
-   "lat": 43.745,
-   "lng": 142.415,
+   "lat": 43.73216,
+   "lng": 142.41508,
    "aliases": [
     "リアルター夢りんご東光スポーツ公園球技場"
    ],
@@ -386,6 +404,7 @@
    "parking": "公園の駐車場あり",
    "note": "",
    "photo": "",
+   "aerial": "./img/venues/toko.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%BF%E3%83%BC%E5%A4%A2%E3%82%8A%E3%82%93%E3%81%94%E6%9D%B1%E5%85%89%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E5%85%AC%E5%9C%92%E7%90%83%E6%8A%80%E5%A0%B4%20%E6%97%AD%E5%B7%9D%E5%B8%82%E6%9D%B1%E5%85%8923%E6%9D%A18%E4%B8%81%E7%9B%AE",
    "photoPage": "https://www.asahikawa-park.or.jp/webpage/park/toko-kyugi.html",
    "sources": [
@@ -396,8 +415,8 @@
   {
    "name": "カムイの杜公園",
    "area": "道北",
-   "lat": 43.73,
-   "lng": 142.3,
+   "lat": 43.74424,
+   "lng": 142.31732,
    "aliases": [
     "カムイの杜公園"
    ],
@@ -406,6 +425,7 @@
    "parking": "無料駐車場あり",
    "note": "会場は公園の中の多目的運動広場です。",
    "photo": "",
+   "aerial": "./img/venues/kamuinomori.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E3%82%AB%E3%83%A0%E3%82%A4%E3%81%AE%E6%9D%9C%E5%85%AC%E5%9C%92%20%E6%97%AD%E5%B7%9D%E5%B8%82%E7%A5%9E%E5%B1%85%E7%94%BA%E5%AF%8C%E6%B2%A2%E5%8F%8A%E3%81%B3%E5%8F%B0%E5%A0%B4",
    "photoPage": "https://asahikawa-park.or.jp/park/afforestation/kamui.html",
    "sources": [
@@ -417,8 +437,8 @@
   {
    "name": "忠和公園",
    "area": "道北",
-   "lat": 43.79,
-   "lng": 142.3,
+   "lat": 43.78354,
+   "lng": 142.31616,
    "aliases": [
     "忠和公園"
    ],
@@ -427,6 +447,7 @@
    "parking": "無料駐車場あり",
    "note": "会場は公園の中の多目的広場です。",
    "photo": "",
+   "aerial": "./img/venues/chuwa.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E5%BF%A0%E5%92%8C%E5%85%AC%E5%9C%92%20%E6%97%AD%E5%B7%9D%E5%B8%82%E7%A5%9E%E5%B1%85%E7%94%BA%E5%BF%A0%E5%92%8C",
    "photoPage": "https://www.asahikawa-park.or.jp/park/synthesis/tyuwa.html",
    "sources": [
@@ -438,8 +459,8 @@
   {
    "name": "花咲スポーツ公園",
    "area": "道北",
-   "lat": 43.79,
-   "lng": 142.355,
+   "lat": 43.78988,
+   "lng": 142.37286,
    "aliases": [
     "花咲スポーツ公園",
     "花咲スポーツ公園球技場"
@@ -449,6 +470,7 @@
    "parking": "無料駐車場あり",
    "note": "会場は公園の中の球技場です。",
    "photo": "",
+   "aerial": "./img/venues/hanasaki.jpg",
    "photoPage": "https://asahikawa-park.or.jp/park/sports/hanasaki.html",
    "sources": [
     "https://www.city.asahikawa.hokkaido.jp/facility00/facility03/d60888.html"
@@ -459,8 +481,8 @@
   {
    "name": "サホロリバーサイド運動広場",
    "area": "道東",
-   "lat": 43.01,
-   "lng": 142.88,
+   "lat": 43.08182,
+   "lng": 142.84315,
    "aliases": [
     "サホロリバーサイド運動広場"
    ],
@@ -469,6 +491,7 @@
    "parking": "",
    "note": "天然芝の広場です。人工芝の陸上競技場（ピラサ）とは別です。",
    "photo": "",
+   "aerial": "./img/venues/sahoro.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E3%82%B5%E3%83%9B%E3%83%AD%E3%83%AA%E3%83%90%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E9%81%8B%E5%8B%95%E5%BA%83%E5%A0%B4%20%E4%B8%8A%E5%B7%9D%E9%83%A1%E6%96%B0%E5%BE%97%E7%94%BA%E4%B8%8A%E4%BD%90%E5%B9%8C%E8%A5%BF3%E7%B7%9A16",
    "photoPage": "https://www.shintoku-town.jp/bunka-sports/sports/sports_shisetsu/Sahoro_Riverside/",
    "sources": [
@@ -479,8 +502,8 @@
   {
    "name": "鶴居村多目的運動広場",
    "area": "道東",
-   "lat": 43.23,
-   "lng": 144.32,
+   "lat": 43.23058,
+   "lng": 144.32818,
    "aliases": [
     "鶴居村多目的運動広場"
    ],
@@ -489,6 +512,7 @@
    "parking": "",
    "note": "鶴居北1丁目の「鶴居運動広場」（遊具の広場）とは別の場所です。",
    "photo": "",
+   "aerial": "./img/venues/tsurui.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E9%B6%B4%E5%B1%85%E6%9D%91%E5%A4%9A%E7%9B%AE%E7%9A%84%E9%81%8B%E5%8B%95%E5%BA%83%E5%A0%B4%20%E9%98%BF%E5%AF%92%E9%83%A1%E9%B6%B4%E5%B1%85%E6%9D%91%E9%B6%B4%E5%B1%85%E6%9D%B16%E4%B8%81%E7%9B%AE25%E7%95%AA%E5%9C%B0",
    "photoPage": "https://anto.sports.coocan.jp/s1/doto/turui/turui.html",
    "sources": [
@@ -499,8 +523,8 @@
   {
    "name": "阿寒町多目的広場",
    "area": "道東",
-   "lat": 43.12,
-   "lng": 144.13,
+   "lat": 43.11383,
+   "lng": 144.12004,
    "aliases": [
     "阿寒町多目的広場"
    ],
@@ -509,6 +533,7 @@
    "parking": "",
    "note": "阿寒町総合運動公園の中にあります。",
    "photo": "",
+   "aerial": "./img/venues/akan.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E9%98%BF%E5%AF%92%E7%94%BA%E5%A4%9A%E7%9B%AE%E7%9A%84%E5%BA%83%E5%A0%B4%20%E9%87%A7%E8%B7%AF%E5%B8%82%E9%98%BF%E5%AF%92%E7%94%BA%E4%B8%AD%E5%A4%AE1-28",
    "photoPage": "https://www.city.kushiro.lg.jp/shisei/shisetsu/1007750/1007909/1007174.html",
    "sources": [
@@ -520,8 +545,8 @@
   {
    "name": "網走スポーツ・トレーニングフィールド",
    "area": "道東",
-   "lat": 43.96,
-   "lng": 144.215,
+   "lat": 43.96669,
+   "lng": 144.20668,
    "aliases": [
     "網走スポーツ・トレーニングフィールド"
    ],
@@ -530,6 +555,7 @@
    "parking": "",
    "note": "サッカー場がいくつかある施設です。使うピッチは大会の案内で確かめてください。",
    "photo": "",
+   "aerial": "./img/venues/abashiri.jpg",
    "photoPage": "https://www.city.abashiri.hokkaido.jp/soshiki/28/1265.html",
    "sources": [
     "https://www.city.abashiri.hokkaido.jp/soshiki/28/1265.html"
@@ -540,8 +566,8 @@
   {
    "name": "函館フットボールパーク",
    "area": "道南",
-   "lat": 41.81,
-   "lng": 140.8,
+   "lat": 41.80252,
+   "lng": 140.78977,
    "aliases": [
     "函館フットボールパーク"
    ],
@@ -550,6 +576,7 @@
    "parking": "",
    "note": "今の愛称は「うみしんフットボールパーク」です。",
    "photo": "",
+   "aerial": "./img/venues/hakodate-fp.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E5%87%BD%E9%A4%A8%E3%83%95%E3%83%83%E3%83%88%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%20%E5%87%BD%E9%A4%A8%E5%B8%82%E6%97%A5%E5%90%894%E4%B8%81%E7%9B%AE19%E7%95%AA1%E5%8F%B7",
    "photoPage": "https://www.city.hakodate.hokkaido.jp/docs/2014012000093/",
    "sources": [
@@ -561,8 +588,8 @@
   {
    "name": "北斗市運動公園（フットボール場）",
    "area": "道南",
-   "lat": 41.85,
-   "lng": 140.65,
+   "lat": 41.82285,
+   "lng": 140.63344,
    "aliases": [
     "北斗市フットボール 場",
     "北斗市フットボール場",
@@ -573,6 +600,7 @@
    "parking": "",
    "note": "会場は公園の中のフットボール場です（住所はフットボール場・クラブハウス）。",
    "photo": "",
+   "aerial": "./img/venues/hokuto.jpg",
    "map": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%B5%B7%E9%81%93%20%E5%8C%97%E6%96%97%E5%B8%82%E9%81%8B%E5%8B%95%E5%85%AC%E5%9C%92%20%E5%8C%97%E6%96%97%E5%B8%82%E6%B7%BB%E5%B1%B1458%E7%95%AA%E5%9C%B0",
    "photoPage": "https://www.city.hokuto.hokkaido.jp/docs/football.html",
    "sources": [
