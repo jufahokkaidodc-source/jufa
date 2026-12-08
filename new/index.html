@@ -719,7 +719,7 @@ html{scroll-padding-top:0}
   .mv .mv-in,.mv.post .mv-in,.mv.art .mv-in{min-height:var(--mvh)}
 }
 /* ───── トップのスライドの調整（2026-11） ───── */
-/* 試合の一覧の場所：どのスライドでも同じ位置（スライドの下）。下の .mv-rail を見る */
+/* 点（●●●）の場所：どのスライドでも同じ位置（スライドの下）。下の .mv-rail を見る */
 .mv .mv-in{padding-bottom:48px}
 /* 左右の矢印：丸のまん中に（文字ではなく図で描く） */
 .mv-nav{align-items:center;justify-content:center;padding:0}
@@ -798,38 +798,31 @@ html{scroll-padding-top:0}
   .ps-final .pfr{gap:6px}.ps-final .pfsc b{font-size:44px}.ps-final .pfs b{font-size:14px;text-wrap:balance}
   .ps .rl{font-size:13px;gap:6px 12px}.ps .rp b{font-size:16px}
 }
-/* ───── 試合の一覧・止めるボタン・残りの線（2026-12） ─────
- * 点（●●●）の代わりに、スライドの下に試合の一覧。押すとその試合。今の試合は白く、切りかわるまでの残りを下の赤い線で
- * 左はしに止めるボタン（自動で動くものには止める手段を。WCAG 2.2.2）。一覧が横に入りきらないときは横にスクロール */
-.mv{--rb:48px}.mv.multi{--rb:84px}
+/* ───── 点（●●●）と止めるボタン（2026-12） ─────
+ * スライドの下に点。押すとそのスライド。今のスライドは白い横長の印
+ * 点の左に止めるボタン（自動で動くものには止める手段を。WCAG 2.2.2）。点が多くて入りきらないときは、点の間をつめる */
+.mv{--rb:48px}
 .mv .mv-in,.mv.art .mv-in,.mv.post .mv-in{padding-bottom:var(--rb)}
-.mv-rail{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;width:min(100% - 32px,1200px);margin:0 auto}
+.mv-rail{position:absolute;left:0;right:0;bottom:10px;z-index:3;display:flex;align-items:center;justify-content:center;gap:2px;width:min(100% - 32px,1200px);margin:0 auto}
 .mv-rail[hidden]{display:none}
-.mv-pp{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(10,10,10,.7);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
-.mv-pp svg{width:18px;height:18px;grid-area:1/1}.mv-pp .pl,.mv.stopped .mv-pp .pa{display:none}.mv.stopped .mv-pp .pl{display:block}
-.mv-pp:hover,.mv-pp:focus-visible{background:#000;border-color:#fff}
-.mv-rl{position:relative;flex:0 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0} /* 入りきるときは止めるボタンといっしょにまん中に。入りきらないときは横にスクロール */
+.mv-pp{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#ffffffb3;display:grid;place-items:center;padding:0;cursor:pointer}
+.mv-pp svg{width:16px;height:16px;grid-area:1/1}.mv-pp .pl,.mv.stopped .mv-pp .pa{display:none}.mv.stopped .mv-pp .pl{display:block}
+.mv-pp:hover,.mv-pp:focus-visible{color:#fff;background:rgba(255,255,255,.12)}
+.mv-rl{flex:0 1 auto;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none}
 .mv-rl::-webkit-scrollbar{display:none}
-.mv-rl button{position:relative;flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:48px;min-width:118px;max-width:220px;padding:5px 12px 7px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,10,.72);color:#fff;text-align:left;cursor:pointer;overflow:hidden;font:inherit}
-.mv-rl button:hover{border-color:#fff}
-.mv-rl small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:1.3;color:#cfcfcf;white-space:nowrap}
-.mv-rl small i,.mv-rl b i{font-style:normal;font-family:var(--num),"Noto Sans JP",sans-serif;font-weight:800;letter-spacing:.02em}
-.mv-rl small em{font-style:normal;color:#ff6b73;display:inline-flex;align-items:center;gap:5px}
-.mv-rl small em:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:kLive 1.2s ease-in-out infinite}
-.mv-rl b{display:block;max-width:100%;font-size:14px;font-weight:900;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mv-rl b i{font-size:1.08em;margin:0 .1em}
-.mv-rl button[aria-current=true]{background:#fff;color:#111;border-color:#fff}
-.mv-rl button[aria-current=true] small{color:#555}.mv-rl button[aria-current=true] small em{color:var(--red,#D80019)}
-.mv-rl .pg{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red,#D80019);transform-origin:0 50%;transform:scaleX(0)}
-.mv-rl button:not([aria-current=true]) .pg,.mv.stopped .mv-rl .pg{display:none}
-@media(prefers-reduced-motion:reduce){.mv-rl small em:before{animation:none}}
+.mv-rl button{flex:0 1 auto;width:30px;min-width:10px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center;cursor:pointer}
+.mv-rl button:before{content:"";width:8px;height:8px;border-radius:50%;background:#ffffff70;transition:.2s}
+.mv-rl button:hover:before{background:#ffffffb3}
+.mv-rl button[aria-current=true]{flex:none;width:32px}
+.mv-rl button[aria-current=true]:before{background:#fff;width:28px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.mv-rl button:before{transition:none}}
 /* 左右の矢印：対戦カードのときは、上の絵の高さのまん中に（下の帯との境目にかからないように） */
 .mv.art .mv-nav{top:calc(var(--ah) / 2)}
 /* 試合前の下の行は会場だけ。会場名は会場案内へのリンク */
 .kvn{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .kvn:hover{text-decoration-thickness:2px}
 .kxi{font-size:14px;opacity:1}
-/* パソコン：上の絵を少し低くして、チーム名・日付・試合の一覧を大きく */
+/* パソコン：上の絵を少し低くして、チーム名・日付・点数を大きく */
 @media(min-width:681px){
   .mv{--mvh:clamp(560px,min(50vw,calc(100vh - 180px)),720px)}
   .mv.art .mv-match{width:min(100%,1200px)}
@@ -842,16 +835,10 @@ html{scroll-padding-top:0}
   .kko{font-size:clamp(16px,1.9vw,26px)}
   .ksc{font-size:clamp(56px,7vw,104px)}
   .kxi{font-size:clamp(14px,1.15vw,17px);margin-top:12px}
-  .mv-rl button{min-width:150px;min-height:54px;padding:6px 16px 8px}
-  .mv-rl small{font-size:13px}.mv-rl b{font-size:16px}
-  .mv.multi{--rb:92px}
 }
 @media(max-width:680px){
   .mv{--mvh:max(560px,calc(84vw + 230px))}
-  .mv.multi{--rb:72px}
-  .mv-rail{bottom:10px;width:calc(100% - 24px);gap:6px}
-  .mv-rl button{min-width:104px;padding:4px 10px 6px}
-  .mv-rl b{font-size:13px}
+  .mv-rail{width:calc(100% - 24px)}
   .kxi{font-size:12.5px}
 }
 /* 読み込み中（最初のスライドを出すまで）：筆の背景・まん中の線・ボタン・点は出さず、黒い面に小さな「読み込み中」だけ。高さはスライドと同じ */
@@ -902,7 +889,7 @@ html{scroll-padding-top:0}
   <div class="mv-in">
     <div class="mv-match" id="mvMatch" aria-live="polite"></div>
     <a class="mv-btn" id="mvBtn" href="./results.html">試合情報はこちら<span aria-hidden="true">»</span></a>
-    <div class="mv-rail" id="mvRail" hidden><button type="button" class="mv-pp" id="mvPP" aria-pressed="false" aria-label="スライドを止める"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></button><div class="mv-rl" id="mvList" role="group" aria-label="試合の一覧"></div></div>
+    <div class="mv-rail" id="mvRail" hidden><button type="button" class="mv-pp" id="mvPP" aria-pressed="false" aria-label="スライドを止める"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></button><div class="mv-rl" id="mvList" role="group" aria-label="スライドを選ぶ"></div></div>
   </div>
   <button type="button" class="mv-nav p" id="mvPrev" aria-label="前のスライド"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="mv-nav n" id="mvNext" aria-label="次のスライド"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </section>
@@ -1382,7 +1369,7 @@ function fudeFill(el){const need=[...(el&&el.textContent||'')].filter(c=>c.trim(
   const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap&text='+encodeURIComponent(need.join(''));document.head.appendChild(l);}
 /* 会場名 → 会場案内（空中写真つき）へのリンク。会場が決まっていないときは文字だけ */
 const vLink=(v,f,noPin)=>v?'<a class="kvn" href="./venues.html?v='+encodeURIComponent(v)+'">'+(noPin?'':'📍 ')+f(v)+'</a>':(noPin?'':'📍 ')+'会場未定';
-/* スライドの下の試合の一覧（2026-12）：上の小さい字＝いつ・何か、下の太い字＝どの試合・だれか。押すとそのスライドへ */
+/* スライドの下の点の名前（2026-12）：いつ・何か ＋ どの試合・だれか */
 const RAIL_POST={champ:'優勝',ranking:'最終順位',final:'決勝',best4:'ベスト4',mvp:'最優秀選手賞',excellent:'優秀選手賞',rookie:'新人賞',position:'ポジション別',playoff:'入替戦',division:'翌年度の所属'};
 function railItem(m,multiDay){
   const sn=t=>t&&typeof t==='object'?String(t.short||t.name||''):String(t||''),j=a=>a.filter(Boolean).map(esc).join('・');
@@ -1404,19 +1391,20 @@ function mvRail(){
   const r=$('mvList'),box=$('mvRail');if(!r||!box)return;
   const L=MV.list,ms=L.filter(m=>m&&m.home&&!m.post&&!m.next&&!m.off),multiDay=new Set(ms.map(m=>String(m.date||'').slice(0,10))).size>1;
   box.hidden=L.length<2;
-  const html=m=>{const [a,b]=railItem(m,multiDay);return '<small>'+a+'</small>'+(b?'<b>'+b+'</b>':'')+'<span class="pg" aria-hidden="true"></span>'};
-  // 速報で中身だけ変わったときは、ボタンはそのまま（押している途中・選んでいるボタンがずれないように）
-  const bs=r.querySelectorAll('button');
-  if(bs.length===L.length&&r.dataset.n===String(L.length)&&r.dataset.k===MV.key){bs.forEach((b,i)=>{const h=html(L[i]);if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}});return mvSel()}
-  r.dataset.n=String(L.length);r.dataset.k=MV.key||'';
-  r.innerHTML=L.length<2?'':L.map((m,i)=>{const h=html(m);return '<button type="button" data-i="'+i+'" aria-current="false" data-h="'+esc(h)+'">'+h+'</button>'}).join('');
+  // 点の名前（読み上げ・マウスをのせたとき）：「3/8：11:30 札大－岩教大」
+  const tx=document.createElement('div'),lab=(m,i)=>{const [a,b]=railItem(m,multiDay);tx.innerHTML=a+' '+(b||'');return (i+1)+'/'+L.length+'：'+tx.textContent.replace(/\s+/g,' ').trim()};
+  // 速報で中身だけ変わったときは、点はそのまま（押している途中・選んでいる点がずれないように）。名前だけ変える
+  if(!(r.children.length===L.length&&r.dataset.k===(MV.key||''))){
+    r.dataset.k=MV.key||'';
+    r.innerHTML=L.length<2?'':L.map((m,i)=>'<button type="button" data-i="'+i+'" aria-current="false"></button>').join('');
+  }
+  r.querySelectorAll('button').forEach((b,i)=>{const t=lab(L[i],i);if(b.title!==t){b.title=t;b.setAttribute('aria-label',t)}});
   mvSel();
 }
-/* 今のスライドの印と、一覧のスクロール（今のスライドがまん中あたりに来るように。ページは動かさない） */
+/* 今のスライドの印と、点のスクロール（点が入りきらないとき。今のスライドがまん中あたりに来るように。ページは動かさない） */
 function mvSel(){
   const r=$('mvList');if(!r)return;let a=null;
   r.querySelectorAll('button').forEach(b=>{const on=+b.dataset.i===MV.i;b.setAttribute('aria-current',String(on));if(on)a=b});
-  mvProg();
   if(a&&r.scrollWidth>r.clientWidth+1)r.scrollTo({left:Math.max(0,a.offsetLeft-(r.clientWidth-a.offsetWidth)/2),behavior:RM.matches?'auto':'smooth'});
 }
 function showMV(i,auto){
@@ -1743,16 +1731,14 @@ function embNext(el){if(el.dataset.done){el.remove();return}el.dataset.k=+el.dat
 function stopMV(){cancelAnimationFrame(MV.timer);MV.timer=null}
 /* 表示時間：試合は6秒、大会結果のスライドは読む量に合わせて8〜11秒 */
 const mvDur=m=>!m?6000:m.post==='excellent'||m.post==='position'||m.post==='playoff'||m.post==='division'?11000:m.post||m.next?8000:6000;
-/* 切りかわるまでの残り：今のスライドのボタンの下の赤い線（左から右へのびる） */
-function mvProg(){const g=$('mvList')?.querySelector('[aria-current=true] .pg');if(g)g.style.transform='scaleX('+Math.min(1,MV.t/mvDur(MV.list[MV.i])).toFixed(4)+')'}
 /* 時間は、見えているあいだ・止めていないあいだだけ進める（マウスをのせている・リンクを選んでいる・画面の外・別のタブのときは進めない） */
 function runMV(){stopMV();$('mv').classList.toggle('stopped',!!MV.user);$('mvPP')?.setAttribute('aria-pressed',String(!!MV.user));
   if(MV.user||MV.list.length<2)return;let last=performance.now();
   const step=now=>{const dt=Math.min(now-last,250);last=now;
     if(!MV.paused&&!document.hidden&&MV.vis){MV.t+=dt;if(MV.t>=mvDur(MV.list[MV.i])){showMV(MV.i+1,1)}}
-    mvProg();MV.timer=requestAnimationFrame(step)};
+    MV.timer=requestAnimationFrame(step)};
   MV.timer=requestAnimationFrame(step)}
-function startMV(){MV.t=0;mvProg();runMV()}
+function startMV(){MV.t=0;runMV()}
 // 止めるボタン：押すと止まる・もう一度押すと続きから動く
 $('mvPP')?.addEventListener('click',()=>{MV.user=!MV.user;runMV()});
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{MV.vis=es[es.length-1].isIntersecting}).observe($('mv'));
@@ -1760,10 +1746,10 @@ $('mvPrev')?.addEventListener('click',()=>{showMV(MV.i-1);startMV()});$('mvNext'
 // キーボード：スライドの中にいるとき、左右の矢印で切りかえ
 $('mv').addEventListener('keydown',e=>{if(MV.list.length<2||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showMV(MV.i+(e.key==='ArrowRight'?1:-1));startMV()}});
 // 読んでいるあいだ（ボタン・リンクにフォーカスがあるあいだ）は止める
-//   （試合の一覧・止めるボタンを選んでいるときは止めない。止めるのは止めるボタンで）
+//   （点・止めるボタンを選んでいるときは止めない。止めるのは止めるボタンで）
 $('mv').addEventListener('focusin',e=>{MV.paused=!e.target.closest('#mvRail')});$('mv').addEventListener('focusout',()=>MV.paused=false);
 $('mvList').addEventListener('click',e=>{const b=e.target.closest('button');if(b){showMV(+b.dataset.i);startMV()}});
-// マウスをのせているあいだ（試合の情報・試合の一覧）は止める（スマホで指でふれたときは止めない。止めるのは止めるボタンで）
+// マウスをのせているあいだ（試合の情報・点）は止める（スマホで指でふれたときは止めない。止めるのは止めるボタンで）
 for(const id of ['mvMatch','mvList']){$(id).addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')MV.paused=true});$(id).addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')MV.paused=false})}
 // 指で左右にはらって切り替え
 (()=>{let x0=null;const el=$('mvMatch');el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){showMV(MV.i+(dx<0?1:-1));startMV()}},{passive:true})})();
