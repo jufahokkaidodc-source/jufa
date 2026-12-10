@@ -207,7 +207,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dc-lead li .n{min-width:0;overflow-wrap:anywhere}.dc-lead li .n a{color:#fff;font-weight:700;text-decoration:none}.dc-lead li .n a:hover{text-decoration:underline}
 .dc-lead li .n small{display:block;font-size:11px;color:var(--muted)}
 .dc-lead li b{font-family:var(--num);font-size:20px;font-variant-numeric:tabular-nums}
-.dc-lead .more{display:inline-block;margin-top:6px;font-size:13px;color:#ff6b73;font-weight:700}
+.dc-lead .more{display:inline-flex;align-items:center;margin-top:6px;font-size:13px;color:#ff6b73;font-weight:700}
+@media (pointer:coarse){.dc-lead .more{min-height:44px;margin-top:0}} /* 指で押す画面では、押せる高さを 44px に（theme.css と同じ考え方） */
 .dc-bars{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}.dc-bars th{text-align:left;font-weight:700;padding:4px 8px 4px 0;width:1%;min-width:5em;max-width:10em;overflow-wrap:anywhere;line-height:1.3}
 .dc-bars td{padding:4px 0}.dc-bars .bar{display:block;height:12px;background:#2a2a2a;border-radius:2px}.dc-bars .bar i{display:block;height:100%;background:#D80019;border-radius:2px}
 .dc-bars td.v{text-align:right;padding-left:8px;font-family:var(--num);font-weight:800;white-space:nowrap;width:1%}.dc-bars td.v small{font-family:inherit;font-weight:400;color:var(--muted);margin-left:6px;font-size:11px}
